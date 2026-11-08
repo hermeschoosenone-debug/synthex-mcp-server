@@ -25,37 +25,94 @@ so the package works offline and installs in one command.
 
 ## Install
 
-```bash
-npx synthex-mcp-server
-```
-
-That is the whole install. The binary starts in **stdio** mode, which is what
-Claude Desktop, Cursor, Cline and most MCP clients spawn.
-
-For a hosted listing or a remote client, use the **streamable HTTP** transport:
+### 1. npx from GitHub — no account, no npm registry needed
 
 ```bash
-npx synthex-mcp-server --http --port 8080
+npx -y github:hermeschoosenone-debug/synthex-mcp-server --help
 ```
 
-The MCP endpoint is then `http://<host>:8080/mcp`.
+This is the zero-account install path. `npx` clones the GitHub repo, npm runs
+the package's `prepare` script (which runs `npm run build`), and the CLI is
+ready. `dist/` is committed as well, so the build is a safety net rather than
+a hard requirement.
 
-### Claude Desktop / Cursor config
+Add it to any MCP host that spawns a stdio server:
 
 ```json
 {
   "mcpServers": {
     "synthex": {
       "command": "npx",
-      "args": ["-y", "synthex-mcp-server"]
+      "args": ["-y", "github:hermeschoosenone-debug/synthex-mcp-server"]
     }
   }
 }
 ```
 
+The JSON key is `mcpServers` in Claude Desktop, Claude Code, Cursor and Cline.
+The `command`/`args` pair is the standard MCP stdio server config used by
+those hosts. Verified by driving the installed binary with the official MCP
+SDK client — see [Proof](#proof).
+
+### 2. Remote endpoint — streamable HTTP, no local install
+
+Hosts that support a remote MCP server can point straight at the hosted
+service and run nothing locally:
+
+```
+https://x402.synthexforge.com/mcp
+```
+
+That endpoint serves the **gateway tools** (7 tools, measured 2026-11-08) —
+the small operational set: `get_service_health`, `verify_mcp_uptime`,
+`evaluate_mcp_tool_definition` and the rest.
+
+For the **full catalogue**, use the `/mcp/all` variant:
+
+```
+https://x402.synthexforge.com/mcp/all
+```
+
+That served **223 tools** when measured on 2026-11-08.
+
+> Counts above are live-service measurements, not package constants. The package
+> itself ships **187 paid tools + 1 free tool** (188 total), regenerated from
+> the live OpenAPI document; the remote service may carry more tools than the
+> package snapshot. Run `npm run generate:check` to see whether they still agree.
+
+### 3. From npm (once published)
+
+```bash
+npx synthex-mcp-server
+```
+
+The npm name `synthex-mcp-server` is reserved for this package but **not yet
+published** — there is no registry token in this environment. The command
+above works as soon as the package is published.
+
+### Running it locally
+
+For a hosted listing or a remote client, use the **streamable HTTP** transport:
+
+```bash
+npx -y github:hermeschoosenone-debug/synthex-mcp-server --http --port 8080
+```
+
+The MCP endpoint is then `http://<host>:8080/mcp`.
+
+### Python bridge
+
+A stdio-to-HTTPS bridge for Python-only hosts is in
+[`synthex-x402`](https://pypi.org/project/synthex-x402/) (source:
+`hermeschoosenone-debug/synthex-pypi-bridge`):
+
+```bash
+uvx synthex-x402          # or: pipx run synthex-x402
+```
+
 ## The tools
 
-- **128 paid tools** — one per paid route on the remote service. Each tool
+- **187 paid tools** — one per paid route on the remote service. Each tool
   carries the route's `summary` as its description, a JSON Schema derived from
   the route's request body, and the price, method, path and rail in its
   `_meta` block.
@@ -116,14 +173,40 @@ npx synthex-mcp-server --count
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-128
+187
 1
-129
+188
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
 routes in the remote service's live OpenAPI document. `npm run generate:check`
 verifies exactly that.
+
+## Proof
+
+Every claim above is backed by a command that was actually run.
+
+**The package installs and runs from GitHub with no npm account:**
+
+```bash
+$ cd $(mktemp -d) && npx -y github:hermeschoosenone-debug/synthex-mcp-server --help
+synthex-mcp-server — MCP server for the Synthex Forge x402 paid catalogue
+...
+```
+
+**The installed binary completes a real MCP handshake** (initialize +
+notifications/initialized + tools/list) driven by the official MCP SDK client:
+
+```bash
+$ npm run handshake
+HANDSHAKE_OK server=synthex-mcp-server version=1.0.0
+HANDSHAKE_OK capabilities.tools=yes
+HANDSHAKE_OK tool_count=188
+HANDSHAKE_OK free_tool_present=true
+```
+
+`tool_count` (188) equals `--count` (187 paid + 1 free) — the server serves
+exactly the manifest it ships.
 
 ## Regenerating the tool list
 

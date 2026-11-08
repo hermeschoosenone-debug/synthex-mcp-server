@@ -27,12 +27,12 @@
   "bin": {
     "synthex-mcp-server": "dist/cli.js"
   },
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "dist/server.js",
+  "types": "dist/server.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
     },
     "./manifest": "./src/generated/tools.manifest.json"
   },
@@ -43,14 +43,16 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18.17.0"
+    "node": ">=20.10.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
+    "prepare": "npm run build",
     "clean": "rm -rf dist",
     "pretest": "npm run build",
     "generate": "tsx scripts/generate-manifest.ts",
     "generate:check": "tsx scripts/generate-manifest.ts --check",
+    "handshake": "node scripts/handshake.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
