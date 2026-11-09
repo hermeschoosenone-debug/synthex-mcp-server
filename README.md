@@ -100,15 +100,14 @@ npx -y github:hermeschoosenone-debug/synthex-mcp-server --http --port 8080
 
 The MCP endpoint is then `http://<host>:8080/mcp`.
 
-### Python bridge
+### Python — no public install path yet
 
-A stdio-to-HTTPS bridge for Python-only hosts is in
-[`synthex-x402`](https://pypi.org/project/synthex-x402/) (source:
-`hermeschoosenone-debug/synthex-pypi-bridge`):
-
-```bash
-uvx synthex-x402          # or: pipx run synthex-x402
-```
+There is **no public Python package** for this service. `synthex-x402` exists as a
+built wheel inside our private service repo (`sdk/python`) but has **not been
+published to PyPI**, so `pip install synthex-x402` and `uvx synthex-x402` do not
+work. For Python hosts, either use path 1/2 above to run the MCP server, or call
+the HTTP API directly with `httpx`/`requests` and handle the 402 envelope
+yourself (see `GET /docs`).
 
 ## The tools
 
@@ -160,14 +159,18 @@ still work — you can inspect the whole catalogue and its prices for free.
 
 ## Inspecting the catalogue
 
+> The two commands below use the **npm registry name**, which is **not published
+> yet** — they 404 today. Use the git path instead:
+> `npx -y github:hermeschoosenone-debug/synthex-mcp-server --list-tools`
+
 ```bash
-npx synthex-mcp-server --list-tools
+npx -y github:hermeschoosenone-debug/synthex-mcp-server --list-tools
 ```
 
 Prints the generated manifest: every tool with its remote route and price.
 
 ```bash
-npx synthex-mcp-server --count
+npx -y github:hermeschoosenone-debug/synthex-mcp-server --count
 ```
 
 Prints the tool counts, one number per line — paid, free, total:
