@@ -18,7 +18,7 @@
 
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, extname, join, resolve } from 'node:path';
+import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 
@@ -27,6 +27,16 @@ const ROOT = resolve(__dirname, '..');
 
 /** Directories that are not part of the published source. */
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'coverage', '.vitest']);
+
+/**
+ * Files exempt from the scan, by path relative to the repo root.
+ * `src/generated/openapi.snapshot.json` is a verbatim copy of the PUBLIC live
+ * OpenAPI document (`npm run generate`); it is not shipped in the npm package
+ * and its 0x+64-hex values are sha256/tx-hash examples (measured 2026-12-05:
+ * 13 distinct values, every one under a *hash / *sha256 / *digest / txHash key).
+ * The shipped manifest and every hand-written file are still scanned.
+ */
+const SKIP_FILES = new Set(['src/generated/openapi.snapshot.json']);
 
 const TEXT_EXTENSIONS = [
   '.ts',
@@ -75,6 +85,7 @@ export function findKeyShapedLiterals(root: string): string[] {
   const offenders: string[] = [];
   for (const file of walk(root)) {
     if (!isTextFile(file)) continue;
+    if (SKIP_FILES.has(relative(root, file))) continue;
     const content = readFileSync(file, 'utf-8');
     for (const match of content.matchAll(KEY_SHAPED)) {
       const body = match[1]!;
