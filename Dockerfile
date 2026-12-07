@@ -22,7 +22,9 @@ ENV NODE_ENV=production
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
-RUN npm ci --omit=dev && npm cache clean --force
+# --ignore-scripts: `prepare` would run `npm run build`, but this stage has no
+# tsconfig files or sources — dist/ is copied from the build stage below.
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/src/generated ./src/generated

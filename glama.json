@@ -28,7 +28,7 @@
   ],
   "pricing": {
     "paid": {
-      "toolCount": 180,
+      "toolCount": 185,
       "currency": "USD",
       "rail": "x402/base/usdc",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",

@@ -1,8 +1,8 @@
 {
-    "generatedAt": "2026-12-05T12:44:10.907Z",
+    "generatedAt": "2026-12-07T00:23:20.917Z",
     "source": "https://x402.synthexforge.com/openapi.json",
     "sourceVersion": "2.0.0",
-    "paidToolCount": 180,
+    "paidToolCount": 185,
     "freeToolCount": 1,
     "tools": [
         {
@@ -38,7 +38,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -142,7 +142,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -311,7 +311,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -363,7 +363,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -410,7 +410,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -479,7 +479,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -609,7 +609,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -658,7 +658,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -711,7 +711,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -796,7 +796,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -848,7 +848,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -904,7 +904,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -970,7 +970,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1027,7 +1027,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1124,7 +1124,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1180,7 +1180,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1231,7 +1231,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1287,7 +1287,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1338,12 +1338,59 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
             "operationId": "autonomy_workflow_recovery_v1_autonomy_workflow_recovery_post",
             "remotePath": "/v1/autonomy/workflow-recovery"
+        },
+        {
+            "name": "v1_base_token_safety",
+            "description": "Risk check for an ERC-20 token on Base from public chain data: whether the contract is verified, is a proxy, has an owner who can mint, pause, blacklist or change fees; required inputs: `address`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "description": "Query parameter `address`."
+                    }
+                }
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/base/token-safety",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "address"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.01",
+                "currency": "USD",
+                "amountAtomic": "10000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "base_token_safety_v1_base_token_safety_get",
+            "remotePath": "/v1/base/token-safety"
         },
         {
             "name": "v1_bestex_evidence",
@@ -1574,7 +1621,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1656,7 +1703,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1702,7 +1749,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1759,7 +1806,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1867,7 +1914,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1928,7 +1975,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -1999,7 +2046,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -2121,7 +2168,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -2183,7 +2230,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -2456,7 +2503,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -2561,7 +2608,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -2700,7 +2747,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -2785,7 +2832,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3006,7 +3053,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3058,7 +3105,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3106,7 +3153,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3159,7 +3206,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3216,7 +3263,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3278,7 +3325,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3329,7 +3376,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3392,7 +3439,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3448,7 +3495,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3534,7 +3581,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3627,7 +3674,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3690,7 +3737,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3756,7 +3803,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3850,7 +3897,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -3954,7 +4001,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4086,7 +4133,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4217,7 +4264,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4298,7 +4345,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4357,7 +4404,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4430,7 +4477,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4481,7 +4528,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4537,7 +4584,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4610,7 +4657,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4661,7 +4708,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4722,7 +4769,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4779,7 +4826,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4863,7 +4910,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -4930,7 +4977,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5031,7 +5078,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5143,7 +5190,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5214,7 +5261,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5315,7 +5362,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5433,12 +5480,66 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
             "operationId": "edge_replication_v1_edge_replication_post",
             "remotePath": "/v1/edge/replication"
+        },
+        {
+            "name": "v1_email_verify",
+            "description": "Check whether an email address can receive mail: RFC syntax, domain mx records, disposable-domain and role-address detection, free-provider flag and a typo suggestion, with a deliverable/risky/undeliverable verdict; required inputs: `email`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "title": "Email",
+                        "description": "The email address to check, for example jane.doe@example.com. One address per call.",
+                        "examples": [
+                            "jane.doe@gmail.com"
+                        ]
+                    }
+                },
+                "required": [
+                    "email"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/email/verify",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.002",
+                "currency": "USD",
+                "amountAtomic": "2000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "email_verify_v1_email_verify_post",
+            "remotePath": "/v1/email/verify"
         },
         {
             "name": "v1_evidence_ingest",
@@ -5502,7 +5603,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5554,7 +5655,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5608,12 +5709,103 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
             "operationId": "attested_finance_v1_finance_attested_evidence_post",
             "remotePath": "/v1/finance/attested-evidence"
+        },
+        {
+            "name": "v1_finance_filing_figure_extract",
+            "description": "Read one reported figure out of SEC XBRL facts you supply, with its filing, the excerpt hash and a signed record — e.g. us-gaap:Revenues, 2024-01-01/2024-12-31, USD -> 97690000000 from 10-K accn 0000950170-25-000002; required inputs: `excerpt`, `metric`, `period`, `unit`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "excerpt": {
+                        "type": "string",
+                        "maxLength": 2000000,
+                        "minLength": 2,
+                        "title": "Excerpt",
+                        "description": "SEC EDGAR XBRL facts as JSON text: the companyconcept file (data.sec.gov/api/xbrl/companyconcept/CIK##########/us-gaap/<Concept>.json), the companyfacts file, or a list of facts [{concept, unit, start?, end, val, form?, accn?, filed?, frame?}]. Its SHA-256 is returned as sourceHash. Free-text prose is refused."
+                    },
+                    "metric": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "title": "Metric",
+                        "description": "The XBRL concept to read, e.g. 'us-gaap:Revenues', 'us-gaap:NetIncomeLoss', 'dei:EntityCommonStockSharesOutstanding'. A bare concept name is accepted when only one taxonomy carries it.",
+                        "examples": [
+                            "us-gaap:Revenues"
+                        ]
+                    },
+                    "period": {
+                        "type": "string",
+                        "maxLength": 21,
+                        "minLength": 4,
+                        "title": "Period",
+                        "description": "'YYYY-MM-DD' for an instant (balance-sheet) figure, 'YYYY-MM-DD/YYYY-MM-DD' for a duration figure, or an SEC frame such as 'CY2024', 'CY2024Q3' or 'CY2024Q4I'. Matched exactly; never mapped to a neighbouring period.",
+                        "examples": [
+                            "2024-01-01/2024-12-31"
+                        ]
+                    },
+                    "unit": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "title": "Unit",
+                        "description": "The XBRL unit key: 'USD', 'shares', 'USD/shares', 'pure', 'EUR' ...",
+                        "examples": [
+                            "USD"
+                        ]
+                    },
+                    "profileVersion": {
+                        "type": "string",
+                        "const": "sec-xbrl-facts/1",
+                        "title": "Profileversion",
+                        "description": "Extraction profile version. Only 'sec-xbrl-facts/1' (the default).",
+                        "default": "sec-xbrl-facts/1"
+                    }
+                },
+                "required": [
+                    "excerpt",
+                    "metric",
+                    "period",
+                    "unit"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/finance/filing-figure-extract",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.015",
+                "currency": "USD",
+                "amountAtomic": "15000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "filing_figure_extract_v1_finance_filing_figure_extract_post",
+            "remotePath": "/v1/finance/filing-figure-extract"
         },
         {
             "name": "v1_finance_precision",
@@ -5663,12 +5855,202 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
             "operationId": "financial_precision_v1_finance_precision_post",
             "remotePath": "/v1/finance/precision"
+        },
+        {
+            "name": "v1_finance_risk_figure_recompute",
+            "description": "Recompute value-at-risk, expected shortfall, max drawdown and volatility of your return series with every intermediate value and hashes, to defend a risk figure — e.g. 100 daily returns at 95%: VaR 0.0149, ES 0.0160, max drawdown 0.0830, annualised vol 0.1464; required inputs: `returns`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "returns": {
+                        "items": {
+                            "type": "number",
+                            "maximum": 10,
+                            "minimum": -10
+                        },
+                        "type": "array",
+                        "maxItems": 10000,
+                        "minItems": 1,
+                        "title": "Returns",
+                        "description": "Your periodic returns, oldest first, as decimals (0.012 means +1.2%, -0.03 means -3%). 1 to 10,000 values. VaR and ES need at least 81 values at 95% confidence (401 at 99%); volatility needs 30; below that the figure is withheld, never estimated.",
+                        "examples": [
+                            [
+                                0.0046,
+                                0.0163,
+                                0.0006,
+                                -0.0085,
+                                0.0072,
+                                0.0093,
+                                -0.0102,
+                                -0.0106,
+                                0.006,
+                                -0.0003,
+                                -0.0169,
+                                -0.007,
+                                0.0074,
+                                -0.0049,
+                                -0.0139,
+                                0.0036,
+                                0.0114,
+                                -0.0048,
+                                -0.0053,
+                                0.0135,
+                                0.0109,
+                                -0.0064,
+                                0.0004,
+                                0.0147,
+                                0.0021,
+                                -0.0118,
+                                0.0012,
+                                0.0084,
+                                -0.0096,
+                                -0.0148,
+                                0.0027,
+                                0.0025,
+                                -0.0149,
+                                -0.0091,
+                                0.0088,
+                                0.0011,
+                                -0.0116,
+                                0.0027,
+                                0.0149,
+                                0.0002,
+                                -0.0062,
+                                0.0112,
+                                0.0132,
+                                -0.0058,
+                                -0.0048,
+                                0.0112,
+                                0.003,
+                                -0.0142,
+                                -0.0048,
+                                0.0072,
+                                -0.0074,
+                                -0.0168,
+                                0.0001,
+                                0.006,
+                                -0.0106,
+                                -0.0097,
+                                0.0098,
+                                0.0071,
+                                -0.0084,
+                                0.0011,
+                                0.0164,
+                                0.0043,
+                                -0.0076,
+                                0.0069,
+                                0.0133,
+                                -0.0053,
+                                -0.01,
+                                0.0065,
+                                0.0037,
+                                -0.015,
+                                -0.0096,
+                                0.0062,
+                                -0.0037,
+                                -0.0164,
+                                -0.0017,
+                                0.0096,
+                                -0.005,
+                                -0.0093,
+                                0.0098,
+                                0.0121,
+                                -0.0052,
+                                -0.0015,
+                                0.0154,
+                                0.007,
+                                -0.0092,
+                                0.0012,
+                                0.0117,
+                                -0.0046,
+                                -0.0143,
+                                0.0015,
+                                0.0046,
+                                -0.0137,
+                                -0.0128,
+                                0.0056,
+                                0.0013,
+                                -0.0138,
+                                -0.0028,
+                                0.0127,
+                                0.001,
+                                -0.0084
+                            ]
+                        ]
+                    },
+                    "return_type": {
+                        "type": "string",
+                        "enum": [
+                            "simple",
+                            "log"
+                        ],
+                        "title": "Return Type",
+                        "description": "'simple' (P1/P0 - 1, the default) or 'log' (ln(P1/P0)). Sets how the drawdown wealth path is compounded; VaR is reported in the same units.",
+                        "default": "simple"
+                    },
+                    "confidence": {
+                        "type": "number",
+                        "enum": [
+                            0.9,
+                            0.95,
+                            0.975,
+                            0.99
+                        ],
+                        "title": "Confidence",
+                        "description": "VaR / expected-shortfall confidence level: 0.9, 0.95 (default), 0.975 or 0.99.",
+                        "default": 0.95
+                    },
+                    "periods_per_year": {
+                        "type": "integer",
+                        "maximum": 525600,
+                        "minimum": 1,
+                        "title": "Periods Per Year",
+                        "description": "How many return periods make a year, used only to annualise volatility: 252 for trading days (default), 365 for calendar days, 52 weekly, 12 monthly.",
+                        "default": 252
+                    }
+                },
+                "required": [
+                    "returns"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/finance/risk-figure-recompute",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.015",
+                "currency": "USD",
+                "amountAtomic": "15000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "risk_figure_recompute_v1_finance_risk_figure_recompute_post",
+            "remotePath": "/v1/finance/risk-figure-recompute"
         },
         {
             "name": "v1_forensics_decision_trail",
@@ -5799,7 +6181,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5871,7 +6253,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5937,7 +6319,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -5990,7 +6372,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6108,7 +6490,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6167,7 +6549,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6228,7 +6610,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6277,7 +6659,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6335,7 +6717,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6414,7 +6796,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6612,7 +6994,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6669,7 +7051,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6716,7 +7098,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6783,7 +7165,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6840,7 +7222,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6887,7 +7269,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -6943,7 +7325,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7006,7 +7388,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7061,7 +7443,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7173,7 +7555,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7229,7 +7611,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7286,7 +7668,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7337,7 +7719,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7391,7 +7773,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7645,7 +8027,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7773,7 +8155,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7891,7 +8273,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -7958,7 +8340,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8031,7 +8413,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8157,7 +8539,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8216,7 +8598,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8256,7 +8638,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8324,7 +8706,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8376,7 +8758,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8431,7 +8813,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8501,7 +8883,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8560,7 +8942,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8679,7 +9061,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8785,7 +9167,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -8904,7 +9286,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -9148,7 +9530,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -9254,7 +9636,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -9503,7 +9885,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -9733,7 +10115,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -9852,7 +10234,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10069,7 +10451,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10131,7 +10513,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10193,7 +10575,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10348,7 +10730,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10458,7 +10840,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10524,7 +10906,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10598,7 +10980,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10715,7 +11097,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10797,7 +11179,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10859,7 +11241,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10916,7 +11298,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -10976,7 +11358,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11045,7 +11427,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11101,7 +11483,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11202,7 +11584,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11287,7 +11669,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11371,7 +11753,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11457,7 +11839,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11543,7 +11925,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11628,7 +12010,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11718,7 +12100,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11805,7 +12187,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11851,7 +12233,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11942,7 +12324,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -11994,7 +12376,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12080,7 +12462,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12137,7 +12519,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12195,7 +12577,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12258,7 +12640,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12355,7 +12737,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12407,7 +12789,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12456,7 +12838,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12503,7 +12885,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12589,7 +12971,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12850,7 +13232,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -12915,7 +13297,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13018,7 +13400,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13065,7 +13447,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13123,7 +13505,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13284,7 +13666,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13341,7 +13723,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13470,7 +13852,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13528,7 +13910,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13807,7 +14189,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13901,7 +14283,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -13965,7 +14347,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14053,7 +14435,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14106,7 +14488,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14157,7 +14539,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14208,7 +14590,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14254,7 +14636,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14305,7 +14687,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14356,7 +14738,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14412,7 +14794,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14471,7 +14853,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14559,7 +14941,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14629,7 +15011,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14692,7 +15074,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14745,7 +15127,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14815,7 +15197,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14869,7 +15251,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -14946,7 +15328,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -15023,12 +15405,69 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
             "operationId": "verticals_tender_eligibility_v1_verticals_tender_eligibility_post",
             "remotePath": "/v1/verticals/tender-eligibility"
+        },
+        {
+            "name": "v1_web_read",
+            "description": "Fetch one public web page and return its main text as clean markdown, with title, canonical URL, language, publish date when present and outbound links; required inputs: `url`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "minLength": 1,
+                        "title": "Url",
+                        "description": "The public web page to read: an http or https URL on port 80 or 443."
+                    },
+                    "include_links": {
+                        "type": "boolean",
+                        "title": "Include Links",
+                        "description": "Also return the page's outbound links (absolute URLs with their link text). Default true.",
+                        "default": true
+                    }
+                },
+                "required": [
+                    "url"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/web/read",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.003",
+                "currency": "USD",
+                "amountAtomic": "3000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "web_read_v1_web_read_post",
+            "remotePath": "/v1/web/read"
         },
         {
             "name": "v1_x402_anchor",
@@ -15070,7 +15509,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -15159,7 +15598,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },
@@ -15217,7 +15656,7 @@
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
-                "payTo": "0xc8fF67FAE72596478599EAAcfad8656fAe1113c8",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
                 "scheme": "exact",
                 "rail": "x402/base/usdc"
             },

@@ -76,7 +76,7 @@ https://x402.synthexforge.com/mcp/all
 That served **223 tools** when measured on 2026-11-08.
 
 > Counts above are live-service measurements, not package constants. The package
-> itself ships **180 paid tools + 1 free tool** (181 total), regenerated from
+> itself ships **185 paid tools + 1 free tool** (186 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. Run `npm run generate:check` to see whether they still agree.
 
@@ -111,7 +111,7 @@ yourself (see `GET /docs`).
 
 ## The tools
 
-- **180 paid tools** — one per paid route on the remote service. Each tool
+- **185 paid tools** — one per paid route on the remote service. Each tool
   carries the route's `summary` as its description, a JSON Schema derived from
   the route's request body, and the price, method, path and rail in its
   `_meta` block.
@@ -195,9 +195,9 @@ npx -y github:hermeschoosenone-debug/synthex-mcp-server --count
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-180
+185
 1
-181
+186
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
@@ -223,11 +223,11 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 $ npm run handshake
 HANDSHAKE_OK server=synthex-mcp-server version=1.1.0
 HANDSHAKE_OK capabilities.tools=yes
-HANDSHAKE_OK tool_count=181
+HANDSHAKE_OK tool_count=186
 HANDSHAKE_OK free_tool_present=true
 ```
 
-`tool_count` (181) equals `--count` (180 paid + 1 free) — the server serves
+`tool_count` (186) equals `--count` (185 paid + 1 free) — the server serves
 exactly the manifest it ships.
 
 ## Regenerating the tool list
