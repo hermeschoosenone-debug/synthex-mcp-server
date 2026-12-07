@@ -6,8 +6,10 @@ FROM node:22-alpine AS build
 WORKDIR /app
 
 # Install dependencies from the lockfile first so the layer caches.
+# --ignore-scripts: `prepare` would run `npm run build` before the tsconfig
+# files and sources are copied in (TS5058); the explicit build below does it.
 COPY package.json package-lock.json* ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 COPY tsconfig.json tsconfig.build.json ./
 COPY scripts ./scripts
