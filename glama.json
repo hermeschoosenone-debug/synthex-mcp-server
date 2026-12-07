@@ -4,7 +4,7 @@
     "hermeschoosenone-debug"
   ],
   "name": "synthex-mcp-server",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for the Synthex Forge x402 paid service catalogue. Every paid route on the remote service is exposed as an MCP tool, paid for with x402 (USDC on Base mainnet), and returns the on-chain settlement transaction hash. Includes one free tool, `catalogue`, that reads the live catalogue with no payment.",
   "license": "MIT",
   "homepage": "https://synthexforge.com",
@@ -28,7 +28,7 @@
   ],
   "pricing": {
     "paid": {
-      "toolCount": 128,
+      "toolCount": 185,
       "currency": "USD",
       "rail": "x402/base/usdc",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",

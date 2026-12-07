@@ -76,19 +76,19 @@ https://x402.synthexforge.com/mcp/all
 That served **223 tools** when measured on 2026-11-08.
 
 > Counts above are live-service measurements, not package constants. The package
-> itself ships **187 paid tools + 1 free tool** (188 total), regenerated from
+> itself ships **185 paid tools + 1 free tool** (186 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. Run `npm run generate:check` to see whether they still agree.
 
-### 3. From npm (once published)
+### 3. From npm
 
 ```bash
-npx synthex-mcp-server
+npx -y synthex-mcp-server
 ```
 
-The npm name `synthex-mcp-server` is reserved for this package but **not yet
-published** — there is no registry token in this environment. The command
-above works as soon as the package is published.
+`synthex-mcp-server@1.0.0` is on npm (published 2026-11-09). This README
+describes 1.1.0, which is not on npm yet; until it is, path 1 (npx from
+GitHub) gives you the current tool list.
 
 ### Running it locally
 
@@ -111,13 +111,32 @@ yourself (see `GET /docs`).
 
 ## The tools
 
-- **187 paid tools** — one per paid route on the remote service. Each tool
+- **185 paid tools** — one per paid route on the remote service. Each tool
   carries the route's `summary` as its description, a JSON Schema derived from
   the route's request body, and the price, method, path and rail in its
   `_meta` block.
 - **1 free tool** — `catalogue`. It reads the live public catalogue
   (`GET /.well-known/x402.json`) with no payment, so you can verify the server
   works without spending anything.
+
+### Top 10 tools
+
+Ranked by external x402 payment challenges per route in the origin request
+log (our own monitoring probes excluded), measured 2026-12-05. This ranks
+demand, not sales. Prices are USDC on Base, per call.
+
+| Tool | Route | Price | What it does |
+|---|---|---|---|
+| `v1_score_risk_score` | `POST /v1/score/risk-score` | $0.75 | Score how risky a counterparty or asset is, 0-100, from your own dated observations. |
+| `v1_score_solvency_score` | `POST /v1/score/solvency-score` | $0.75 | Score whether a counterparty can meet its obligations, 0-100, from your own dated observations. |
+| `v1_score_default_probability` | `POST /v1/score/default-probability` | $0.75 | Estimate the probability that a counterparty defaults, from your own dated observations. |
+| `v1_score_exposure_score` | `POST /v1/score/exposure-score` | $0.75 | Score how exposed you are to a counterparty or asset, 0-100, from your own dated observations. |
+| `v1_score_issuer_score` | `POST /v1/score/issuer-score` | $0.75 | Score an issuer's legal and reporting standing, 0-100, from your own dated observations. |
+| `v1_score_conduct_score` | `POST /v1/score/conduct-score` | $0.75 | Score a counterparty's conduct record, 0-100, from your own dated observations. |
+| `v1_score_counterparty_score` | `POST /v1/score/counterparty-score` | $0.75 | Score an unknown counterparty before you deal with it, 0-100, from your own dated observations. |
+| `api_ebook_download` | `GET /api/ebook/download` | $29.00 | Download the full ebook 'x402 — The Agent Economy' (Facilitator Press / Synthex Forge): 121 pages, 12 chapters, 19 code blocks on building machine-native services agents pay for over x402. |
+| `v1_agent_reputation` | `POST /v1/agent-reputation` | $0.25 | Compute + sign a deterministic reputation composite ('Credit Bureau of the Agentic Economy') for an agent from its signed outcome events; required inputs: `agent`, `events`. |
+| `v1_signed_research` | `GET /v1/signed-research` | $0.50 | Generate a tamper-evident signed research brief on a requested topic (Ed25519 + SHA-256); required inputs: `topic`. |
 
 There is exactly one free tool by design: a paid route is a product surface,
 and this package must not become a way around it.
@@ -176,9 +195,9 @@ npx -y github:hermeschoosenone-debug/synthex-mcp-server --count
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-187
+185
 1
-188
+186
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
@@ -202,13 +221,13 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 
 ```bash
 $ npm run handshake
-HANDSHAKE_OK server=synthex-mcp-server version=1.0.0
+HANDSHAKE_OK server=synthex-mcp-server version=1.1.0
 HANDSHAKE_OK capabilities.tools=yes
-HANDSHAKE_OK tool_count=188
+HANDSHAKE_OK tool_count=186
 HANDSHAKE_OK free_tool_present=true
 ```
 
-`tool_count` (188) equals `--count` (187 paid + 1 free) — the server serves
+`tool_count` (186) equals `--count` (185 paid + 1 free) — the server serves
 exactly the manifest it ships.
 
 ## Regenerating the tool list
