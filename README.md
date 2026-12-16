@@ -141,6 +141,22 @@ demand, not sales. Prices are USDC on Base, per call.
 There is exactly one free tool by design: a paid route is a product surface,
 and this package must not become a way around it.
 
+### Uploading a file (`v1_invoice_ocr`)
+
+An MCP client can only send JSON, so a file argument travels as a string. For
+a tool whose schema declares the argument as raw bytes
+(`contentMediaType: application/octet-stream`), pass either:
+
+- a `data:` URL — `data:application/pdf;base64,JVBERi0x...`, or
+- the bare base64 of the file's bytes.
+
+The server decodes it and uploads a real multipart file part. The filename
+defaults to `upload.<ext>` from the mime type (sniffed from the leading bytes
+for bare base64); a `name=` parameter in the data: URL overrides it
+(`data:application/pdf;name=march.pdf;base64,...`). A file path or URL is
+**not** read: it is refused locally with `invalid_file_argument`, before any
+request or payment signature. Every other argument is sent as before.
+
 ## Payment model
 
 Paid routes use the x402 v2 flow:

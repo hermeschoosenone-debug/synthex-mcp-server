@@ -17,7 +17,7 @@
  * default. Tests use a local fixture server, never the live endpoint.
  */
 import { type PaymentChallenge, type PaymentRequirement, type SettlementReceipt } from './payment.js';
-import { type ToolDefinition } from './types.js';
+import { type JsonSchema, type ToolDefinition } from './types.js';
 /** Configuration for the proxy. */
 export interface ProxyConfig {
     /** Base URL of the remote service. */
@@ -69,6 +69,35 @@ export declare function callPaidTool(tool: ToolDefinition, args: Record<string, 
  * client settles.
  */
 export declare function pickRequirement(challenge: PaymentChallenge): PaymentRequirement | null;
+/** A tool argument that should have been a file but cannot be decoded. */
+export declare class InvalidFileArgumentError extends Error {
+    /** The argument name, e.g. `file`. */
+    readonly field: string;
+    constructor(
+    /** The argument name, e.g. `file`. */
+    field: string, reason: string);
+}
+/**
+ * True when a property schema declares raw bytes: OpenAPI 3.1
+ * `contentMediaType: application/octet-stream` or OpenAPI 3.0
+ * `format: binary`, directly or inside a nullable `anyOf` / `oneOf`.
+ */
+export declare function isBinarySchema(schema: unknown): boolean;
+/**
+ * Build a multipart/form-data body without pulling in a dependency.
+ *
+ * A field whose schema declares raw bytes (see `isBinarySchema`) is sent as a
+ * real file part, with a filename and Content-Type, decoded from a `data:`
+ * URL or a bare base64 string. An MCP client can only pass JSON, so this is
+ * the one way a file reaches a route that takes `UploadFile`.
+ *
+ * Every other field keeps its encoding: JSON for objects, String() for
+ * scalars. A `data:` URL or base64 text on a field the schema does not
+ * declare binary is sent verbatim as text.
+ *
+ * @throws InvalidFileArgumentError when a binary field cannot be decoded.
+ */
+export declare function toMultipart(fields: Record<string, unknown>, inputSchema?: JsonSchema): FormData;
 /**
  * Call the free catalogue route.
  *

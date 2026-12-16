@@ -12,10 +12,10 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ListToolsRequestSchema, } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import manifestJson from './generated/tools.manifest.json' with { type: 'json' };
-import { callCatalogue, callPaidTool } from './proxy.js';
+import { callCatalogue, callPaidTool, isBinarySchema, } from './proxy.js';
 import { FREE_TOOL_NAME, } from './types.js';
 const SERVER_NAME = 'synthex-mcp-server';
-const SERVER_VERSION = '1.1.0';
+const SERVER_VERSION = '1.1.2';
 const INSTRUCTIONS = [
     'Synthex Forge x402 MCP server.',
     '',
@@ -53,6 +53,29 @@ const CATALOGUE_TOOL = {
         'synthex.io/endpoint': { method: 'GET', path: '/.well-known/x402.json' },
     },
 };
+/** What a caller must put in a file argument; shown on the tool's schema. */
+const FILE_ARGUMENT_HINT = "The file's bytes as a base64 string, or as a data: URL such as " +
+    '`data:application/pdf;base64,JVBERi0x...`. It is uploaded as a real file ' +
+    'part. A file path or URL is NOT read.';
+/**
+ * Tell the caller how to pass a file. The generated schema only says
+ * `type: string`, which a model reads as "a path" — and a path is refused.
+ */
+function withFileHints(tool) {
+    const properties = tool.inputSchema['properties'];
+    if (!tool.endpoint.multipart || !properties || typeof properties !== 'object') {
+        return tool.inputSchema;
+    }
+    const hinted = {};
+    for (const [key, schema] of Object.entries(properties)) {
+        const isFile = isBinarySchema(schema) ||
+            isBinarySchema(schema?.['items']);
+        hinted[key] = isFile
+            ? { ...schema, description: FILE_ARGUMENT_HINT }
+            : schema;
+    }
+    return { ...tool.inputSchema, properties: hinted };
+}
 /** Convert an internal tool definition into the MCP `Tool` shape. */
 export function toMcpTool(tool) {
     const priceLabel = `${tool.pricing.amountUsd} ${tool.pricing.currency}`;
@@ -62,7 +85,7 @@ export function toMcpTool(tool) {
         description: `${tool.description}\n\n` +
             `Remote route: ${tool.endpoint.method} ${tool.remotePath} ` +
             `(${priceLabel} ${tool.pricing.rail} on ${tool.pricing.network}).`,
-        inputSchema: tool.inputSchema,
+        inputSchema: withFileHints(tool),
         ...(tool.outputSchema
             ? { outputSchema: tool.outputSchema }
             : {}),
@@ -174,7 +197,10 @@ export function createServer(config) {
         }
         payload['result'] = outcome.body;
         const text = JSON.stringify(payload, null, 2);
-        const isError = outcome.status >= 400 ||
+        // Status 0 means no upstream response at all: the call was refused
+        // locally (an undecodable file) or the service was unreachable.
+        const isError = outcome.status === 0 ||
+            outcome.status >= 400 ||
             outcome.paymentRequiredWithoutKey ||
             (outcome.settlement !== null && outcome.settlement.success === false);
         return {

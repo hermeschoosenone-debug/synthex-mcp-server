@@ -30,6 +30,8 @@ export interface RecordedRequest {
   readonly url: string;
   readonly headers: Record<string, string>;
   readonly body: string;
+  /** The exact request bytes, for binary (multipart) assertions. */
+  readonly rawBody: Buffer;
 }
 
 export interface Fixture {
@@ -45,12 +47,12 @@ function b64(value: string): string {
 }
 
 /** Read the full request body. */
-async function readBody(req: IncomingMessage): Promise<string> {
+async function readBody(req: IncomingMessage): Promise<Buffer> {
   const chunks: Buffer[] = [];
   for await (const chunk of req) {
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   }
-  return Buffer.concat(chunks).toString('utf-8');
+  return Buffer.concat(chunks);
 }
 
 /**
@@ -97,7 +99,8 @@ export async function startFixture(
   const server = createServer(
     (req: IncomingMessage, res: ServerResponse) => {
       void (async () => {
-        const body = await readBody(req);
+        const rawBody = await readBody(req);
+        const body = rawBody.toString('utf-8');
         const headers: Record<string, string> = {};
         for (const [k, v] of Object.entries(req.headers)) {
           headers[k.toLowerCase()] = Array.isArray(v) ? v.join(',') : (v ?? '');
@@ -107,6 +110,7 @@ export async function startFixture(
           url: req.url ?? '/',
           headers,
           body,
+          rawBody,
         });
 
         const url = req.url ?? '/';
