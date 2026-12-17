@@ -10,6 +10,8 @@ Cron (root, hourly; self-activates once this file is on `main`):
 
 A release happens when the live OpenAPI spec yields a tool set that differs from the manifest inside the latest npm tarball (new, removed or changed route), or when `package.json` carries a version npm lacks.
 
+Before the gates run, the manifest is regenerated (`npm run generate`) and the README's live numbers are re-synced to it and to the live service (`npm run readme:sync`), because `npm test` fails on a README that disagrees with either. The synced `README.md` is what gets published and is committed in the release PR.
+
 Payment test (all must pass):
 1. Through the built MCP server with no key, each tool under test advertises the production wallet, USDC on Base and the manifest price.
 2. One real paid call on the production origin through the existing delegation path (`x402-receive/payverify34/pay_one.py --execute`, gated by `bazaar_pay_gate.py`, verified on-chain). Route: cheapest new/changed route under $0.05 with a safe body, else the canary `POST /v1/email/verify` ($0.002). Not repeated for the same manifest hash within 24 h.
