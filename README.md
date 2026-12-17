@@ -63,9 +63,10 @@ service and run nothing locally:
 https://x402.synthexforge.com/mcp
 ```
 
-That endpoint serves the **gateway tools** (7 tools, measured 2026-11-08) —
-the small operational set: `get_service_health`, `verify_mcp_uptime`,
-`evaluate_mcp_tool_definition` and the rest.
+That endpoint serves the **gateway tools** (17 in total: 8 paid, 9 free; measured 2026-12-17) —
+the short list: free health, discovery and preflight helpers such as
+`get_service_health` and `search_capabilities`, plus a few paid tools such as
+`web_read`, `verify_email` and `verify_mcp_uptime`.
 
 For the **full catalogue**, use the `/mcp/all` variant:
 
@@ -73,12 +74,21 @@ For the **full catalogue**, use the `/mcp/all` variant:
 https://x402.synthexforge.com/mcp/all
 ```
 
-That served **223 tools** when measured on 2026-11-08.
+That served **223 tools** (191 paid, 32 free) when measured on 2026-12-17 (`tools/list` over
+`POST https://x402.synthexforge.com/mcp/all`); every one of the 223 carried
+`x402.price_usd`, `x402.httpRoute` and `x402.payTo`.
 
 > Counts above are live-service measurements, not package constants. The package
-> itself ships **185 paid tools + 1 free tool** (186 total), regenerated from
+> itself ships **191 paid tools + 1 free tool** (192 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
-> package snapshot. Run `npm run generate:check` to see whether they still agree.
+> package snapshot. `GET https://x402.synthexforge.com/v1/public/stats`
+> reported **191 paid and 157 free HTTP routes** on 2026-12-17, so the package
+> snapshot is **0** paid routes behind. Run `npm run generate:check` to see
+> which routes differ.
+>
+> The live numbers in this README (flagship prices, tool counts, route counts)
+> are checked against the service by `npm run readme:check`, which `npm test`
+> also runs; `npm run readme:sync` rewrites them from a fresh measurement.
 
 ### 3. From npm
 
@@ -86,9 +96,23 @@ That served **223 tools** when measured on 2026-11-08.
 npx -y synthex-mcp-server
 ```
 
-`synthex-mcp-server@1.0.0` is on npm (published 2026-11-09). This README
-describes 1.1.0, which is not on npm yet; until it is, path 1 (npx from
-GitHub) gives you the current tool list.
+`synthex-mcp-server` is on npm: 1.1.0 was published 2026-12-07, and
+`npx -y synthex-mcp-server` is a working install path. If an older copy is
+already installed globally or sitting in your npx cache, npx may run that
+instead; `npx -y synthex-mcp-server@latest` always fetches the current release.
+
+The MCP host config is the same as path 1 with the npm name:
+
+```json
+{
+  "mcpServers": {
+    "synthex": {
+      "command": "npx",
+      "args": ["-y", "synthex-mcp-server"]
+    }
+  }
+}
+```
 
 ### Running it locally
 
@@ -109,9 +133,148 @@ work. For Python hosts, either use path 1/2 above to run the MCP server, or call
 the HTTP API directly with `httpx`/`requests` and handle the 402 envelope
 yourself (see `GET /docs`).
 
+## First call in two minutes
+
+**There is no free tier.** Every route below is paid in USDC on Base
+(`eip155:8453`) to `0x0c121d7857eaa264A3E7D883D1496658f6E74647`. The
+cheapest paid tool on the hosted `/mcp/all` endpoint costs **$0.001**; the first
+two calls below are `verify_email` at **$0.002** and `web_read` at **$0.002**
+(measured 2026-12-17 across all 223 `/mcp/all` tools). The price you pay is
+always the amount in the live `402`, not a number printed here or in the
+package manifest. What costs nothing is the `catalogue` tool, `tools/list`, and the
+unpaid probes below: an unpaid request gets `HTTP 402` with a
+`PAYMENT-REQUIRED` header and is not charged.
+
+**Two ways to pay:**
+
+- **Per call (x402).** Give the MCP server a payer key and switch on live
+  spend. It signs an EIP-3009 authorization for the exact price and returns the
+  settlement tx hash with the result:
+
+  ```json
+  {
+    "mcpServers": {
+      "synthex": {
+        "command": "npx",
+        "args": ["-y", "synthex-mcp-server"],
+        "env": {
+          "SYNTHX_PAYER_PRIVATE_KEY": "0x<your Base wallet key holding USDC>",
+          "SYNTHX_ALLOW_LIVE_SPEND": "1"
+        }
+      }
+    }
+  }
+  ```
+
+- **Trial pass.** `POST /v1/pass/purchase/trial` costs **$0.50 for 20 calls
+  over 7 days**, on any paid route priced at $0.25 or less (all three below).
+  Buy it once through MCP (*"Use the synthex v1_pass_purchase_trial tool"*),
+  copy `pass_token` from the result, and send it as the `X-Zeux-Pass` header on
+  plain HTTP calls, as shown in each paid replay below. Add an
+  `Idempotency-Key` header so a retried call is replayed, not charged twice.
+
+Tool names: the npm/GitHub package exposes `v1_web_read`, `v1_email_verify`
+and `v1_invoice_ocr`. The hosted `https://x402.synthexforge.com/mcp/all`
+endpoint exposes the same routes as `web_read`, `verify_email` and
+`extract_invoice_text`.
+
+### 1. `web_read` — $0.002 — `POST /v1/web/read`
+
+Fetches one public page and returns its main text as clean markdown, with the
+title, canonical URL, language, publish date (when the page has one) and
+outbound links. No JavaScript rendering, no LLM.
+
+**In Claude Desktop / Cursor**, once the server is configured:
+
+> Use the synthex v1_web_read tool to read https://example.com
+
+**Free probe** (returns 402 with the price; nothing is charged):
+
+```bash
+curl -si -X POST https://x402.synthexforge.com/v1/web/read \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "https://example.com"}' | grep -iE '^HTTP/|^payment-required:'
+```
+
+Decode the requirement (scheme, network, asset, amount `2000` = $0.002, payTo):
+
+```bash
+curl -s -D - -o /dev/null -X POST https://x402.synthexforge.com/v1/web/read \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "https://example.com"}' \
+  | sed -n 's/^[Pp][Aa][Yy][Mm][Ee][Nn][Tt]-[Rr][Ee][Qq][Uu][Ii][Rr][Ee][Dd]: //p' \
+  | tr -d '\r' | base64 -d
+```
+
+**Paid replay** with a trial pass (`PASS` is the `pass_token` you bought):
+
+```bash
+PASS='ps1....'   # paste your pass_token
+curl -s -X POST https://x402.synthexforge.com/v1/web/read \
+  -H 'Content-Type: application/json' \
+  -H "X-Zeux-Pass: $PASS" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -d '{"url": "https://example.com"}'
+```
+
+### 2. `verify_email` — $0.002 — `POST /v1/email/verify`
+
+Returns a `deliverable` / `risky` / `undeliverable` verdict plus the signals
+behind it: RFC syntax, MX records, disposable-domain, role-address,
+free-provider and a typo suggestion.
+
+**In Claude Desktop / Cursor:**
+
+> Use the synthex v1_email_verify tool to check someone@example.com
+
+**Free probe:**
+
+```bash
+curl -si -X POST https://x402.synthexforge.com/v1/email/verify \
+  -H 'Content-Type: application/json' \
+  -d '{"email": "someone@example.com"}' | grep -iE '^HTTP/|^payment-required:'
+```
+
+**Paid replay** with a trial pass:
+
+```bash
+curl -s -X POST https://x402.synthexforge.com/v1/email/verify \
+  -H 'Content-Type: application/json' \
+  -H "X-Zeux-Pass: $PASS" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -d '{"email": "someone@example.com"}'
+```
+
+### 3. `extract_invoice_text` — $0.02 — `POST /v1/invoice-ocr`
+
+Upload an invoice or receipt as the multipart field `file`. Returns `vendor`,
+`amount`, `currency`, `date`, `invoice_id` and `line_items`.
+
+**Use HTTP for this one, not the stdio MCP tool.** MCP tool arguments are
+JSON, and this package sends a string `file` argument as a plain text form
+field (`toMultipart` in `src/proxy.ts`), not as a file upload. The route
+expects a real file part, so `v1_invoice_ocr` through the stdio server is not a
+working path today.
+
+**Free probe** (`invoice.pdf` is any local file; nothing is read or charged):
+
+```bash
+curl -si -X POST https://x402.synthexforge.com/v1/invoice-ocr \
+  -F 'file=@invoice.pdf' | grep -iE '^HTTP/|^payment-required:'
+```
+
+**Paid replay** with a trial pass:
+
+```bash
+curl -s -X POST https://x402.synthexforge.com/v1/invoice-ocr \
+  -H "X-Zeux-Pass: $PASS" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -F 'file=@invoice.pdf'
+```
+
 ## The tools
 
-- **185 paid tools** — one per paid route on the remote service. Each tool
+- **191 paid tools** — one per paid route on the remote service. Each tool
   carries the route's `summary` as its description, a JSON Schema derived from
   the route's request body, and the price, method, path and rail in its
   `_meta` block.
@@ -136,7 +299,7 @@ demand, not sales. Prices are USDC on Base, per call.
 | `v1_score_counterparty_score` | `POST /v1/score/counterparty-score` | $0.75 | Score an unknown counterparty before you deal with it, 0-100, from your own dated observations. |
 | `api_ebook_download` | `GET /api/ebook/download` | $29.00 | Download the full ebook 'x402 — The Agent Economy' (Facilitator Press / Synthex Forge): 121 pages, 12 chapters, 19 code blocks on building machine-native services agents pay for over x402. |
 | `v1_agent_reputation` | `POST /v1/agent-reputation` | $0.25 | Compute + sign a deterministic reputation composite ('Credit Bureau of the Agentic Economy') for an agent from its signed outcome events; required inputs: `agent`, `events`. |
-| `v1_signed_research` | `GET /v1/signed-research` | $0.50 | Generate a tamper-evident signed research brief on a requested topic (Ed25519 + SHA-256); required inputs: `topic`. |
+| `v1_signed_research` | `GET /v1/signed-research` | $0.035 | Generate a tamper-evident signed research brief on a requested topic (Ed25519 + SHA-256); required inputs: `topic`. |
 
 There is exactly one free tool by design: a paid route is a product surface,
 and this package must not become a way around it.
@@ -194,26 +357,25 @@ still work — you can inspect the whole catalogue and its prices for free.
 
 ## Inspecting the catalogue
 
-> The two commands below use the **npm registry name**, which is **not published
-> yet** — they 404 today. Use the git path instead:
-> `npx -y github:hermeschoosenone-debug/synthex-mcp-server --list-tools`
-
 ```bash
-npx -y github:hermeschoosenone-debug/synthex-mcp-server --list-tools
+npx -y synthex-mcp-server --list-tools
 ```
 
 Prints the generated manifest: every tool with its remote route and price.
 
 ```bash
-npx -y github:hermeschoosenone-debug/synthex-mcp-server --count
+npx -y synthex-mcp-server --count
 ```
+
+Both also work from GitHub with
+`npx -y github:hermeschoosenone-debug/synthex-mcp-server --list-tools` (or `--count`).
 
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-185
+191
 1
-186
+192
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
@@ -237,13 +399,13 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 
 ```bash
 $ npm run handshake
-HANDSHAKE_OK server=synthex-mcp-server version=1.1.0
+HANDSHAKE_OK server=synthex-mcp-server version=1.1.3
 HANDSHAKE_OK capabilities.tools=yes
-HANDSHAKE_OK tool_count=186
+HANDSHAKE_OK tool_count=192
 HANDSHAKE_OK free_tool_present=true
 ```
 
-`tool_count` (186) equals `--count` (185 paid + 1 free) — the server serves
+`tool_count` (192) equals `--count` (191 paid + 1 free) — the server serves
 exactly the manifest it ships.
 
 ## Regenerating the tool list
@@ -264,7 +426,7 @@ swapped or renamed route is caught.
 
 ```bash
 npm ci
-npm test        # 46 tests: payment flow, manifest integrity, secret-leak guard
+npm test        # 80 tests: payment flow, manifest integrity, secret-leak guard, README live-number gate (needs network)
 npm run lint
 npm run typecheck
 npm run build

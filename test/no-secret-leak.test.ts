@@ -13,10 +13,12 @@
  *
  * The scanner is itself proven non-vacuous: a planted key is written to a
  * TEMPORARY directory at runtime (never committed) and the scanner must find
- * it. That is why this repository contains no high-entropy 64-hex literal.
+ * it. That is why no hand-written file here contains a high-entropy 64-hex
+ * literal; the only ones allowed are examples the generator copied from the
+ * public OpenAPI document (see PUBLIC_SOURCE).
  */
 
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,6 +39,31 @@ const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', 'coverage', '.vitest'
  * The shipped manifest and every hand-written file are still scanned.
  */
 const SKIP_FILES = new Set(['src/generated/openapi.snapshot.json']);
+
+/**
+ * Files GENERATED from the public OpenAPI snapshot, by path relative to the
+ * repo root, each mapped to that snapshot. A 64-hex literal in such a file is
+ * allowed only when the very same literal is in the snapshot: it was copied
+ * from a public document (measured 2026-12-17: the `tx_hash` example of
+ * `POST /v1/evm/receipt-transfers`, a public Base transaction hash). A literal
+ * the snapshot does not carry was put there by hand and is still an offence.
+ */
+const PUBLIC_SOURCE: Readonly<Record<string, string>> = {
+  'src/generated/tools.manifest.json': 'src/generated/openapi.snapshot.json',
+};
+
+/** Lower-cased 0x+64-hex literals in the public document `rel` derives from. */
+function publicLiterals(root: string, rel: string): Set<string> {
+  const source = PUBLIC_SOURCE[rel];
+  if (!source) return new Set();
+  let content: string;
+  try {
+    content = readFileSync(join(root, source), 'utf-8');
+  } catch {
+    return new Set();
+  }
+  return new Set([...content.matchAll(KEY_SHAPED)].map((m) => m[0].toLowerCase()));
+}
 
 const TEXT_EXTENSIONS = [
   '.ts',
@@ -85,11 +112,14 @@ export function findKeyShapedLiterals(root: string): string[] {
   const offenders: string[] = [];
   for (const file of walk(root)) {
     if (!isTextFile(file)) continue;
-    if (SKIP_FILES.has(relative(root, file))) continue;
+    const rel = relative(root, file);
+    if (SKIP_FILES.has(rel)) continue;
+    const allowed = publicLiterals(root, rel);
     const content = readFileSync(file, 'utf-8');
     for (const match of content.matchAll(KEY_SHAPED)) {
       const body = match[1]!;
       if (isSyntheticHex(body)) continue;
+      if (allowed.has(match[0].toLowerCase())) continue;
       offenders.push(`${file.replace(root + '/', '')}: 0x${body.slice(0, 8)}...`);
     }
   }
@@ -119,6 +149,24 @@ describe('no private key is committed', () => {
     const found = findKeyShapedLiterals(dir);
     expect(found).toHaveLength(1);
     expect(found[0]).toContain('planted.ts');
+  });
+
+  it('allows a manifest literal only when the public OpenAPI snapshot carries it', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'synthex-keyscan-'));
+    tempDirs.push(dir);
+    mkdirSync(join(dir, 'src/generated'), { recursive: true });
+    // Built at runtime so this file itself carries no high-entropy literal.
+    const publicHash = `0x${'c95467e9'.repeat(8)}`;
+    const handPlaced = `0x${'4c0883a6'.repeat(8)}`;
+    writeFileSync(join(dir, 'src/generated/openapi.snapshot.json'), JSON.stringify({ example: publicHash }), 'utf-8');
+    writeFileSync(
+      join(dir, 'src/generated/tools.manifest.json'),
+      JSON.stringify({ examples: [publicHash], other: handPlaced }),
+      'utf-8',
+    );
+
+    const found = findKeyShapedLiterals(dir);
+    expect(found).toEqual([`src/generated/tools.manifest.json: ${handPlaced.slice(0, 10)}...`]);
   });
 
   it('does not flag a synthetic repeated-nibble value', () => {
