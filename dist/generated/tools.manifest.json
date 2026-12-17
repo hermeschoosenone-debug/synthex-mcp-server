@@ -1,8 +1,8 @@
 {
-    "generatedAt": "2026-12-07T00:23:20.917Z",
+    "generatedAt": "2026-12-17T11:17:24.585Z",
     "source": "https://x402.synthexforge.com/openapi.json",
     "sourceVersion": "2.0.0",
-    "paidToolCount": 185,
+    "paidToolCount": 191,
     "freeToolCount": 1,
     "tools": [
         {
@@ -1347,7 +1347,7 @@
         },
         {
             "name": "v1_base_token_safety",
-            "description": "Risk check for an ERC-20 token on Base from public chain data: whether the contract is verified, is a proxy, has an owner who can mint, pause, blacklist or change fees; required inputs: `address`.",
+            "description": "Is this Base token risky to buy? Returns a low/medium/high risk level with reasons from public chain data: verified source, proxy, owner mint/pause/blacklist/fee powers, top-10 holder share, liquidity pools. Use it before an agent buys, accepts or lists a token; required inputs: `address`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5489,7 +5489,7 @@
         },
         {
             "name": "v1_email_verify",
-            "description": "Check whether an email address can receive mail: RFC syntax, domain mx records, disposable-domain and role-address detection, free-provider flag and a typo suggestion, with a deliverable/risky/undeliverable verdict; required inputs: `email`.",
+            "description": "Email verification: checks whether an address can receive mail (syntax, MX records, disposable domain, role address, typo suggestion) and returns deliverable, risky or undeliverable. For list cleaning before a send; no SMTP probe. E.g. jane.doe@gmail.com -> deliverable; required inputs: `email`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -5661,6 +5661,210 @@
             },
             "operationId": "forensics_query_v1_evidence_query_post",
             "remotePath": "/v1/evidence/query"
+        },
+        {
+            "name": "v1_evm_balances",
+            "description": "Read a wallet's ETH and ERC-20 balances on Ethereum or Base at one block — use it to check it can cover a transfer. Returns e.g. block_number 70120781, native_balance 4.618287774065710922 ETH, token_balances [26268.073739 USDC], unreadable_tokens 1; required inputs: `address`, `tokens`, `chain`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "maxLength": 42,
+                        "minLength": 42,
+                        "title": "Address",
+                        "description": "The 0x-prefixed wallet address to read.",
+                        "examples": [
+                            "0x000000000000000000000000000000000000dead"
+                        ]
+                    },
+                    "tokens": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "maxItems": 20,
+                        "title": "Tokens",
+                        "description": "Up to 20 ERC-20 contract addresses; empty means native coin only.",
+                        "examples": [
+                            [
+                                "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                                "0x1111111111111111111111111111111111111111"
+                            ]
+                        ]
+                    },
+                    "chain": {
+                        "type": "string",
+                        "enum": [
+                            "ethereum",
+                            "base"
+                        ],
+                        "title": "Chain",
+                        "description": "Which chain to read: ethereum or base.",
+                        "examples": [
+                            "base"
+                        ]
+                    }
+                },
+                "required": [
+                    "address",
+                    "tokens",
+                    "chain"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/evm/balances",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.001",
+                "currency": "USD",
+                "amountAtomic": "1000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "evm_balances_v1_evm_balances_post",
+            "remotePath": "/v1/evm/balances"
+        },
+        {
+            "name": "v1_evm_ens_resolve",
+            "description": "Resolve an ENS name to its address, or an address to its ENS name, and check the two records point at each other — use it before sending funds to a name. Returns e.g. address '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045', primary_name 'vitalik.eth', forward_reverse_match true, resolver 0x231b..8e63, block_number 26625810; required inputs: `name_or_address`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "name_or_address": {
+                        "type": "string",
+                        "maxLength": 255,
+                        "minLength": 3,
+                        "title": "Name Or Address",
+                        "description": "An ENS name such as example.eth, or a 0x-prefixed address.",
+                        "examples": [
+                            "vitalik.eth"
+                        ]
+                    }
+                },
+                "required": [
+                    "name_or_address"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/evm/ens-resolve",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.001",
+                "currency": "USD",
+                "amountAtomic": "1000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "evm_ens_resolve_v1_evm_ens_resolve_post",
+            "remotePath": "/v1/evm/ens-resolve"
+        },
+        {
+            "name": "v1_evm_receipt_transfers",
+            "description": "Check if an Ethereum or Base transaction succeeded and which ERC-20 tokens moved — use it to confirm a payment landed. Returns e.g. status 'success', block_number 26625301, gas_used 66548, transfers [1010 USDC 0x07ae..5403 -> 0x05ff..f381], undecoded_logs 1; required inputs: `tx_hash`, `chain`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "tx_hash": {
+                        "type": "string",
+                        "maxLength": 66,
+                        "minLength": 66,
+                        "title": "Tx Hash",
+                        "description": "The 0x-prefixed 32-byte transaction hash (66 characters).",
+                        "examples": [
+                            "0xc95467e927f1e44f3b25b932df77a346d6f4df105763c1cc76fde515fea46033"
+                        ]
+                    },
+                    "chain": {
+                        "type": "string",
+                        "enum": [
+                            "ethereum",
+                            "base"
+                        ],
+                        "title": "Chain",
+                        "description": "Which chain to read: ethereum or base.",
+                        "examples": [
+                            "ethereum"
+                        ]
+                    }
+                },
+                "required": [
+                    "tx_hash",
+                    "chain"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/evm/receipt-transfers",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.001",
+                "currency": "USD",
+                "amountAtomic": "1000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "evm_receipt_transfers_v1_evm_receipt_transfers_post",
+            "remotePath": "/v1/evm/receipt-transfers"
         },
         {
             "name": "v1_finance_attested_evidence",
@@ -6619,7 +6823,7 @@
         },
         {
             "name": "v1_invoice_ocr",
-            "description": "Extract structured fields (vendor, amount, date, line items) from an uploaded invoice or receipt; required inputs: `file`.",
+            "description": "Invoice OCR: reads an uploaded invoice or receipt and returns vendor, amount, currency, date, invoice number and line items as JSON fields. For bookkeeping and expense agents that need the fields rather than raw text. E.g. file=invoice.pdf -> one JSON record; required inputs: `file`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -8033,6 +8237,53 @@
             },
             "operationId": "nav_attest_v1_nav_attest_post",
             "remotePath": "/v1/nav/attest"
+        },
+        {
+            "name": "v1_net_domain_profile",
+            "description": "Look up a domain's live A, AAAA, MX, NS and TXT records and parse its SPF and DMARC policy into plain fields, in one call — use it before an agent emails, trusts or sends traffic to a domain it has not seen. E.g. example.com -> null_mx true, spf.all 'fail', dmarc.policy 'reject'; required input: `domain`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "domain": {
+                        "type": "string",
+                        "description": "Query parameter `domain`."
+                    }
+                }
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/net/domain-profile",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "domain"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.01",
+                "currency": "USD",
+                "amountAtomic": "10000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "net_domain_profile_v1_net_domain_profile_get",
+            "remotePath": "/v1/net/domain-profile"
         },
         {
             "name": "v1_observability_trace_ingest",
@@ -13409,13 +13660,25 @@
         },
         {
             "name": "v1_signed_research",
-            "description": "Generate a tamper-evident signed research brief on a requested topic (Ed25519 + SHA-256); required inputs: `topic`.",
+            "description": "Web research with citations: answers one question from current web sources as a brief where every sentence quotes the source it cites [n], Ed25519-signed. Replaces a search, several page reads and a summary. E.g. 'What changed in the x402 v2 payment headers?'; required inputs: `question`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
+                    "question": {
+                        "type": "string",
+                        "description": "Query parameter `question`."
+                    },
                     "topic": {
                         "type": "string",
                         "description": "Query parameter `topic`."
+                    },
+                    "max_sources": {
+                        "type": "string",
+                        "description": "Query parameter `max_sources`."
+                    },
+                    "recency_days": {
+                        "type": "string",
+                        "description": "Query parameter `recency_days`."
                     }
                 }
             },
@@ -13433,7 +13696,10 @@
                 "hasBody": false,
                 "multipart": false,
                 "queryParams": [
-                    "topic"
+                    "question",
+                    "topic",
+                    "max_sources",
+                    "recency_days"
                 ],
                 "headerParams": [
                     "X-Zeux-Pass",
@@ -13441,9 +13707,9 @@
                 ]
             },
             "pricing": {
-                "amountUsd": "0.50",
+                "amountUsd": "0.035",
                 "currency": "USD",
-                "amountAtomic": "500000",
+                "amountAtomic": "35000",
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
@@ -13675,7 +13941,7 @@
         },
         {
             "name": "v1_social_search",
-            "description": "Multi-channel social-signal search across YouTube, V2EX and rss (bbc World); required inputs: `q`.",
+            "description": "Social media search: one query across YouTube, V2EX and RSS news (BBC World), returning title, link, snippet and date per result and a stated status for any channel that is down. For checking what is being said about a topic. E.g. q=bitcoin etf, limit=5; required inputs: `q`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -14441,6 +14707,125 @@
             },
             "operationId": "task_acceptance_v1_task_acceptance_post",
             "remotePath": "/v1/task/acceptance"
+        },
+        {
+            "name": "v1_text_keywords",
+            "description": "Ranked keywords and key phrases of your text, each with a score and count — use it for document tags or search terms that must repeat: same text, same list. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3); required inputs: `text`, `max_keywords`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "maxLength": 20000,
+                        "minLength": 1,
+                        "title": "Text",
+                        "description": "The text to extract keywords from, up to 20,000 characters.",
+                        "examples": [
+                            "Rooftop solar panels lower electricity bills. Solar panels need direct sunlight, and battery storage holds solar power for the night. Battery storage is getting cheaper."
+                        ]
+                    },
+                    "max_keywords": {
+                        "type": "integer",
+                        "maximum": 50,
+                        "minimum": 1,
+                        "title": "Max Keywords",
+                        "description": "How many keywords to return, 1 to 50.",
+                        "examples": [
+                            5
+                        ]
+                    }
+                },
+                "required": [
+                    "text",
+                    "max_keywords"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/text/keywords",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.0075",
+                "currency": "USD",
+                "amountAtomic": "7500",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "text_keywords_v1_text_keywords_post",
+            "remotePath": "/v1/text/keywords"
+        },
+        {
+            "name": "v1_text_outline",
+            "description": "Turn a long text or markdown document into a nested outline: `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.'; required inputs: `text`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "Text",
+                        "description": "Markdown or plain text, up to 50,000 characters.",
+                        "examples": [
+                            "# Install\nRun pip install acme. It needs Python 3.10.\n\n## Configure\nSet ACME_KEY before the first run.\n\n# Usage\nCall acme.run() with a file path.\n"
+                        ]
+                    }
+                },
+                "required": [
+                    "text"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/text/outline",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.0075",
+                "currency": "USD",
+                "amountAtomic": "7500",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "text_outline_v1_text_outline_post",
+            "remotePath": "/v1/text/outline"
         },
         {
             "name": "v1_uptime_attest",
@@ -15414,7 +15799,7 @@
         },
         {
             "name": "v1_web_read",
-            "description": "Fetch one public web page and return its main text as clean markdown, with title, canonical URL, language, publish date when present and outbound links; required inputs: `url`.",
+            "description": "Web page to markdown: fetches one public URL and returns its main text as clean markdown with title, canonical URL, language, publish date and outbound links. For reading a page found by search; no JavaScript rendering. E.g. python.org/about/ -> 'About Python', 412 words; required inputs: `url`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -15456,9 +15841,9 @@
                 ]
             },
             "pricing": {
-                "amountUsd": "0.003",
+                "amountUsd": "0.002",
                 "currency": "USD",
-                "amountAtomic": "3000",
+                "amountAtomic": "2000",
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "assetSymbol": "USDC",
                 "network": "eip155:8453",
