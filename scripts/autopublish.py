@@ -8,7 +8,8 @@ Run hourly from cron (see scripts/AUTOPUBLISH.md). One run:
   2. decide whether a release is needed: the live OpenAPI spec produces a tool
      set that differs from the manifest inside the latest npm tarball, OR
      package.json carries a version npm does not have yet
-  3. gates: regenerate manifest, lint, typecheck, test, build, MCP handshake
+  3. gates: regenerate manifest, re-sync the README's live numbers
+     (`npm run readme:sync`), lint, typecheck, test, build, MCP handshake
   4. PAYMENT TEST (all must pass, otherwise nothing is published):
        a. through the built MCP server (no key) every tool under test must
           advertise the production wallet, USDC on Base, and the manifest price
@@ -212,6 +213,12 @@ def main() -> int:
             log("up to date; nothing to release")
             return 0
 
+        # `npm test` gates README.md against the live service and the manifest
+        # just regenerated (tool counts, snapshot lag), so bring it in line first.
+        stage = "readme-sync"
+        run(["npm", "run", "readme:sync"], cwd=repo, stage=stage, timeout=180)
+        log("readme:sync: ok")
+
         stage = "gates"
         for name, cmd in (("lint", ["npm", "run", "lint"]), ("typecheck", ["npm", "run", "typecheck"]),
                           ("test", ["npm", "test"]), ("build", ["npm", "run", "build"])):
@@ -320,9 +327,9 @@ def main() -> int:
         try:
             branch = f"release/{version}"
             run(["git", "checkout", "-q", "-b", branch], cwd=repo)
-            run(["git", "add", "package.json", "package-lock.json", "src/generated"], cwd=repo)
+            run(["git", "add", "package.json", "package-lock.json", "src/generated", "README.md"], cwd=repo)
             run(["git", "-c", "user.name=hermeschoosenone-debug", "-c", "user.email=hermeschoosenone-debug@users.noreply.github.com",
-                 "commit", "-q", "-m", f"release {version}: manifest + version as published to npm"], cwd=repo)
+                 "commit", "-q", "-m", f"release {version}: manifest, README numbers + version as published to npm"], cwd=repo)
             run(["git", "push", "-q", "origin", branch], cwd=repo, timeout=120)
             body_md = (f"<!-- claude-projects-attribution: {json.dumps({'github_login': 'hermeschoosenone-debug'})} -->\n"
                        "_Requested by **rizz** · [project thread](https://claude.ai/code/project/chan_01P7NZrhdWxG84HgB1wh5z4n?thread=cmsg_01P7NZrhdWxG84HgB1wh5z4n3qn7cihwyYx1AUvpKxLKpV)_\n\n"
