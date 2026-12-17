@@ -1,6 +1,6 @@
 {
   "name": "synthex-mcp-server",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "MCP server for the Synthex Forge x402 paid service catalogue. Exposes every paid remote route as an MCP tool, with real x402 (EIP-3009 USDC) payment.",
   "license": "MIT",
   "author": "Synthex Forge <enquiries@ziixcapital.com>",
@@ -52,6 +52,8 @@
     "pretest": "npm run build",
     "generate": "tsx scripts/generate-manifest.ts",
     "generate:check": "tsx scripts/generate-manifest.ts --check",
+    "readme:check": "tsx scripts/readme-live.ts --check",
+    "readme:sync": "tsx scripts/readme-live.ts --write",
     "handshake": "node scripts/handshake.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
