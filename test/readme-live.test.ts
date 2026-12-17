@@ -78,6 +78,24 @@ every one of the 15 carried \`x402.price_usd\`.
 > reported **14 paid and 7 free HTTP routes** on 2026-12-01, so the package
 > snapshot is **3** paid routes behind.
 
+> The package itself ships **11 paid tools + 1 free tool** (12 total).
+
+- **11 paid tools** — one per paid route on the remote service.
+
+Prints the tool counts, one number per line — paid, free, total:
+
+\`\`\`
+11
+1
+12
+\`\`\`
+
+\`\`\`
+HANDSHAKE_OK tool_count=12
+\`\`\`
+
+\`tool_count\` (12) equals \`--count\` (11 paid + 1 free).
+
 Every route is paid in USDC on Base
 (\`eip155:8453\`) to \`${PAY_TO}\`. The
 cheapest paid tool on the hosted \`/mcp/all\` endpoint costs **$0.001**; the first
@@ -179,6 +197,29 @@ describe('readme-live checker (offline fixture)', () => {
     expect(synced).toContain('amount `2000` = $0.002');
     expect(synced).toContain('served **15 tools** (14 paid, 1 free) when measured on 2026-12-17');
     expect(synced).not.toContain('2026-12-01');
+  });
+
+  it('catches package tool counts left behind by a regenerated manifest', () => {
+    const grown: LiveSurface = { ...LIVE, packagePaidTools: 14 };
+    const problems = checkReadme(GOOD, grown);
+    for (const slot of [
+      'package tool counts (snapshot note)',
+      'package paid tool count (tools section)',
+      'package --count output',
+      'package handshake tool_count',
+      'package tool_count equals --count',
+      'package snapshot lag',
+    ]) {
+      expect(problems.some((p) => p.includes(`[${slot}]`)), slot).toBe(true);
+    }
+    const synced = syncReadme(GOOD, grown);
+    expect(checkReadme(synced, grown)).toEqual([]);
+    expect(synced).toContain('ships **14 paid tools + 1 free tool** (15 total)');
+    expect(synced).toContain('- **14 paid tools** — one per paid route');
+    expect(synced).toContain('total:\n\n```\n14\n1\n15\n```');
+    expect(synced).toContain('HANDSHAKE_OK tool_count=15');
+    expect(synced).toContain('`tool_count` (15) equals `--count` (14 paid + 1 free)');
+    expect(synced).toContain('snapshot is **0** paid routes behind');
   });
 
   it('sync refuses to rewrite a payTo address', () => {

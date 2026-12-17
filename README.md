@@ -79,11 +79,11 @@ That served **223 tools** (191 paid, 32 free) when measured on 2026-12-17 (`tool
 `x402.price_usd`, `x402.httpRoute` and `x402.payTo`.
 
 > Counts above are live-service measurements, not package constants. The package
-> itself ships **185 paid tools + 1 free tool** (186 total), regenerated from
+> itself ships **191 paid tools + 1 free tool** (192 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. `GET https://x402.synthexforge.com/v1/public/stats`
 > reported **191 paid and 157 free HTTP routes** on 2026-12-17, so the package
-> snapshot is **6** paid routes behind. Run `npm run generate:check` to see
+> snapshot is **0** paid routes behind. Run `npm run generate:check` to see
 > which routes differ.
 >
 > The live numbers in this README (flagship prices, tool counts, route counts)
@@ -274,7 +274,7 @@ curl -s -X POST https://x402.synthexforge.com/v1/invoice-ocr \
 
 ## The tools
 
-- **185 paid tools** — one per paid route on the remote service. Each tool
+- **191 paid tools** — one per paid route on the remote service. Each tool
   carries the route's `summary` as its description, a JSON Schema derived from
   the route's request body, and the price, method, path and rail in its
   `_meta` block.
@@ -357,9 +357,9 @@ Both also work from GitHub with
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-185
+191
 1
-186
+192
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
@@ -385,11 +385,11 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 $ npm run handshake
 HANDSHAKE_OK server=synthex-mcp-server version=1.1.2
 HANDSHAKE_OK capabilities.tools=yes
-HANDSHAKE_OK tool_count=186
+HANDSHAKE_OK tool_count=192
 HANDSHAKE_OK free_tool_present=true
 ```
 
-`tool_count` (186) equals `--count` (185 paid + 1 free) — the server serves
+`tool_count` (192) equals `--count` (191 paid + 1 free) — the server serves
 exactly the manifest it ships.
 
 ## Regenerating the tool list

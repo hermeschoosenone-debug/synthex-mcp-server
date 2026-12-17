@@ -18,6 +18,9 @@
  *   - the 402 `accepts[0].amount` and `payTo` of every flagship route
  *   - `tools/list` on /mcp and /mcp/all (total, paid, free, per-tool price)
  *   - `GET /v1/public/stats` paid/free route counts
+ * Also gated, from the committed manifest rather than the network: the tool
+ * counts the package itself ships (`paidToolCount` + the free `catalogue`), so
+ * `npm run generate && npm run readme:sync` leaves no stale package count.
  *
  * Every README number the gate owns is a named "slot": a regex whose named
  * groups are compared with the live value. Dates are never compared (a
@@ -123,6 +126,14 @@ function enclosingFlagshipRoute(readme: string, index: number): string | undefin
 
 function listingCounts(l: ToolListing): Record<string, string> {
   return { total: String(l.total), paid: String(l.paid), free: String(l.free) };
+}
+
+/**
+ * Counts the package itself serves: one tool per paid route in the committed
+ * manifest, plus the single free `catalogue` tool.
+ */
+function packageCounts(live: LiveSurface): { paid: string; total: string } {
+  return { paid: String(live.packagePaidTools), total: String(live.packagePaidTools + 1) };
 }
 
 const DATE = '(?<date>\\d{4}-\\d{2}-\\d{2})';
@@ -260,6 +271,36 @@ export const SLOTS: readonly Slot[] = [
     expect: (_g, { live }) => ({
       behind: String(Math.max(0, live.stats.paidEndpoints - live.packagePaidTools)),
     }),
+  },
+  {
+    id: 'package tool counts (snapshot note)',
+    pattern: /ships\s+\*\*(?<paid>\d+) paid tools \+ 1 free tool\*\*\s+\((?<total>\d+)\s+total\)/gd,
+    min: 1,
+    expect: (_g, { live }) => packageCounts(live),
+  },
+  {
+    id: 'package paid tool count (tools section)',
+    pattern: /^- \*\*(?<paid>\d+) paid tools\*\* — one per paid route/gmd,
+    min: 1,
+    expect: (_g, { live }) => ({ paid: packageCounts(live).paid }),
+  },
+  {
+    id: 'package --count output',
+    pattern: /paid, free, total:\s+```\n(?<paid>\d+)\n1\n(?<total>\d+)\n```/gd,
+    min: 1,
+    expect: (_g, { live }) => packageCounts(live),
+  },
+  {
+    id: 'package handshake tool_count',
+    pattern: /HANDSHAKE_OK tool_count=(?<total>\d+)/gd,
+    min: 1,
+    expect: (_g, { live }) => ({ total: packageCounts(live).total }),
+  },
+  {
+    id: 'package tool_count equals --count',
+    pattern: /`tool_count` \((?<total>\d+)\) equals `--count` \((?<paid>\d+) paid \+ 1 free\)/gd,
+    min: 1,
+    expect: (_g, { live }) => packageCounts(live),
   },
   {
     id: 'top-10 table price',
