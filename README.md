@@ -1,5 +1,7 @@
 # synthex-mcp-server
 
+[![synthex-mcp-server MCP server](https://glama.ai/mcp/servers/hermeschoosenone-debug/synthex-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/hermeschoosenone-debug/synthex-mcp-server)
+
 An MCP (Model Context Protocol) server for the **Synthex Forge x402** service catalogue.
 
 Every paid route on the remote service at
@@ -8,6 +10,10 @@ an MCP tool. Calling a paid tool proxies the request to the remote route, pays
 for it with the [x402](https://x402.org) protocol (USDC on Base mainnet,
 EIP-3009 `transferWithAuthorization`), and returns the result together with the
 **on-chain settlement transaction hash**.
+
+## Try it on Glama
+
+This server is listed on [Glama](https://glama.ai/mcp/servers/hermeschoosenone-debug/synthex-mcp-server). There you can browse its tools and check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
 
 ## What this package is — and is not
 
