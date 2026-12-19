@@ -144,3 +144,17 @@ describe('gateway tools', () => {
     }
   });
 });
+
+describe('structured output', () => {
+  it('every tool in both sets declares an outputSchema whose `result` accepts any JSON value', () => {
+    for (const set of ['default', 'all'] as const) {
+      for (const t of buildToolList(MANIFEST, set)) {
+        if (t.name === 'catalogue') continue;
+        expect(t.outputSchema, t.name).toBeDefined();
+      }
+    }
+    const flagship = buildToolList(MANIFEST, 'default').find((t) => t.name === 'verify_email');
+    const result = (flagship?.outputSchema?.['properties'] as Record<string, Record<string, unknown>>)['result'];
+    expect(result?.['type']).toBeUndefined();
+  });
+});

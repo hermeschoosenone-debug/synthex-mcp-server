@@ -287,8 +287,7 @@ export function resultSchema(fields: readonly string[]): JsonSchema {
   const properties: Record<string, unknown> = {};
   for (const f of fields) properties[f] = { description: `Response field \`${f}\`.` };
   return {
-    type: 'object',
-    description: 'Parsed JSON body returned by the remote route.',
+    description: 'Parsed JSON body returned by the remote route (an object for every route that answers JSON).',
     properties,
     additionalProperties: true,
   };
