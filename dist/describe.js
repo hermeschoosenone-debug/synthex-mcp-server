@@ -13,7 +13,7 @@
  *   4. what it returns (key fields)
  */
 /** Phrases the hosted service uses as filler where no real doc exists. */
-const GENERIC_PARAM = /(this operation (operates on|acts on)|See the schema for its type|the operation (concerns|acts on)|the operation evaluates\.?$|^Query parameter `)/i;
+const GENERIC_PARAM = /(this operation (operates on|acts on)|See the schema for its type|the operation (concerns|acts on)|the operation evaluates\.?$|See the operation description for its meaning|^Query parameter `)/i;
 /** True when a parameter description is filler rather than documentation. */
 export function isGenericParamDoc(description) {
     if (typeof description !== 'string')

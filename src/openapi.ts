@@ -197,6 +197,8 @@ export interface DiscoveredRoute {
   readonly requestSchema?: JsonSchema;
   readonly responseSchema?: JsonSchema;
   readonly queryParams: readonly string[];
+  /** Full OpenAPI definition of each query parameter (schema, docs, required). */
+  readonly queryDefs: Readonly<Record<string, Record<string, unknown>>>;
   readonly headerParams: readonly string[];
   readonly hasBody: boolean;
   readonly multipart: boolean;
@@ -258,12 +260,16 @@ export function discoverPaidRoutes(doc: OpenApiDocument): DiscoveredRoute[] {
         ? (op['parameters'] as Record<string, unknown>[])
         : [];
       const queryParams: string[] = [];
+      const queryDefs: Record<string, Record<string, unknown>> = {};
       const headerParams: string[] = [];
       for (const p of parameters) {
         const name = String(p['name'] ?? '');
         const where = String(p['in'] ?? '');
         if (!name) continue;
-        if (where === 'query') queryParams.push(name);
+        if (where === 'query') {
+          queryParams.push(name);
+          queryDefs[name] = p;
+        }
         else if (where === 'header') headerParams.push(name);
       }
 
@@ -320,6 +326,7 @@ export function discoverPaidRoutes(doc: OpenApiDocument): DiscoveredRoute[] {
         ...(requestSchema ? { requestSchema } : {}),
         ...(responseSchema ? { responseSchema } : {}),
         queryParams,
+        queryDefs,
         headerParams,
         hasBody,
         multipart,
@@ -373,11 +380,20 @@ export function routesToTools(routes: readonly DiscoveredRoute[]): ToolDefinitio
       }
     }
 
-    // Query parameters for GET routes are part of the tool's input.
+    // Query parameters for GET routes are part of the tool's input. Keep the
+    // route's own schema, description, example and `required` flag.
     for (const q of route.queryParams) {
-      if (!(q in properties)) {
-        properties[q] = { type: 'string', description: `Query parameter \`${q}\`.` };
-      }
+      if (q in properties) continue;
+      const def = route.queryDefs[q] ?? {};
+      const schema = (def['schema'] && typeof def['schema'] === 'object'
+        ? { ...(def['schema'] as Record<string, unknown>) }
+        : { type: 'string' }) as Record<string, unknown>;
+      const description = typeof def['description'] === 'string' ? def['description'] : schema['description'];
+      if (typeof description === 'string' && description) schema['description'] = description;
+      else delete schema['description'];
+      if (def['example'] !== undefined && schema['examples'] === undefined) schema['examples'] = [def['example']];
+      properties[q] = schema;
+      if (def['required'] === true) required.push(q);
     }
 
     const inputSchema: JsonSchema = {

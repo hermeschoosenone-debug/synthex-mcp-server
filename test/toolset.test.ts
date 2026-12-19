@@ -158,3 +158,14 @@ describe('structured output', () => {
     expect(result?.['type']).toBeUndefined();
   });
 });
+
+describe('required query parameters', () => {
+  it('keeps OpenAPI-required query parameters required (a GET without them is a 422 that still got paid for)', () => {
+    const gas = MANIFEST.tools.find((t) => t.name === 'v1_base_gas_estimate');
+    expect(gas?.inputSchema['required']).toEqual(['gas_limit']);
+    const bridge = MANIFEST.tools.find((t) => t.name === 'v1_bridge_quote');
+    expect(bridge?.inputSchema['required']).toEqual(['from_chain', 'to_chain', 'token', 'amount']);
+    const flagship = buildToolList(MANIFEST, 'default').find((t) => t.name === 'estimate_gas');
+    expect(flagship?.inputSchema.required).toEqual(['gas_limit']);
+  });
+});
