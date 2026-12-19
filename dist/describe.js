@@ -358,7 +358,14 @@ export function behaviour(tool) {
 }
 /** Compose the full A-template description for a catalogue tool. */
 export function composeDescription(tool) {
-    const blurb = (tool.blurb ?? tool.description).trim();
+    // Keep the lead to ~65 words: whole sentences, never cut mid-sentence.
+    const sentences = (tool.blurb ?? tool.description).trim().split(/(?<=[.?!])\s+(?=[A-Z])/);
+    let blurb = sentences[0] ?? '';
+    for (const next of sentences.slice(1)) {
+        if ((blurb + ' ' + next).split(/\s+/).length > 65)
+            break;
+        blurb += ` ${next}`;
+    }
     const parts = [blurb, useWhen(tool), behaviour(tool)];
     const fields = tool.outputFields ?? [];
     if (fields.length > 0) {
