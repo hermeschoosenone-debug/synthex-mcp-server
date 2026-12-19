@@ -441,7 +441,7 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 
 ```bash
 $ npm run handshake
-HANDSHAKE_OK server=synthex-mcp-server version=1.2.0
+HANDSHAKE_OK server=synthex-mcp-server version=1.2.1
 HANDSHAKE_OK capabilities.tools=yes
 HANDSHAKE_OK tool_count=195
 HANDSHAKE_OK free_tool_present=true

@@ -49,7 +49,10 @@ function lintTool(tool: Tool, opts: { strictNames: boolean }): Finding[] {
     add('warn', 'description should open with a capitalised verb phrase, not a question');
   }
   if (!/(Paid:|Free:)/.test(d)) add('error', 'missing "Paid:"/"Free:" behaviour sentence');
-  if (!/Use it/.test(d)) add('error', 'missing "Use it when ..." usage sentence');
+  if (!/Use it when/.test(d)) add('error', 'missing "Use it when ..." usage sentence');
+  if (/Paid:/.test(d) && !/not charged if the call fails/.test(d)) add('error', 'missing the no-charge-on-failure sentence');
+  if (/Paid:/.test(d) && !/typically/.test(d)) add('error', 'missing the latency sentence');
+  if (opts.strictNames && !/prefer /.test(d)) add('error', 'default-set tool names no sibling to prefer ("prefer X when ...")');
   if (!/Returns /.test(d)) add('error', 'missing "Returns ..." output sentence');
   if (/payTo|PRICE:|HOW TO PAY|0x[0-9a-fA-F]{40}/.test(d)) add('error', 'payment boilerplate or address in description');
 

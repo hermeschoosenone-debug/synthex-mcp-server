@@ -18,7 +18,7 @@ import { FLAGSHIPS, resultSchema } from './flagships.js';
 import { CALL_TOOL, DEFAULT_MAX_PRICE_USD, DESCRIBE_TOOL, GATEWAY_TOOLS, SEARCH_TOOL, describeService, gatewayTools, resolveService, searchServices, } from './gateway.js';
 import { FREE_TOOL_NAME, } from './types.js';
 const SERVER_NAME = 'synthex-mcp-server';
-const SERVER_VERSION = '1.2.0';
+const SERVER_VERSION = '1.2.1';
 const INSTRUCTIONS = [
     'Synthex Forge x402 MCP server.',
     '',
