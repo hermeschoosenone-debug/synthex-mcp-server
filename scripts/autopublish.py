@@ -248,7 +248,7 @@ def main() -> int:
         candidates = [k for k in added + changed if k in new_by
                       and int(new_by[k]["pricing"]["amountAtomic"]) <= MAX_TEST_ATOMIC and synth_body(new_by[k]) is not None]
         candidates.sort(key=lambda k: int(new_by[k]["pricing"]["amountAtomic"]))
-        if candidates:
+        if candidates and not os.environ.get("AUTOPUBLISH_CANARY"):  # an explicit canary wins over auto-picked routes
             key = candidates[0]
             t = new_by[key]
             method, route, body = t["endpoint"]["method"], t["remotePath"], synth_body(t)
