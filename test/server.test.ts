@@ -19,7 +19,7 @@ async function connect(baseUrl: string) {
     SYNTHX_BASE_URL: baseUrl,
     SYNTHX_TIMEOUT_MS: '10000',
   });
-  const server = createServer(config);
+  const server = createServer(config, 'all');
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: 'test-client', version: '1.0.0' });
   await Promise.all([

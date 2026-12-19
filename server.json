@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.hermeschoosenone-debug/synthex-mcp-server",
+  "description": "Focused 13-tool MCP list that reaches all 194 paid Synthex Forge x402 routes (USDC on Base) via search, describe and call tools.",
+  "version": "1.2.0",
+  "repository": {
+    "url": "https://github.com/hermeschoosenone-debug/synthex-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registry_type": "npm",
+      "identifier": "synthex-mcp-server",
+      "version": "1.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environment_variables": [
+        {
+          "name": "SYNTHX_PAYER_PRIVATE_KEY",
+          "description": "Base wallet private key that signs x402 payments. Read from the environment only.",
+          "is_secret": true,
+          "is_required": false
+        },
+        {
+          "name": "SYNTHX_ALLOW_LIVE_SPEND",
+          "description": "Set to 1 to permit real on-chain payment. Off by default.",
+          "is_required": false
+        },
+        {
+          "name": "SYNTHX_TOOLSET",
+          "description": "Set to all to list every per-route tool instead of the 13-tool default.",
+          "is_required": false
+        }
+      ]
+    }
+  ]
+}

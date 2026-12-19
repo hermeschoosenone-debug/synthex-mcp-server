@@ -26,7 +26,7 @@ if (!existsSync(cli)) {
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [cli],
-  env: { ...process.env, SYNTHX_PAYER_PRIVATE_KEY: '', SYNTHX_ALLOW_LIVE_SPEND: '' },
+  env: { ...process.env, SYNTHX_PAYER_PRIVATE_KEY: '', SYNTHX_ALLOW_LIVE_SPEND: '', SYNTHX_TOOLSET: 'all' },
   stderr: 'inherit',
 });
 
