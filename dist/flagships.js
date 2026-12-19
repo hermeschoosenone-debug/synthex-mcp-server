@@ -11,7 +11,7 @@
  * documents: nothing here is a latency or accuracy claim the route does not
  * make itself.
  */
-const PAID = (price, sync = 'synchronous, one response') => `Paid: ${price} USDC per call via x402 on Base (eip155:8453), not charged if the call fails; read-only, repeat calls are safe; ${sync}, typically answering in a few seconds.`;
+const PAID = (price, sync = 'synchronous, one response') => `Paid: ${price} USDC per call via x402 on Base (eip155:8453), not charged if the call fails; read-only, repeat calls are safe; ${sync}.`;
 export const FLAGSHIPS = [
     {
         name: 'read_web_page',

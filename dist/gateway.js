@@ -203,7 +203,7 @@ export function gatewayTools(manifest) {
             title: 'Call any catalogue route',
             description: `Call any paid catalogue route by id and pay for it with x402, reaching all ${n} routes. ` +
                 `Use it when the route you need is not in the tool list, after search_services and describe_service; prefer the listed flagship tools for the ten common tasks, which carry typed arguments. ` +
-                `Paid: the route's own price in USDC on Base (eip155:8453), signed by the server's payer key and not charged if the call fails, typically answering in a few seconds; refuses any route priced above max_price_usd (default $${DEFAULT_MAX_PRICE_USD.toFixed(2)}) before paying; ` +
+                `Paid: the route's own price in USDC on Base (eip155:8453), signed by the server's payer key and not charged if the call fails; synchronous; refuses any route priced above max_price_usd (default $${DEFAULT_MAX_PRICE_USD.toFixed(2)}) before paying; ` +
                 `side effects depend on the route (describe_service lists them), so it is not marked read-only. ` +
                 `Returns status, remote route, settlement_tx (the on-chain hash) and the route's JSON result.`,
             inputSchema: {
