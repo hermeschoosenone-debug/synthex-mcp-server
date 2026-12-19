@@ -65,6 +65,22 @@ export interface ToolDefinition {
   readonly operationId: string;
   /** The route path on the remote service. */
   readonly remotePath: string;
+  /** Verb_noun name used on the hosted /mcp surfaces; callable as an alias. */
+  readonly alias?: string;
+  /** Short display title. */
+  readonly title?: string;
+  /** What the route does, boilerplate-free (first sentence of the description). */
+  readonly blurb?: string;
+  /** Behaviour hints, taken from the hosted surface. */
+  readonly annotations?: {
+    readonly readOnlyHint: boolean;
+    readonly idempotentHint: boolean;
+    readonly openWorldHint: boolean;
+  };
+  /** Key response fields, for the description and outputSchema. */
+  readonly outputFields?: readonly string[];
+  /** How many more response fields exist beyond `outputFields`. */
+  readonly outputMore?: number;
 }
 
 /** The committed, offline-capable tool manifest. */

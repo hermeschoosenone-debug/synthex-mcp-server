@@ -23,6 +23,19 @@ import {
   isBinarySchema,
   type ProxyConfig,
 } from './proxy.js';
+import { composeDescription } from './describe.js';
+import { FLAGSHIPS, resultSchema, type Flagship } from './flagships.js';
+import {
+  CALL_TOOL,
+  DEFAULT_MAX_PRICE_USD,
+  DESCRIBE_TOOL,
+  GATEWAY_TOOLS,
+  SEARCH_TOOL,
+  describeService,
+  gatewayTools,
+  resolveService,
+  searchServices,
+} from './gateway.js';
 import {
   FREE_TOOL_NAME,
   type JsonSchema,
@@ -31,7 +44,7 @@ import {
 } from './types.js';
 
 const SERVER_NAME = 'synthex-mcp-server';
-const SERVER_VERSION = '1.1.3';
+const SERVER_VERSION = '1.2.0';
 
 const INSTRUCTIONS = [
   'Synthex Forge x402 MCP server.',
@@ -45,7 +58,10 @@ const INSTRUCTIONS = [
   'If a payer key is not configured, a paid call returns an isError result carrying',
   'the exact payment requirements. It is never silently stubbed.',
   '',
-  'The `catalogue` tool is free: it reads the live public catalogue with no payment.',
+  'Default toolset: search_services (free) finds a route by need, describe_service',
+  '(free) shows its schema and an example, call_service pays for ANY route in the',
+  'catalogue, and ten flagship tools cover the most common tasks. Set',
+  'SYNTHX_TOOLSET=all to list every per-route tool instead.',
 ].join('\n');
 
 /** The committed tool manifest, loaded once at import time. */
@@ -101,61 +117,191 @@ function withFileHints(tool: ToolDefinition): JsonSchema {
   return { ...tool.inputSchema, properties: hinted };
 }
 
-/** Convert an internal tool definition into the MCP `Tool` shape. */
-export function toMcpTool(tool: ToolDefinition): Tool {
-  const priceLabel = `${tool.pricing.amountUsd} ${tool.pricing.currency}`;
+
+/** Which tools `tools/list` returns. */
+export type Toolset = 'default' | 'all';
+
+/** Read SYNTHX_TOOLSET: "all" (or "full") lists every route; anything else is the default. */
+export function toolsetFromEnv(env: NodeJS.ProcessEnv = process.env): Toolset {
+  const v = (env['SYNTHX_TOOLSET'] ?? '').trim().toLowerCase();
+  return v === 'all' || v === 'full' ? 'all' : 'default';
+}
+
+/** The generic response envelope every paid tool returns as structuredContent. */
+function envelopeSchema(result: JsonSchema): Tool['outputSchema'] {
   return {
-    name: tool.name,
-    title: tool.description.slice(0, 120) || tool.name,
-    description:
-      `${tool.description}\n\n` +
-      `Remote route: ${tool.endpoint.method} ${tool.remotePath} ` +
-      `(${priceLabel} ${tool.pricing.rail} on ${tool.pricing.network}).`,
-    inputSchema: withFileHints(tool) as Tool['inputSchema'],
-    ...(tool.outputSchema
-      ? { outputSchema: tool.outputSchema as Tool['outputSchema'] }
-      : {}),
-    annotations: {
-      readOnlyHint: tool.endpoint.method === 'GET',
-      destructiveHint: false,
-      idempotentHint: tool.endpoint.method === 'GET',
-      openWorldHint: true,
+    type: 'object',
+    properties: {
+      status: { type: 'integer', description: 'HTTP status of the remote route (200 on success).' },
+      tool: { type: 'string', description: 'Catalogue id of the route that was called.' },
+      remote: { type: 'string', description: 'The remote "METHOD /path" that served the call.' },
+      payment: { type: 'string', description: 'Present when a payment was signed and submitted.' },
+      settlement_tx: { type: 'string', description: 'On-chain transaction hash of the USDC settlement, when paid.' },
+      settlement: { type: 'object', description: 'Full settlement receipt from the facilitator, when paid.' },
+      payment_required: { type: 'array', description: 'x402 payment requirements, present when the route answered 402.' },
+      result,
     },
-    _meta: {
-      'synthex.io/price': {
-        amount: tool.pricing.amountUsd,
-        currency: tool.pricing.currency,
-        amountAtomic: tool.pricing.amountAtomic,
-        asset: tool.pricing.asset,
-        assetSymbol: tool.pricing.assetSymbol,
-        network: tool.pricing.network,
-        payTo: tool.pricing.payTo,
-        scheme: tool.pricing.scheme,
-        rail: tool.pricing.rail,
-      },
-      'synthex.io/endpoint': {
-        method: tool.endpoint.method,
-        path: tool.endpoint.path,
-        baseUrl: 'https://x402.synthexforge.com',
-      },
-      'synthex.io/operationId': tool.operationId,
-      'synthex.io/paid': true,
+    required: ['status', 'tool', 'remote'],
+  } as Tool['outputSchema'];
+}
+
+const HINTS = (tool: ToolDefinition) => ({
+  readOnlyHint: tool.annotations?.readOnlyHint ?? tool.endpoint.method === 'GET',
+  destructiveHint: false,
+  idempotentHint: tool.annotations?.idempotentHint ?? tool.endpoint.method === 'GET',
+  openWorldHint: tool.annotations?.openWorldHint ?? true,
+});
+
+const titleCase = (s: string): string =>
+  s.replace(/_/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
+
+function toolMeta(tool: ToolDefinition): Tool['_meta'] {
+  return {
+    'synthex.io/price': {
+      amount: tool.pricing.amountUsd,
+      currency: tool.pricing.currency,
+      amountAtomic: tool.pricing.amountAtomic,
+      asset: tool.pricing.asset,
+      assetSymbol: tool.pricing.assetSymbol,
+      network: tool.pricing.network,
+      payTo: tool.pricing.payTo,
+      scheme: tool.pricing.scheme,
+      rail: tool.pricing.rail,
     },
+    'synthex.io/endpoint': {
+      method: tool.endpoint.method,
+      path: tool.endpoint.path,
+      baseUrl: 'https://x402.synthexforge.com',
+    },
+    'synthex.io/operationId': tool.operationId,
+    'synthex.io/paid': true,
   };
 }
 
-/** The full tool list: every paid route plus the single free catalogue tool. */
-export function buildToolList(manifest: ToolManifest = MANIFEST): Tool[] {
-  return [...manifest.tools.map(toMcpTool), CATALOGUE_TOOL];
+/** Convert an internal tool definition into the MCP `Tool` shape (the full per-route tool). */
+export function toMcpTool(tool: ToolDefinition): Tool {
+  return {
+    name: tool.name,
+    title: titleCase(tool.alias ?? tool.name),
+    description: composeDescription(tool),
+    inputSchema: withFileHints(tool) as Tool['inputSchema'],
+    outputSchema: envelopeSchema({
+      description: 'Parsed JSON body returned by the remote route.',
+      ...(tool.outputFields?.length
+        ? {
+            properties: Object.fromEntries(
+              tool.outputFields.map((f) => [f, { description: `Response field \`${f}\`.` }]),
+            ),
+          }
+        : {}),
+      additionalProperties: true,
+    }),
+    annotations: HINTS(tool),
+    _meta: toolMeta(tool),
+  };
+}
+
+/** A flagship: the same route, a hand-written verb_noun definition. */
+export function toFlagshipTool(flagship: Flagship, tool: ToolDefinition): Tool {
+  const base = (withFileHints(tool)['properties'] ?? {}) as Record<string, unknown>;
+  const properties: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(flagship.params)) {
+    properties[k] = base[k] && typeof base[k] === 'object' ? { ...(base[k] as object), ...v } : v;
+  }
+  const required = flagship.required ?? (tool.inputSchema['required'] as string[] | undefined) ?? [];
+  return {
+    name: flagship.name,
+    title: flagship.title,
+    description: flagship.description,
+    inputSchema: {
+      type: 'object',
+      properties,
+      ...(required.length ? { required: [...required] } : {}),
+    } as Tool['inputSchema'],
+    outputSchema: envelopeSchema(resultSchema(flagship.returns)),
+    annotations: HINTS(tool),
+    _meta: toolMeta(tool),
+  };
+}
+
+/**
+ * The tool list for a toolset.
+ *
+ *  - `all`:     every per-route tool (v1_* ids) plus the free `catalogue` tool.
+ *  - `default`: three gateway tools plus ten flagships. Every route stays
+ *               reachable through `call_service`.
+ */
+export function buildToolList(
+  manifest: ToolManifest = MANIFEST,
+  toolset: Toolset = 'all',
+): Tool[] {
+  if (toolset === 'all') {
+    return [...manifest.tools.map(toMcpTool), CATALOGUE_TOOL];
+  }
+  const flagships: Tool[] = [];
+  for (const f of FLAGSHIPS) {
+    const tool = resolveService(manifest, f.route);
+    if (tool) flagships.push(toFlagshipTool(f, tool));
+  }
+  return [...gatewayTools(manifest), ...flagships];
+}
+
+const errorResult = (payload: Record<string, unknown>) => ({
+  isError: true,
+  content: [{ type: 'text' as const, text: JSON.stringify(payload, null, 2) }],
+});
+
+/** Run one catalogue route through the payment proxy and shape the MCP result. */
+async function invoke(
+  tool: ToolDefinition,
+  args: Record<string, unknown>,
+  config: ProxyConfig,
+) {
+  const outcome = await callPaidTool(tool, args, config);
+  const payload: Record<string, unknown> = {
+    status: outcome.status,
+    tool: tool.name,
+    remote: `${tool.endpoint.method} ${tool.remotePath}`,
+  };
+  if (outcome.paid) payload['payment'] = 'signed and submitted';
+  if (outcome.settlement) {
+    payload['settlement'] = outcome.settlement;
+    if (outcome.settlement.transaction) {
+      payload['settlement_tx'] = outcome.settlement.transaction;
+    }
+  }
+  if (outcome.challenge) {
+    payload['payment_required'] = outcome.challenge.accepts;
+  }
+  payload['result'] = outcome.body;
+
+  const text = JSON.stringify(payload, null, 2);
+  // Status 0 means no upstream response at all: the call was refused
+  // locally (an undecodable file) or the service was unreachable.
+  const isError =
+    outcome.status === 0 ||
+    outcome.status >= 400 ||
+    outcome.paymentRequiredWithoutKey ||
+    (outcome.settlement !== null && outcome.settlement.success === false);
+
+  return {
+    ...(isError ? { isError: true } : {}),
+    content: [{ type: 'text' as const, text }],
+    structuredContent: payload,
+  };
 }
 
 /**
  * Create the MCP server instance.
  *
  * Exported so tests can drive `tools/list` and `tools/call` directly without
- * spawning a transport.
+ * spawning a transport. `toolset` picks what `tools/list` shows; every route
+ * stays callable by id, alias or `call_service` in either mode.
  */
-export function createServer(config: ProxyConfig): Server {
+export function createServer(
+  config: ProxyConfig,
+  toolset: Toolset = toolsetFromEnv(),
+): Server {
   const server = new Server(
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
@@ -164,13 +310,8 @@ export function createServer(config: ProxyConfig): Server {
     },
   );
 
-  const toolIndex = new Map<string, ToolDefinition>();
-  for (const tool of MANIFEST.tools) {
-    toolIndex.set(tool.name, tool);
-  }
-
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: buildToolList(),
+    tools: buildToolList(MANIFEST, toolset),
   }));
 
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
@@ -180,23 +321,11 @@ export function createServer(config: ProxyConfig): Server {
     if (name === FREE_TOOL_NAME) {
       const outcome = await callCatalogue(config, args);
       if (outcome.status !== 200) {
-        return {
-          isError: true,
-          content: [
-            {
-              type: 'text' as const,
-              text: JSON.stringify(
-                {
-                  error: 'catalogue_unavailable',
-                  status: outcome.status,
-                  body: outcome.body,
-                },
-                null,
-                2,
-              ),
-            },
-          ],
-        };
+        return errorResult({
+          error: 'catalogue_unavailable',
+          status: outcome.status,
+          body: outcome.body,
+        });
       }
       return {
         content: [
@@ -205,52 +334,72 @@ export function createServer(config: ProxyConfig): Server {
       };
     }
 
-    const tool = toolIndex.get(name);
-    if (!tool) {
+    if (name === SEARCH_TOOL) {
+      const query = typeof args['query'] === 'string' ? args['query'] : '';
+      if (!query.trim()) {
+        return errorResult({ error: 'query_required', message: 'Pass a non-empty `query`.' });
+      }
+      const max = Math.min(25, Math.max(1, Number(args['max_results'] ?? 8) || 8));
+      const cap = args['max_price_usd'] === undefined ? undefined : Number(args['max_price_usd']);
+      const hits = searchServices(MANIFEST, query, max, Number.isFinite(cap) ? cap : undefined);
+      const payload = { count: hits.length, hits };
       return {
-        isError: true,
-        content: [
-          {
-            type: 'text' as const,
-            text:
-              `Unknown tool "${name}". Call tools/list for the available tools ` +
-              `(${MANIFEST.paidToolCount} paid + 1 free).`,
-          },
-        ],
+        content: [{ type: 'text' as const, text: JSON.stringify(payload, null, 2) }],
+        structuredContent: payload,
       };
     }
 
-    const outcome = await callPaidTool(tool, args, config);
-    const payload: Record<string, unknown> = {
-      status: outcome.status,
-      tool: tool.name,
-      remote: `${tool.endpoint.method} ${tool.remotePath}`,
-    };
-    if (outcome.paid) payload['payment'] = 'signed and submitted';
-    if (outcome.settlement) {
-      payload['settlement'] = outcome.settlement;
-      if (outcome.settlement.transaction) {
-        payload['settlement_tx'] = outcome.settlement.transaction;
+    if (name === DESCRIBE_TOOL) {
+      const id = typeof args['id'] === 'string' ? args['id'] : '';
+      const tool = resolveService(MANIFEST, id);
+      if (!tool) {
+        const near = searchServices(MANIFEST, id, 5).map((h) => h.id);
+        return errorResult({ error: 'unknown_service', id, did_you_mean: near });
       }
+      const payload = describeService(tool);
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify(payload, null, 2) }],
+        structuredContent: payload,
+      };
     }
-    if (outcome.challenge) {
-      payload['payment_required'] = outcome.challenge.accepts;
+
+    if (name === CALL_TOOL) {
+      const id = typeof args['id'] === 'string' ? args['id'] : '';
+      const tool = resolveService(MANIFEST, id);
+      if (!tool) {
+        const near = searchServices(MANIFEST, id, 5).map((h) => h.id);
+        return errorResult({ error: 'unknown_service', id, did_you_mean: near });
+      }
+      const cap = Number(args['max_price_usd'] ?? DEFAULT_MAX_PRICE_USD);
+      const price = Number(tool.pricing.amountUsd);
+      if (Number.isFinite(cap) && price > cap) {
+        return errorResult({
+          error: 'price_above_cap',
+          id: tool.name,
+          price_usd: price,
+          max_price_usd: cap,
+          charged: false,
+          message: `This route costs $${price}, above max_price_usd $${cap}. Nothing was paid; raise max_price_usd to proceed.`,
+        });
+      }
+      const inner =
+        args['arguments'] && typeof args['arguments'] === 'object' && !Array.isArray(args['arguments'])
+          ? (args['arguments'] as Record<string, unknown>)
+          : {};
+      return invoke(tool, inner, config);
     }
-    payload['result'] = outcome.body;
 
-    const text = JSON.stringify(payload, null, 2);
-    // Status 0 means no upstream response at all: the call was refused
-    // locally (an undecodable file) or the service was unreachable.
-    const isError =
-      outcome.status === 0 ||
-      outcome.status >= 400 ||
-      outcome.paymentRequiredWithoutKey ||
-      (outcome.settlement !== null && outcome.settlement.success === false);
-
-    return {
-      ...(isError ? { isError: true } : {}),
-      content: [{ type: 'text' as const, text }],
-    };
+    // A per-route tool: by catalogue id, hosted alias or flagship name.
+    const tool = resolveService(MANIFEST, name);
+    if (!tool) {
+      return errorResult({
+        error: 'unknown_tool',
+        message:
+          `Unknown tool "${name}". Call tools/list, or use ${SEARCH_TOOL} to find a route ` +
+          `among ${MANIFEST.paidToolCount} paid routes.`,
+      });
+    }
+    return invoke(tool, args, config);
   });
 
   return server;
@@ -259,3 +408,4 @@ export function createServer(config: ProxyConfig): Server {
 /** Re-export the manifest type for consumers. */
 export type { ToolManifest, ToolDefinition, JsonSchema };
 export { z };
+export { GATEWAY_TOOLS };

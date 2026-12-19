@@ -16,7 +16,7 @@ const tools = process.argv.slice(2);
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [resolve('dist/cli.js')],
-  env: { ...process.env, SYNTHX_PAYER_PRIVATE_KEY: '', SYNTHX_ALLOW_LIVE_SPEND: '' },
+  env: { ...process.env, SYNTHX_PAYER_PRIVATE_KEY: '', SYNTHX_ALLOW_LIVE_SPEND: '', SYNTHX_TOOLSET: 'all' },
   stderr: 'ignore',
 });
 const client = new Client({ name: 'autopublish-probe', version: '1.0.0' });

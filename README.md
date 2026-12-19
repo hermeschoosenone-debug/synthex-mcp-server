@@ -69,7 +69,7 @@ service and run nothing locally:
 https://x402.synthexforge.com/mcp
 ```
 
-That endpoint serves the **gateway tools** (17 in total: 8 paid, 9 free; measured 2026-12-17) —
+That endpoint serves the **gateway tools** (17 in total: 8 paid, 9 free; measured 2026-12-19) —
 the short list: free health, discovery and preflight helpers such as
 `get_service_health` and `search_capabilities`, plus a few paid tools such as
 `web_read`, `verify_email` and `verify_mcp_uptime`.
@@ -80,15 +80,15 @@ For the **full catalogue**, use the `/mcp/all` variant:
 https://x402.synthexforge.com/mcp/all
 ```
 
-That served **223 tools** (191 paid, 32 free) when measured on 2026-12-17 (`tools/list` over
-`POST https://x402.synthexforge.com/mcp/all`); every one of the 223 carried
+That served **226 tools** (194 paid, 32 free) when measured on 2026-12-19 (`tools/list` over
+`POST https://x402.synthexforge.com/mcp/all`); every one of the 226 carried
 `x402.price_usd`, `x402.httpRoute` and `x402.payTo`.
 
 > Counts above are live-service measurements, not package constants. The package
-> itself ships **191 paid tools + 1 free tool** (192 total), regenerated from
+> itself ships **194 paid tools + 1 free tool** (195 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. `GET https://x402.synthexforge.com/v1/public/stats`
-> reported **191 paid and 157 free HTTP routes** on 2026-12-17, so the package
+> reported **194 paid and 157 free HTTP routes** on 2026-12-19, so the package
 > snapshot is **0** paid routes behind. Run `npm run generate:check` to see
 > which routes differ.
 >
@@ -145,7 +145,7 @@ yourself (see `GET /docs`).
 (`eip155:8453`) to `0x0c121d7857eaa264A3E7D883D1496658f6E74647`. The
 cheapest paid tool on the hosted `/mcp/all` endpoint costs **$0.001**; the first
 two calls below are `verify_email` at **$0.002** and `web_read` at **$0.002**
-(measured 2026-12-17 across all 223 `/mcp/all` tools). The price you pay is
+(measured 2026-12-19 across all 226 `/mcp/all` tools). The price you pay is
 always the amount in the live `402`, not a number printed here or in the
 package manifest. What costs nothing is the `catalogue` tool, `tools/list`, and the
 unpaid probes below: an unpaid request gets `HTTP 402` with a
@@ -179,10 +179,12 @@ unpaid probes below: an unpaid request gets `HTTP 402` with a
   plain HTTP calls, as shown in each paid replay below. Add an
   `Idempotency-Key` header so a retried call is replayed, not charged twice.
 
-Tool names: the npm/GitHub package exposes `v1_web_read`, `v1_email_verify`
-and `v1_invoice_ocr`. The hosted `https://x402.synthexforge.com/mcp/all`
-endpoint exposes the same routes as `web_read`, `verify_email` and
-`extract_invoice_text`.
+Tool names: by default the npm/GitHub package lists `read_web_page`,
+`verify_email` and `extract_invoice_text`, and `call_service` reaches every other
+route by id. With `SYNTHX_TOOLSET=all` it lists the per-route names
+`v1_web_read`, `v1_email_verify` and `v1_invoice_ocr`, which every mode accepts
+when calling. The hosted `https://x402.synthexforge.com/mcp/all` endpoint
+exposes the same routes as `web_read`, `verify_email` and `extract_invoice_text`.
 
 ### 1. `web_read` — $0.002 — `POST /v1/web/read`
 
@@ -280,10 +282,43 @@ curl -s -X POST https://x402.synthexforge.com/v1/invoice-ocr \
 
 ## The tools
 
-- **191 paid tools** — one per paid route on the remote service. Each tool
-  carries the route's `summary` as its description, a JSON Schema derived from
-  the route's request body, and the price, method, path and rail in its
-  `_meta` block.
+### Toolsets: a short default list, every route still reachable
+
+`tools/list` returns **13 tools** by default, so an agent sees a focused menu
+instead of 194 near-neighbours. Nothing is removed: `call_service` pays for any
+catalogue route by id, and `SYNTHX_TOOLSET=all` lists every per-route tool.
+
+| Tool | Price | Use it to |
+|---|---|---|
+| `search_services` | free | find a catalogue route by need (local, no network) |
+| `describe_service` | free | get one route's schema, price and a ready example |
+| `call_service` | route price | call ANY of the 194 paid routes by id (`max_price_usd` guard, default $1) |
+| `read_web_page` | $0.002 | read a public page as clean markdown |
+| `verify_email` | $0.002 | check an address can receive mail |
+| `extract_invoice_text` | $0.02 | pull vendor, total and line items from an invoice image |
+| `check_token_safety` | $0.01 | rate a Base token low / medium / high risk |
+| `get_research_brief` | $0.035 | short Ed25519-signed research brief |
+| `estimate_gas` | $0.001 | Base fee and priority-fee tiers for a gas limit |
+| `quote_cross_chain_route` | $0.002 | cheapest and fastest bridge route |
+| `scan_prompt_injection` | $0.50 | find injection in text, tool descriptions or tool results |
+| `assess_endpoint` | $0.02 | signed verdict on whether a URL will deliver if paid |
+| `check_counterparty` | $0.01 | signed preflight before paying a new host |
+
+Every description follows one template: what it does, **when to use it and which
+sibling to prefer**, a `Paid:` line (price, settlement, read-only or not),
+and what it returns. Every parameter carries a format and an example, every tool
+has an `outputSchema` and truthful `readOnlyHint` / `idempotentHint` /
+`openWorldHint` / `destructiveHint` annotations. `npm run tdqs:lint` enforces this
+(it runs inside `npm test`); set `TDQS_BIN=tdqs` to also run the official
+[`tdqs`](https://github.com/glama-ai/tdqs) linter.
+
+**Full list.** Set `SYNTHX_TOOLSET=all` to list:
+
+- **194 paid tools** — one per paid route, named `v1_*` as before (the verb_noun
+  alias, e.g. `verify_email`, is also accepted when calling). Descriptions,
+  parameter docs and annotations are generated from the live OpenAPI document
+  and hosted surface by `npm run generate`, so they stay in template on every
+  regeneration.
 - **1 free tool** — `catalogue`. It reads the live public catalogue
   (`GET /.well-known/x402.json`) with no payment, so you can verify the server
   works without spending anything.
@@ -355,6 +390,7 @@ with your own payment.
 | --- | --- | --- |
 | `SYNTHX_PAYER_PRIVATE_KEY` | for paid calls | EIP-3009 payer key. Read from the environment only — never logged, never written to disk, never included in a payload. |
 | `SYNTHX_ALLOW_LIVE_SPEND` | no | Set to `1` to permit a real on-chain payment. **Off by default.** With a key set but this flag off, paid calls return `live_spend_disabled`. |
+| `SYNTHX_TOOLSET` | no | `all` lists every per-route tool; anything else (default) lists the 13-tool focused set. Every route is callable in both modes. |
 | `SYNTHX_BASE_URL` | no | Override the remote service base URL. |
 | `SYNTHX_TIMEOUT_MS` | no | Per-request timeout in milliseconds (default `30000`). |
 
@@ -379,9 +415,9 @@ Both also work from GitHub with
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-191
+194
 1
-192
+195
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
@@ -405,13 +441,13 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 
 ```bash
 $ npm run handshake
-HANDSHAKE_OK server=synthex-mcp-server version=1.1.3
+HANDSHAKE_OK server=synthex-mcp-server version=1.2.0
 HANDSHAKE_OK capabilities.tools=yes
-HANDSHAKE_OK tool_count=192
+HANDSHAKE_OK tool_count=195
 HANDSHAKE_OK free_tool_present=true
 ```
 
-`tool_count` (192) equals `--count` (191 paid + 1 free) — the server serves
+`tool_count` (195) equals `--count` (194 paid + 1 free) — the server serves
 exactly the manifest it ships.
 
 ## Regenerating the tool list

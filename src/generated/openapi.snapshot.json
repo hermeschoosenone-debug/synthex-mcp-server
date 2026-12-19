@@ -65243,6 +65243,2394 @@
         "x-price-rail": "x402/base/usdc"
       }
     },
+    "/v1/base/gas-estimate": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "What will this Base transaction cost, and what fee should I set — use it before you send one, instead of guessing a priority fee. Returns e.g. base fee 0.005 gwei, priority tiers [p10 0.0001 gwei, p50 0.00115 gwei, p90 0.004530836 gwei], cost 0.00000012915 ETH for 21000 gas; required input: `gas_limit`.",
+        "description": "Returns `base_fee_gwei`, `priority_fee_tiers`, `cost_estimate_eth`, `block_range` and `rpc_source`, read from a keyless public Base RPC node.\n\nFixed rules (method `base-gas-estimate/1`, see base_gas_estimate_kb.py):\nthe fee history covers the last 20 Base blocks, the base fee is the\none for the block after them, each priority tier is a stated\npercentile (10th, 50th, 90th) of the fees actually paid in those\nblocks, and the cost is `gas_limit` times the base fee plus the\n50th-percentile tier, in exact wei. No LLM.",
+        "operationId": "base_gas_estimate_v1_base_gas_estimate_get",
+        "parameters": [
+          {
+            "name": "gas_limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 30000000,
+              "minimum": 21000,
+              "description": "The gas limit of the transaction to cost, 21000 to 30000000.",
+              "examples": [
+                21000
+              ],
+              "title": "Gas Limit"
+            },
+            "description": "The gas limit of the transaction to cost, 21000 to 30000000.",
+            "example": 21000
+          },
+          {
+            "name": "X-Zeux-Pass",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "OPTIONAL prepaid-capacity pass token. When present and valid, the call is authorised against the pass balance instead of being billed per call. The token is self-verifying: Ed25519 over `pass_id|route_scope|calls_total|expires_at`, so it can be checked without a database read. Scope `micro_le_0.25` authorises only routes priced at or below $0.25 — a pass on a more expensive route is refused with 402 `pass_scope`. A pass never bypasses payment: an invalid, expired, exhausted, out-of-scope or tampered pass is refused with a machine-readable 402 reason and the buyer must pay per call. OMITTING this header leaves the request behaviour byte-identical to paying per call."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional idempotency key. When a pass is used, the same key on the same pass NEVER double-decrements the balance — a retried request is replayed, not recharged.",
+            "example": "6b1f0c4e-2d55-4a8e-9a43-1d0d6c3b7f21"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — x402 challenge in the Payment-Required response header and/or JSON body. See x-payment-info on this operation for price/network. When an `X-Zeux-Pass` header is supplied, the 402 body carries a machine-readable `error_reason` instead of the generic `payment_required`: `pass_expired` (the pass has expired), `pass_exhausted` (no calls remaining), `pass_scope` (the pass does not cover a route at this price), `pass_invalid_signature` (the token signature did not verify), `pass_malformed` (the token is not a well-formed token), `pass_unknown` (the pass is not known to this service). A pass is never a free pass-through: every one of these refusals leaves the caller to pay per call. Error codes and their remedies are published at https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "error_reason"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Stable machine-readable error code. See https://x402.synthexforge.com/v1/errors for the full taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_reason": {
+                      "type": "string",
+                      "description": "Specific reason, finer-grained than `error`. One of the values in the /v1/errors taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_message": {
+                      "type": "string",
+                      "description": "Human-readable explanation. Not machine-readable — use `error_reason` for control flow.",
+                      "example": "payment required"
+                    },
+                    "x402Version": {
+                      "type": "integer",
+                      "description": "The x402 protocol version this response follows.",
+                      "example": 2
+                    }
+                  }
+                },
+                "example": {
+                  "error": "payment_required",
+                  "error_reason": "payment_required",
+                  "error_message": "payment required",
+                  "x402Version": 2
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.001"
+          },
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "assetSymbol": "USDC",
+          "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+          "scheme": "exact",
+          "maxAmountRequired": "1000",
+          "discovery": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "method": "GET",
+                  "queryParams": {
+                    "gas_limit": 1
+                  }
+                },
+                "output": {
+                  "type": "json"
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "HEAD",
+                          "DELETE"
+                        ]
+                      },
+                      "queryParams": {
+                        "type": "object",
+                        "properties": {
+                          "gas_limit": {
+                            "type": "integer",
+                            "description": "The gas limit of the transaction to cost, 21000 to 30000000."
+                          }
+                        },
+                        "required": [
+                          "gas_limit"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "method"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "request_id": {
+                            "type": "string"
+                          },
+                          "service_id": {
+                            "type": "string"
+                          },
+                          "service_version": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "type": "object",
+                            "properties": {
+                              "error": {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "detail": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "charged": {
+                                "type": "boolean"
+                              }
+                            }
+                          },
+                          "source_references": {
+                            "type": "array",
+                            "items": {}
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "limitations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            }
+          }
+        },
+        "x-bazaar": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "gas_limit": 1
+                }
+              },
+              "output": {
+                "type": "json"
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET",
+                        "HEAD",
+                        "DELETE"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "gas_limit": {
+                          "type": "integer",
+                          "description": "The gas limit of the transaction to cost, 21000 to 30000000."
+                        }
+                      },
+                      "required": [
+                        "gas_limit"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "type": "string"
+                        },
+                        "service_id": {
+                          "type": "string"
+                        },
+                        "service_version": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "error": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "detail": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "charged": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "source_references": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "limitations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "x-price": "0.001",
+        "x-price-currency": "USD",
+        "x-price-rail": "x402/base/usdc"
+      }
+    },
+    "/v1/perp/funding": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "What does each perpetual venue pay to hold a short perpetual, and where is the carry? Use it when you compare funding across venues, size a basis trade or check whether a perp is crowded, instead of calling each venue yourself. Returns e.g. BTC: best carry binance at 0.009691% per 8h (annualised 10.611645%), spread 0.4689 bps across 4 venue(s), 3 other(s) ranked below; required input: `asset`.",
+        "description": "Returns `asset`, `venues`, `best_carry_venue`, `spread_bps`, `as_of`, `errors` and `limitations`: the current and next funding rate, the 8-hour and annualised equivalents and the mark-versus-index premium for one asset's USD perpetual on Hyperliquid, Binance, Bybit and OKX, ranked, with the venue that pays most named.\n\nFixed rules (method `perp-funding-across-venues/1`, see perp_funding_kb.py): each venue's figures carry that venue's OWN timestamp and a venue older than five minutes is flagged stale; the 8-hour and annualised figures use each venue's OWN funding interval, which is returned; a venue that fails is listed in `errors` and the rest still answer. No LLM.",
+        "operationId": "perp_funding_v1_perp_funding_get",
+        "parameters": [
+          {
+            "name": "asset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 10,
+              "description": "The base-asset symbol, e.g. BTC, ETH, SOL. The venue's USD perpetual for that asset is read on every supported venue.",
+              "examples": [
+                "BTC"
+              ],
+              "title": "Asset"
+            },
+            "description": "The base-asset symbol, e.g. BTC, ETH, SOL. The venue's USD perpetual for that asset is read on every supported venue.",
+            "example": "USDC"
+          },
+          {
+            "name": "venues",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional comma-separated subset of the venues to read: hyperliquid, binance, bybit, okx. Defaults to all four.",
+              "examples": [
+                "hyperliquid,binance"
+              ],
+              "title": "Venues"
+            },
+            "description": "Optional comma-separated subset of the venues to read: hyperliquid, binance, bybit, okx. Defaults to all four.",
+            "example": ""
+          },
+          {
+            "name": "X-Zeux-Pass",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "OPTIONAL prepaid-capacity pass token. When present and valid, the call is authorised against the pass balance instead of being billed per call. The token is self-verifying: Ed25519 over `pass_id|route_scope|calls_total|expires_at`, so it can be checked without a database read. Scope `micro_le_0.25` authorises only routes priced at or below $0.25 — a pass on a more expensive route is refused with 402 `pass_scope`. A pass never bypasses payment: an invalid, expired, exhausted, out-of-scope or tampered pass is refused with a machine-readable 402 reason and the buyer must pay per call. OMITTING this header leaves the request behaviour byte-identical to paying per call."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional idempotency key. When a pass is used, the same key on the same pass NEVER double-decrements the balance — a retried request is replayed, not recharged.",
+            "example": "6b1f0c4e-2d55-4a8e-9a43-1d0d6c3b7f21"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — x402 challenge in the Payment-Required response header and/or JSON body. See x-payment-info on this operation for price/network. When an `X-Zeux-Pass` header is supplied, the 402 body carries a machine-readable `error_reason` instead of the generic `payment_required`: `pass_expired` (the pass has expired), `pass_exhausted` (no calls remaining), `pass_scope` (the pass does not cover a route at this price), `pass_invalid_signature` (the token signature did not verify), `pass_malformed` (the token is not a well-formed token), `pass_unknown` (the pass is not known to this service). A pass is never a free pass-through: every one of these refusals leaves the caller to pay per call. Error codes and their remedies are published at https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "error_reason"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Stable machine-readable error code. See https://x402.synthexforge.com/v1/errors for the full taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_reason": {
+                      "type": "string",
+                      "description": "Specific reason, finer-grained than `error`. One of the values in the /v1/errors taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_message": {
+                      "type": "string",
+                      "description": "Human-readable explanation. Not machine-readable — use `error_reason` for control flow.",
+                      "example": "payment required"
+                    },
+                    "x402Version": {
+                      "type": "integer",
+                      "description": "The x402 protocol version this response follows.",
+                      "example": 2
+                    }
+                  }
+                },
+                "example": {
+                  "error": "payment_required",
+                  "error_reason": "payment_required",
+                  "error_message": "payment required",
+                  "x402Version": 2
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "assetSymbol": "USDC",
+          "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+          "scheme": "exact",
+          "maxAmountRequired": "2000",
+          "discovery": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "method": "GET",
+                  "queryParams": {
+                    "asset": "",
+                    "venues": ""
+                  }
+                },
+                "output": {
+                  "type": "json"
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "HEAD",
+                          "DELETE"
+                        ]
+                      },
+                      "queryParams": {
+                        "type": "object",
+                        "properties": {
+                          "asset": {
+                            "type": "string",
+                            "description": "The base-asset symbol, e.g. BTC, ETH, SOL. The venue's USD perpetual for that asset is read on every supported venue."
+                          },
+                          "venues": {
+                            "type": "string",
+                            "description": "Optional comma-separated subset of the venues to read: hyperliquid, binance, bybit, okx. Defaults to all four."
+                          }
+                        },
+                        "required": [
+                          "asset"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "method"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "request_id": {
+                            "type": "string"
+                          },
+                          "service_id": {
+                            "type": "string"
+                          },
+                          "service_version": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "type": "object",
+                            "properties": {
+                              "error": {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "type": "string"
+                                  },
+                                  "detail": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "charged": {
+                                "type": "boolean"
+                              }
+                            }
+                          },
+                          "source_references": {
+                            "type": "array",
+                            "items": {}
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "limitations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            }
+          }
+        },
+        "x-bazaar": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "asset": "",
+                  "venues": ""
+                }
+              },
+              "output": {
+                "type": "json"
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET",
+                        "HEAD",
+                        "DELETE"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "asset": {
+                          "type": "string",
+                          "description": "The base-asset symbol, e.g. BTC, ETH, SOL. The venue's USD perpetual for that asset is read on every supported venue."
+                        },
+                        "venues": {
+                          "type": "string",
+                          "description": "Optional comma-separated subset of the venues to read: hyperliquid, binance, bybit, okx. Defaults to all four."
+                        }
+                      },
+                      "required": [
+                        "asset"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "type": "string"
+                        },
+                        "service_id": {
+                          "type": "string"
+                        },
+                        "service_version": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "error": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "detail": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "charged": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "source_references": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "limitations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "x-price": "0.002",
+        "x-price-currency": "USD",
+        "x-price-rail": "x402/base/usdc"
+      }
+    },
+    "/v1/bridge/quote": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "What does it cost to move this token to that chain, and how long — use it before you bridge. Returns e.g. cheapest 0.6267 USD via Polymer (1080s, min received 249.375 USDC), fastest 0s via AcrossV4; nothing is charged on a failed quote; inputs: `from_chain`, `to_chain`, `token`, `amount`.",
+        "description": "Returns `cheapest`, `fastest`, `routes_considered`, `quote_expires_at`,\n`source` and `limitations`.\n\nFixed rules (method `cross-chain-route-quote/1`, see\ncross_chain_route_quote_kb.py): the chains resolve against the aggregator's\nown live chain list, the token resolves against its own live token list\nfor the source chain, and the cheapest and the fastest route are chosen\nfrom the SAME returned route set — the cheapest by the lowest total fee in\nUSD, the fastest by the lowest total estimated duration. No LLM, and\nnothing is signed or moved.",
+        "operationId": "cross_chain_route_quote_v1_bridge_quote_get",
+        "parameters": [
+          {
+            "name": "from_chain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Source chain name, key or numeric id, e.g. base, arbitrum, ethereum, polygon, optimism, 8453.",
+              "examples": [
+                "bas"
+              ],
+              "title": "From Chain"
+            },
+            "description": "Source chain name, key or numeric id, e.g. base, arbitrum, ethereum, polygon, optimism, 8453.",
+            "example": "bas"
+          },
+          {
+            "name": "to_chain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Destination chain name, key or numeric id, e.g. arbitrum, base, ethereum, polygon, optimism.",
+              "examples": [
+                "arb"
+              ],
+              "title": "To Chain"
+            },
+            "description": "Destination chain name, key or numeric id, e.g. arbitrum, base, ethereum, polygon, optimism.",
+            "example": "arb"
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Token symbol or address on the source chain, e.g. USDC, WETH, or 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913.",
+              "examples": [
+                "USDC"
+              ],
+              "title": "Token"
+            },
+            "description": "Token symbol or address on the source chain, e.g. USDC, WETH, or 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913.",
+            "example": "USDC"
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "description": "Amount in whole token units as a decimal string, e.g. \"250\" or \"0.5\". Never a float.",
+              "examples": [
+                "250"
+              ],
+              "title": "Amount"
+            },
+            "description": "Amount in whole token units as a decimal string, e.g. \"250\" or \"0.5\". Never a float.",
+            "example": "250"
+          },
+          {
+            "name": "X-Zeux-Pass",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "OPTIONAL prepaid-capacity pass token. When present and valid, the call is authorised against the pass balance instead of being billed per call. The token is self-verifying: Ed25519 over `pass_id|route_scope|calls_total|expires_at`, so it can be checked without a database read. Scope `micro_le_0.25` authorises only routes priced at or below $0.25 — a pass on a more expensive route is refused with 402 `pass_scope`. A pass never bypasses payment: an invalid, expired, exhausted, out-of-scope or tampered pass is refused with a machine-readable 402 reason and the buyer must pay per call. OMITTING this header leaves the request behaviour byte-identical to paying per call."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional idempotency key. When a pass is used, the same key on the same pass NEVER double-decrements the balance — a retried request is replayed, not recharged.",
+            "example": "6b1f0c4e-2d55-4a8e-9a43-1d0d6c3b7f21"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — x402 challenge in the Payment-Required response header and/or JSON body. See x-payment-info on this operation for price/network. When an `X-Zeux-Pass` header is supplied, the 402 body carries a machine-readable `error_reason` instead of the generic `payment_required`: `pass_expired` (the pass has expired), `pass_exhausted` (no calls remaining), `pass_scope` (the pass does not cover a route at this price), `pass_invalid_signature` (the token signature did not verify), `pass_malformed` (the token is not a well-formed token), `pass_unknown` (the pass is not known to this service). A pass is never a free pass-through: every one of these refusals leaves the caller to pay per call. Error codes and their remedies are published at https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "error_reason"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Stable machine-readable error code. See https://x402.synthexforge.com/v1/errors for the full taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_reason": {
+                      "type": "string",
+                      "description": "Specific reason, finer-grained than `error`. One of the values in the /v1/errors taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_message": {
+                      "type": "string",
+                      "description": "Human-readable explanation. Not machine-readable — use `error_reason` for control flow.",
+                      "example": "payment required"
+                    },
+                    "x402Version": {
+                      "type": "integer",
+                      "description": "The x402 protocol version this response follows.",
+                      "example": 2
+                    }
+                  }
+                },
+                "example": {
+                  "error": "payment_required",
+                  "error_reason": "payment_required",
+                  "error_message": "payment required",
+                  "x402Version": 2
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "assetSymbol": "USDC",
+          "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+          "scheme": "exact",
+          "maxAmountRequired": "2000",
+          "discovery": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "method": "GET",
+                  "queryParams": {
+                    "from_chain": "bas",
+                    "to_chain": "arb",
+                    "token": "USDC",
+                    "amount": "250"
+                  }
+                },
+                "output": {
+                  "type": "json",
+                  "example": {
+                    "request_id": "d4c3ebdb-28df-fc58-3be2-8a66027d1938",
+                    "service_id": "cross_chain_route_quote",
+                    "service_version": "1.0.0",
+                    "status": "ok",
+                    "result": {
+                      "read_only": true,
+                      "from_chain": "bas",
+                      "from_chain_id": 8453,
+                      "from_chain_name": "Base",
+                      "to_chain": "arb",
+                      "to_chain_id": 42161,
+                      "to_chain_name": "Arbitrum",
+                      "token": {
+                        "symbol": "USDC",
+                        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                        "decimals": 6,
+                        "coin_key": "USDC"
+                      },
+                      "amount": "250",
+                      "amount_atomic": "250000000",
+                      "cheapest": {
+                        "route_id": "829bf4e8-cd29-b34f-47d1-f80ffad2a82a",
+                        "from_chain": "bas",
+                        "from_chain_id": 8453,
+                        "to_chain": "arb",
+                        "to_chain_id": 42161,
+                        "from_token": {
+                          "symbol": "USDC",
+                          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                          "decimals": 6
+                        },
+                        "to_token": {
+                          "symbol": "USDC",
+                          "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+                          "decimals": 6
+                        },
+                        "amount_requested": "250",
+                        "amount_received": "249.375",
+                        "minimum_received": "249.375",
+                        "total_fees_usd": "0.6299",
+                        "total_fees_usd_rounded": "0.63",
+                        "estimated_seconds": 1080,
+                        "steps": [
+                          {
+                            "type": "protocol",
+                            "tool": "feeCollection",
+                            "tool_name": "Integrator Fee",
+                            "from_chain_id": 8453,
+                            "to_chain_id": 8453,
+                            "from_amount": "250000000",
+                            "to_amount": "249375000",
+                            "to_amount_min": "249375000",
+                            "fees": [
+                              {
+                                "name": "LIFI Fixed Fee",
+                                "amount": "625000",
+                                "amount_usd": "0.6267",
+                                "token": "USDC"
+                              }
+                            ],
+                            "gas_fees": [
+                              {
+                                "type": "SEND",
+                                "amount": "780645190000",
+                                "amount_usd": "0.0012",
+                                "token": "ETH"
+                              }
+                            ],
+                            "estimated_seconds": 0
+                          }
+                        ]
+                      },
+                      "fastest": {
+                        "route_id": "01afe903-29de-6458-8873-2b6195b08f6a",
+                        "from_chain": "bas",
+                        "from_chain_id": 8453,
+                        "to_chain": "arb",
+                        "to_chain_id": 42161,
+                        "from_token": {
+                          "symbol": "USDC",
+                          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                          "decimals": 6
+                        },
+                        "to_token": {
+                          "symbol": "USDC",
+                          "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+                          "decimals": 6
+                        },
+                        "amount_requested": "250",
+                        "amount_received": "249.344468",
+                        "minimum_received": "249.344468",
+                        "total_fees_usd": "0.6593",
+                        "total_fees_usd_rounded": "0.66",
+                        "estimated_seconds": 0,
+                        "steps": [
+                          {
+                            "type": "protocol",
+                            "tool": "feeCollection",
+                            "tool_name": "Integrator Fee",
+                            "from_chain_id": 8453,
+                            "to_chain_id": 8453,
+                            "from_amount": "250000000",
+                            "to_amount": "249375000",
+                            "to_amount_min": "249375000",
+                            "fees": [
+                              {
+                                "name": "LIFI Fixed Fee",
+                                "amount": "625000",
+                                "amount_usd": "0.6267",
+                                "token": "USDC"
+                              }
+                            ],
+                            "gas_fees": [
+                              {
+                                "type": "SEND",
+                                "amount": "780645190000",
+                                "amount_usd": "0.0012",
+                                "token": "ETH"
+                              }
+                            ],
+                            "estimated_seconds": 0
+                          }
+                        ]
+                      },
+                      "routes_considered": 14,
+                      "quote_expires_at": 60,
+                      "quote_expires_in_seconds": 60,
+                      "source": {
+                        "publisher": "LI.FI",
+                        "url": "https://li.quest/v1/advanced/routes",
+                        "upstream_endpoints": [
+                          "/v1/chains"
+                        ],
+                        "licensed": "public, keyless, rate-limited aggregator API",
+                        "slippage": "0.03"
+                      },
+                      "method": {
+                        "name": "cross-chain-route-quote/1",
+                        "rules": "cross_chain_route_quote_kb.py module docstring"
+                      }
+                    },
+                    "source_references": [
+                      {
+                        "publisher": "LI.FI",
+                        "url": "https://li.quest/v1/advanced/routes",
+                        "retrieved_at": "2026-01-01T00:00:00Z",
+                        "licence": "public, keyless, rate-limited aggregator API"
+                      }
+                    ],
+                    "warnings": [
+                      "The cheapest route (01a28c20-c495-7d91-9eea-10e1d3917f68) and the fastest route…"
+                    ],
+                    "created_at": "2026-01-01T00:00:00Z",
+                    "limitations": [
+                      "This is a QUOTE, not a reservation. The price and the route are valid at the mo…"
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "HEAD",
+                          "DELETE"
+                        ]
+                      },
+                      "queryParams": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "method"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "request_id": {
+                            "type": "string"
+                          },
+                          "service_id": {
+                            "type": "string"
+                          },
+                          "service_version": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "type": "object",
+                            "properties": {
+                              "read_only": {
+                                "type": "boolean"
+                              },
+                              "from_chain": {
+                                "type": "string"
+                              },
+                              "from_chain_id": {
+                                "type": "integer"
+                              },
+                              "from_chain_name": {
+                                "type": "string"
+                              },
+                              "to_chain": {
+                                "type": "string"
+                              },
+                              "to_chain_id": {
+                                "type": "integer"
+                              },
+                              "to_chain_name": {
+                                "type": "string"
+                              },
+                              "token": {
+                                "type": "object",
+                                "properties": {
+                                  "symbol": {
+                                    "type": "string"
+                                  },
+                                  "address": {
+                                    "type": "string"
+                                  },
+                                  "decimals": {
+                                    "type": "integer"
+                                  },
+                                  "coin_key": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "amount": {
+                                "type": "string"
+                              },
+                              "amount_atomic": {
+                                "type": "string"
+                              },
+                              "cheapest": {
+                                "type": "object",
+                                "properties": {
+                                  "route_id": {
+                                    "type": "string"
+                                  },
+                                  "from_chain": {
+                                    "type": "string"
+                                  },
+                                  "from_chain_id": {
+                                    "type": "integer"
+                                  },
+                                  "to_chain": {
+                                    "type": "string"
+                                  },
+                                  "to_chain_id": {
+                                    "type": "integer"
+                                  },
+                                  "from_token": {
+                                    "type": "object",
+                                    "properties": {
+                                      "symbol": {
+                                        "type": "string"
+                                      },
+                                      "address": {
+                                        "type": "string"
+                                      },
+                                      "decimals": {
+                                        "type": "integer"
+                                      }
+                                    }
+                                  },
+                                  "to_token": {
+                                    "type": "object",
+                                    "properties": {
+                                      "symbol": {
+                                        "type": "string"
+                                      },
+                                      "address": {
+                                        "type": "string"
+                                      },
+                                      "decimals": {
+                                        "type": "integer"
+                                      }
+                                    }
+                                  },
+                                  "amount_requested": {
+                                    "type": "string"
+                                  },
+                                  "amount_received": {
+                                    "type": "string"
+                                  },
+                                  "minimum_received": {
+                                    "type": "string"
+                                  },
+                                  "total_fees_usd": {
+                                    "type": "string"
+                                  },
+                                  "total_fees_usd_rounded": {
+                                    "type": "string"
+                                  },
+                                  "estimated_seconds": {
+                                    "type": "integer"
+                                  },
+                                  "steps": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "type": {
+                                          "type": "string"
+                                        },
+                                        "tool": {
+                                          "type": "string"
+                                        },
+                                        "tool_name": {
+                                          "type": "string"
+                                        },
+                                        "from_chain_id": {
+                                          "type": "integer"
+                                        },
+                                        "to_chain_id": {
+                                          "type": "integer"
+                                        },
+                                        "from_amount": {
+                                          "type": "string"
+                                        },
+                                        "to_amount": {
+                                          "type": "string"
+                                        },
+                                        "to_amount_min": {
+                                          "type": "string"
+                                        },
+                                        "fees": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "amount": {
+                                                "type": "string"
+                                              },
+                                              "amount_usd": {
+                                                "type": "string"
+                                              },
+                                              "token": {
+                                                "type": "string"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "gas_fees": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "type": {
+                                                "type": "string"
+                                              },
+                                              "amount": {
+                                                "type": "string"
+                                              },
+                                              "amount_usd": {
+                                                "type": "string"
+                                              },
+                                              "token": {
+                                                "type": "string"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "estimated_seconds": {
+                                          "type": "integer"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "fastest": {
+                                "type": "object",
+                                "properties": {
+                                  "route_id": {
+                                    "type": "string"
+                                  },
+                                  "from_chain": {
+                                    "type": "string"
+                                  },
+                                  "from_chain_id": {
+                                    "type": "integer"
+                                  },
+                                  "to_chain": {
+                                    "type": "string"
+                                  },
+                                  "to_chain_id": {
+                                    "type": "integer"
+                                  },
+                                  "from_token": {
+                                    "type": "object",
+                                    "properties": {
+                                      "symbol": {
+                                        "type": "string"
+                                      },
+                                      "address": {
+                                        "type": "string"
+                                      },
+                                      "decimals": {
+                                        "type": "integer"
+                                      }
+                                    }
+                                  },
+                                  "to_token": {
+                                    "type": "object",
+                                    "properties": {
+                                      "symbol": {
+                                        "type": "string"
+                                      },
+                                      "address": {
+                                        "type": "string"
+                                      },
+                                      "decimals": {
+                                        "type": "integer"
+                                      }
+                                    }
+                                  },
+                                  "amount_requested": {
+                                    "type": "string"
+                                  },
+                                  "amount_received": {
+                                    "type": "string"
+                                  },
+                                  "minimum_received": {
+                                    "type": "string"
+                                  },
+                                  "total_fees_usd": {
+                                    "type": "string"
+                                  },
+                                  "total_fees_usd_rounded": {
+                                    "type": "string"
+                                  },
+                                  "estimated_seconds": {
+                                    "type": "integer"
+                                  },
+                                  "steps": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "type": {
+                                          "type": "string"
+                                        },
+                                        "tool": {
+                                          "type": "string"
+                                        },
+                                        "tool_name": {
+                                          "type": "string"
+                                        },
+                                        "from_chain_id": {
+                                          "type": "integer"
+                                        },
+                                        "to_chain_id": {
+                                          "type": "integer"
+                                        },
+                                        "from_amount": {
+                                          "type": "string"
+                                        },
+                                        "to_amount": {
+                                          "type": "string"
+                                        },
+                                        "to_amount_min": {
+                                          "type": "string"
+                                        },
+                                        "fees": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "amount": {
+                                                "type": "string"
+                                              },
+                                              "amount_usd": {
+                                                "type": "string"
+                                              },
+                                              "token": {
+                                                "type": "string"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "gas_fees": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "type": {
+                                                "type": "string"
+                                              },
+                                              "amount": {
+                                                "type": "string"
+                                              },
+                                              "amount_usd": {
+                                                "type": "string"
+                                              },
+                                              "token": {
+                                                "type": "string"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "estimated_seconds": {
+                                          "type": "integer"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "routes_considered": {
+                                "type": "integer"
+                              },
+                              "quote_expires_at": {
+                                "type": "integer"
+                              },
+                              "quote_expires_in_seconds": {
+                                "type": "integer"
+                              },
+                              "source": {
+                                "type": "object",
+                                "properties": {
+                                  "publisher": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "upstream_endpoints": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "licensed": {
+                                    "type": "string"
+                                  },
+                                  "slippage": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "method": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "rules": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "source_references": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "retrieved_at": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "warnings": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "limitations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            }
+          }
+        },
+        "x-bazaar": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "from_chain": "bas",
+                  "to_chain": "arb",
+                  "token": "USDC",
+                  "amount": "250"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "request_id": "d4c3ebdb-28df-fc58-3be2-8a66027d1938",
+                  "service_id": "cross_chain_route_quote",
+                  "service_version": "1.0.0",
+                  "status": "ok",
+                  "result": {
+                    "read_only": true,
+                    "from_chain": "bas",
+                    "from_chain_id": 8453,
+                    "from_chain_name": "Base",
+                    "to_chain": "arb",
+                    "to_chain_id": 42161,
+                    "to_chain_name": "Arbitrum",
+                    "token": {
+                      "symbol": "USDC",
+                      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                      "decimals": 6,
+                      "coin_key": "USDC"
+                    },
+                    "amount": "250",
+                    "amount_atomic": "250000000",
+                    "cheapest": {
+                      "route_id": "829bf4e8-cd29-b34f-47d1-f80ffad2a82a",
+                      "from_chain": "bas",
+                      "from_chain_id": 8453,
+                      "to_chain": "arb",
+                      "to_chain_id": 42161,
+                      "from_token": {
+                        "symbol": "USDC",
+                        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                        "decimals": 6
+                      },
+                      "to_token": {
+                        "symbol": "USDC",
+                        "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+                        "decimals": 6
+                      },
+                      "amount_requested": "250",
+                      "amount_received": "249.375",
+                      "minimum_received": "249.375",
+                      "total_fees_usd": "0.6299",
+                      "total_fees_usd_rounded": "0.63",
+                      "estimated_seconds": 1080,
+                      "steps": [
+                        {
+                          "type": "protocol",
+                          "tool": "feeCollection",
+                          "tool_name": "Integrator Fee",
+                          "from_chain_id": 8453,
+                          "to_chain_id": 8453,
+                          "from_amount": "250000000",
+                          "to_amount": "249375000",
+                          "to_amount_min": "249375000",
+                          "fees": [
+                            {
+                              "name": "LIFI Fixed Fee",
+                              "amount": "625000",
+                              "amount_usd": "0.6267",
+                              "token": "USDC"
+                            }
+                          ],
+                          "gas_fees": [
+                            {
+                              "type": "SEND",
+                              "amount": "780645190000",
+                              "amount_usd": "0.0012",
+                              "token": "ETH"
+                            }
+                          ],
+                          "estimated_seconds": 0
+                        }
+                      ]
+                    },
+                    "fastest": {
+                      "route_id": "01afe903-29de-6458-8873-2b6195b08f6a",
+                      "from_chain": "bas",
+                      "from_chain_id": 8453,
+                      "to_chain": "arb",
+                      "to_chain_id": 42161,
+                      "from_token": {
+                        "symbol": "USDC",
+                        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                        "decimals": 6
+                      },
+                      "to_token": {
+                        "symbol": "USDC",
+                        "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+                        "decimals": 6
+                      },
+                      "amount_requested": "250",
+                      "amount_received": "249.344468",
+                      "minimum_received": "249.344468",
+                      "total_fees_usd": "0.6593",
+                      "total_fees_usd_rounded": "0.66",
+                      "estimated_seconds": 0,
+                      "steps": [
+                        {
+                          "type": "protocol",
+                          "tool": "feeCollection",
+                          "tool_name": "Integrator Fee",
+                          "from_chain_id": 8453,
+                          "to_chain_id": 8453,
+                          "from_amount": "250000000",
+                          "to_amount": "249375000",
+                          "to_amount_min": "249375000",
+                          "fees": [
+                            {
+                              "name": "LIFI Fixed Fee",
+                              "amount": "625000",
+                              "amount_usd": "0.6267",
+                              "token": "USDC"
+                            }
+                          ],
+                          "gas_fees": [
+                            {
+                              "type": "SEND",
+                              "amount": "780645190000",
+                              "amount_usd": "0.0012",
+                              "token": "ETH"
+                            }
+                          ],
+                          "estimated_seconds": 0
+                        }
+                      ]
+                    },
+                    "routes_considered": 14,
+                    "quote_expires_at": 60,
+                    "quote_expires_in_seconds": 60,
+                    "source": {
+                      "publisher": "LI.FI",
+                      "url": "https://li.quest/v1/advanced/routes",
+                      "upstream_endpoints": [
+                        "/v1/chains"
+                      ],
+                      "licensed": "public, keyless, rate-limited aggregator API",
+                      "slippage": "0.03"
+                    },
+                    "method": {
+                      "name": "cross-chain-route-quote/1",
+                      "rules": "cross_chain_route_quote_kb.py module docstring"
+                    }
+                  },
+                  "source_references": [
+                    {
+                      "publisher": "LI.FI",
+                      "url": "https://li.quest/v1/advanced/routes",
+                      "retrieved_at": "2026-01-01T00:00:00Z",
+                      "licence": "public, keyless, rate-limited aggregator API"
+                    }
+                  ],
+                  "warnings": [
+                    "The cheapest route (01a28c20-c495-7d91-9eea-10e1d3917f68) and the fastest route…"
+                  ],
+                  "created_at": "2026-01-01T00:00:00Z",
+                  "limitations": [
+                    "This is a QUOTE, not a reservation. The price and the route are valid at the mo…"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET",
+                        "HEAD",
+                        "DELETE"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "type": "string"
+                        },
+                        "service_id": {
+                          "type": "string"
+                        },
+                        "service_version": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "read_only": {
+                              "type": "boolean"
+                            },
+                            "from_chain": {
+                              "type": "string"
+                            },
+                            "from_chain_id": {
+                              "type": "integer"
+                            },
+                            "from_chain_name": {
+                              "type": "string"
+                            },
+                            "to_chain": {
+                              "type": "string"
+                            },
+                            "to_chain_id": {
+                              "type": "integer"
+                            },
+                            "to_chain_name": {
+                              "type": "string"
+                            },
+                            "token": {
+                              "type": "object",
+                              "properties": {
+                                "symbol": {
+                                  "type": "string"
+                                },
+                                "address": {
+                                  "type": "string"
+                                },
+                                "decimals": {
+                                  "type": "integer"
+                                },
+                                "coin_key": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "amount": {
+                              "type": "string"
+                            },
+                            "amount_atomic": {
+                              "type": "string"
+                            },
+                            "cheapest": {
+                              "type": "object",
+                              "properties": {
+                                "route_id": {
+                                  "type": "string"
+                                },
+                                "from_chain": {
+                                  "type": "string"
+                                },
+                                "from_chain_id": {
+                                  "type": "integer"
+                                },
+                                "to_chain": {
+                                  "type": "string"
+                                },
+                                "to_chain_id": {
+                                  "type": "integer"
+                                },
+                                "from_token": {
+                                  "type": "object",
+                                  "properties": {
+                                    "symbol": {
+                                      "type": "string"
+                                    },
+                                    "address": {
+                                      "type": "string"
+                                    },
+                                    "decimals": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "to_token": {
+                                  "type": "object",
+                                  "properties": {
+                                    "symbol": {
+                                      "type": "string"
+                                    },
+                                    "address": {
+                                      "type": "string"
+                                    },
+                                    "decimals": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "amount_requested": {
+                                  "type": "string"
+                                },
+                                "amount_received": {
+                                  "type": "string"
+                                },
+                                "minimum_received": {
+                                  "type": "string"
+                                },
+                                "total_fees_usd": {
+                                  "type": "string"
+                                },
+                                "total_fees_usd_rounded": {
+                                  "type": "string"
+                                },
+                                "estimated_seconds": {
+                                  "type": "integer"
+                                },
+                                "steps": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string"
+                                      },
+                                      "tool": {
+                                        "type": "string"
+                                      },
+                                      "tool_name": {
+                                        "type": "string"
+                                      },
+                                      "from_chain_id": {
+                                        "type": "integer"
+                                      },
+                                      "to_chain_id": {
+                                        "type": "integer"
+                                      },
+                                      "from_amount": {
+                                        "type": "string"
+                                      },
+                                      "to_amount": {
+                                        "type": "string"
+                                      },
+                                      "to_amount_min": {
+                                        "type": "string"
+                                      },
+                                      "fees": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "name": {
+                                              "type": "string"
+                                            },
+                                            "amount": {
+                                              "type": "string"
+                                            },
+                                            "amount_usd": {
+                                              "type": "string"
+                                            },
+                                            "token": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "gas_fees": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string"
+                                            },
+                                            "amount": {
+                                              "type": "string"
+                                            },
+                                            "amount_usd": {
+                                              "type": "string"
+                                            },
+                                            "token": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "estimated_seconds": {
+                                        "type": "integer"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "fastest": {
+                              "type": "object",
+                              "properties": {
+                                "route_id": {
+                                  "type": "string"
+                                },
+                                "from_chain": {
+                                  "type": "string"
+                                },
+                                "from_chain_id": {
+                                  "type": "integer"
+                                },
+                                "to_chain": {
+                                  "type": "string"
+                                },
+                                "to_chain_id": {
+                                  "type": "integer"
+                                },
+                                "from_token": {
+                                  "type": "object",
+                                  "properties": {
+                                    "symbol": {
+                                      "type": "string"
+                                    },
+                                    "address": {
+                                      "type": "string"
+                                    },
+                                    "decimals": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "to_token": {
+                                  "type": "object",
+                                  "properties": {
+                                    "symbol": {
+                                      "type": "string"
+                                    },
+                                    "address": {
+                                      "type": "string"
+                                    },
+                                    "decimals": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "amount_requested": {
+                                  "type": "string"
+                                },
+                                "amount_received": {
+                                  "type": "string"
+                                },
+                                "minimum_received": {
+                                  "type": "string"
+                                },
+                                "total_fees_usd": {
+                                  "type": "string"
+                                },
+                                "total_fees_usd_rounded": {
+                                  "type": "string"
+                                },
+                                "estimated_seconds": {
+                                  "type": "integer"
+                                },
+                                "steps": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string"
+                                      },
+                                      "tool": {
+                                        "type": "string"
+                                      },
+                                      "tool_name": {
+                                        "type": "string"
+                                      },
+                                      "from_chain_id": {
+                                        "type": "integer"
+                                      },
+                                      "to_chain_id": {
+                                        "type": "integer"
+                                      },
+                                      "from_amount": {
+                                        "type": "string"
+                                      },
+                                      "to_amount": {
+                                        "type": "string"
+                                      },
+                                      "to_amount_min": {
+                                        "type": "string"
+                                      },
+                                      "fees": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "name": {
+                                              "type": "string"
+                                            },
+                                            "amount": {
+                                              "type": "string"
+                                            },
+                                            "amount_usd": {
+                                              "type": "string"
+                                            },
+                                            "token": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "gas_fees": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string"
+                                            },
+                                            "amount": {
+                                              "type": "string"
+                                            },
+                                            "amount_usd": {
+                                              "type": "string"
+                                            },
+                                            "token": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "estimated_seconds": {
+                                        "type": "integer"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "routes_considered": {
+                              "type": "integer"
+                            },
+                            "quote_expires_at": {
+                              "type": "integer"
+                            },
+                            "quote_expires_in_seconds": {
+                              "type": "integer"
+                            },
+                            "source": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "upstream_endpoints": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "licensed": {
+                                  "type": "string"
+                                },
+                                "slippage": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "method": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "rules": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "source_references": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              },
+                              "licence": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "limitations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "x-price": "0.002",
+        "x-price-currency": "USD",
+        "x-price-rail": "x402/base/usdc"
+      }
+    },
     "/v1/email/verify": {
       "post": {
         "tags": [
@@ -176942,7 +179330,7 @@
       "pass_unknown"
     ],
     "backwardCompatibility": "With no X-Zeux-Pass header the request behaviour is byte-identical to paying per call.",
-    "appliesTo": "191 paid operations"
+    "appliesTo": "194 paid operations"
   },
   "tags": [
     {

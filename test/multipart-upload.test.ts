@@ -363,6 +363,7 @@ describe('v1_invoice_ocr over the MCP protocol', () => {
   async function connect(baseUrl: string) {
     const server = createServer(
       configFromEnv({ SYNTHX_BASE_URL: baseUrl, SYNTHX_TIMEOUT_MS: '10000' }),
+      'all',
     );
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     const client = new Client({ name: 'test-client', version: '1.0.0' });
