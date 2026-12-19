@@ -404,7 +404,7 @@ export function behaviour(tool: ToolDefinition): string {
     `Paid: ${priceLabel(tool.pricing.amountUsd)} USDC per call via x402 on Base (eip155:8453), ` +
     `not charged if the call fails; ` +
     `${readOnly ? 'read-only, repeat calls are safe' : 'it records or signs server-side state, so repeat calls are not free of effect'}; ` +
-    `synchronous, typically answering in a few seconds.`
+    `synchronous, one response, no polling.`
   );
 }
 

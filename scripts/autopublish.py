@@ -349,6 +349,14 @@ def main() -> int:
         log(f"FAILED at {e.stage}: {e.detail[:1500]}")
         if not args.no_issue and not args.dry_run and state.get("failed_hash") != f"{mhash}:{e.stage}":
             title = f"npm auto-publish blocked at {e.stage}"
+            # At most one open issue per title: a changed manifest hash must not open a second one.
+            _, existing = run(["gh", "issue", "list", "--repo", REPO, "--state", "open", "--search", f'"{title}" in:title',
+                               "--json", "title", "--jq", ".[].title"], stage="issue-dedupe", check=False, timeout=60)
+            if title in existing.splitlines():
+                log("issue: an open issue with this title already exists; not filing another")
+                state["failed_hash"] = f"{mhash}:{e.stage}"
+                state_f.write_text(json.dumps(state))
+                return 1
             body = (f"The auto-publish run did NOT publish `{PKG}`.\n\nStage: `{e.stage}`\nManifest hash: `{mhash}`\n\n"
                     f"```\n{scrub(e.detail)[:3000]}\n```\n\nNothing was published. It retries hourly; this issue is filed once per stage+hash.\n"
                     "If the payment stage needs a new money move, label `ask:zeus`.\n")
