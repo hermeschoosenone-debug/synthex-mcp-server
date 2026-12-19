@@ -57,6 +57,10 @@ ORIGIN = os.environ.get("AUTOPUBLISH_ORIGIN", "https://x402.synthexforge.com")
 STATE_DIR = Path(os.environ.get("AUTOPUBLISH_STATE", "/root/.hermes/status/mcp_autopublish"))
 MAX_TEST_ATOMIC = int(os.environ.get("AUTOPUBLISH_MAX_TEST_ATOMIC", "50000"))  # $0.05 per tested route
 CANARY = {"route": "/v1/email/verify", "method": "POST", "body": {"email": "release-canary@example.com"}}
+# The gate allows one payment per route, so the canary must be a route that has
+# not been paid yet. Override with AUTOPUBLISH_CANARY='{"method":"GET","route":"/v1/perp/funding","body":{"asset":"BTC"}}'.
+if os.environ.get("AUTOPUBLISH_CANARY"):
+    CANARY = json.loads(os.environ["AUTOPUBLISH_CANARY"])
 USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913".lower()
 
 _secrets: list[str] = []
