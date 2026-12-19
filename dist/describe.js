@@ -268,10 +268,12 @@ export function leadWithVerb(blurb, alias) {
     if (startsWithVerb(blurb) || !alias)
         return blurb;
     const [verb, ...rest] = alias.split('_');
-    const v = VERBS.has(verb ?? '') ? verb : 'call';
-    const phrase = rest.length ? ` the ${rest.join(' ')}` : '';
-    const tail = blurb.startsWith('Answers:') ? blurb : blurb;
-    return `${v.charAt(0).toUpperCase()}${v.slice(1)}${phrase}. ${tail}`;
+    const tail = blurb;
+    if (VERBS.has(verb ?? '')) {
+        const phrase = rest.length ? ` the ${rest.join(' ')}` : '';
+        return `${verb.charAt(0).toUpperCase()}${verb.slice(1)}${phrase}. ${tail}`;
+    }
+    return `Return the ${alias.split('_').join(' ')}. ${tail}`;
 }
 /** One-line disambiguation for families of near-neighbour routes (by hosted alias). */
 export const NEIGHBOURS = {

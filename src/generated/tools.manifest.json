@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:05:52.440Z",
+  "generatedAt": "2026-12-19T10:11:12.074Z",
   "source": "https://x402.synthexforge.com/openapi.json",
   "sourceVersion": "2.0.0",
   "paidToolCount": 194,
@@ -1797,7 +1797,7 @@
       "remotePath": "/v1/base/gas-estimate",
       "alias": "base_gas_estimate",
       "title": "Base Gas Estimate",
-      "blurb": "Call the gas estimate. What will this Base transaction cost, and what fee should I set — use it before you send one, instead of guessing a priority fee. Returns e.g. base fee 0.005 gwei, priority tiers [p10 0.0001 gwei, p50 0.00115 gwei, p90 0.004530836 gwei], cost 0.00000012915 ETH for 21000 gas.",
+      "blurb": "Return the base gas estimate. What will this Base transaction cost, and what fee should I set — use it before you send one, instead of guessing a priority fee. Returns e.g. base fee 0.005 gwei, priority tiers [p10 0.0001 gwei, p50 0.00115 gwei, p90 0.004530836 gwei], cost 0.00000012915 ETH for 21000 gas.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -1855,7 +1855,7 @@
       "remotePath": "/v1/base/token-safety",
       "alias": "base_token_safety",
       "title": "Base Token Safety",
-      "blurb": "Call the token safety. Answers: Is this Base token risky to buy? Returns a low/medium/high risk level with reasons from public chain data: verified source, proxy, owner mint/pause/blacklist/fee powers, top-10 holder share, liquidity pools. Use it before an agent buys, accepts or lists a token No LLM; never calls a token safe.",
+      "blurb": "Return the base token safety. Answers: Is this Base token risky to buy? Returns a low/medium/high risk level with reasons from public chain data: verified source, proxy, owner mint/pause/blacklist/fee powers, top-10 holder share, liquidity pools. Use it before an agent buys, accepts or lists a token No LLM; never calls a token safe.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -3905,7 +3905,7 @@
       "remotePath": "/v1/bridge/quote",
       "alias": "cross_chain_route_quote",
       "title": "Cross Chain Route Quote",
-      "blurb": "Call the chain route quote. What does it cost to move this token to that chain, and how long — use it before you bridge. Returns e.g. cheapest 0.6267 USD via Polymer (1080s, min received 249.375 USDC), fastest 0s via AcrossV4; nothing is charged on a failed quote.",
+      "blurb": "Return the cross chain route quote. What does it cost to move this token to that chain, and how long — use it before you bridge. Returns e.g. cheapest 0.6267 USD via Polymer (1080s, min received 249.375 USDC), fastest 0s via AcrossV4; nothing is charged on a failed quote.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -4719,7 +4719,7 @@
       "remotePath": "/v1/compliance/nexus-fitness-attestation",
       "alias": "compliance_nexus_fitness_attestation",
       "title": "Compliance Nexus Fitness Attestation",
-      "blurb": "Call the nexus fitness attestation. Answers: Is this agent fleet fit to transact? A signed, deterministic fitness grade over your declared nexus of links. The caller submits {subject, nexus_name, links[{kind, value, required}], required_kinds, as_of}.",
+      "blurb": "Return the compliance nexus fitness attestation. Answers: Is this agent fleet fit to transact? A signed, deterministic fitness grade over your declared nexus of links. The caller submits {subject, nexus_name, links[{kind, value, required}], required_kinds, as_of}.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -5280,7 +5280,7 @@
       "remotePath": "/v1/counterparty/diligence",
       "alias": "counterparty_diligence",
       "title": "Counterparty Diligence",
-      "blurb": "Call the diligence. Counterparty due-diligence bundle, in one signed call. You are about to pay an agent, endpoint or host you do not know.",
+      "blurb": "Return the counterparty diligence. Counterparty due-diligence bundle, in one signed call. You are about to pay an agent, endpoint or host you do not know.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -7849,7 +7849,7 @@
       "remotePath": "/v1/finance/risk-figure-recompute",
       "alias": "finance_risk_figure_recompute",
       "title": "Finance Risk Figure Recompute",
-      "blurb": "Call the risk figure recompute. Recompute value-at-risk, expected shortfall, max drawdown and volatility from your own return series. Use it when a counterparty must be able to re-check your risk number. Returns each figure with every intermediate value, the named conventions and input/result SHA-256 hashes; below the sample-size floor a figure is withheld, never estimated.",
+      "blurb": "Return the finance risk figure recompute. Recompute value-at-risk, expected shortfall, max drawdown and volatility from your own return series. Use it when a counterparty must be able to re-check your risk number. Returns each figure with every intermediate value, the named conventions and input/result SHA-256 hashes; below the sample-size floor a figure is withheld, never estimated.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -9162,7 +9162,7 @@
       "remotePath": "/v1/market/discovery-gap",
       "alias": "market_discovery_gap",
       "title": "Market Discovery Gap",
-      "blurb": "Call the discovery gap. Market discovery gap: where measured demand is high but supply is thin — the open lanes, with the thresholds that produced each verdict. The caller submits {lane_filter} (optional).",
+      "blurb": "Return the market discovery gap. Market discovery gap: where measured demand is high but supply is thin — the open lanes, with the thresholds that produced each verdict. The caller submits {lane_filter} (optional).",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -10360,7 +10360,7 @@
       "remotePath": "/v1/net/domain-profile",
       "alias": "net_domain_profile",
       "title": "Net Domain Profile",
-      "blurb": "Call the domain profile. Look up a domain's live A, AAAA, MX, NS and TXT records and parse its SPF and DMARC policy into plain fields, in one call — use it before an agent emails, trusts or sends traffic to a domain it has not seen. E.g. example.com -> null_mx true, spf.all 'fail', dmarc.policy 'reject'.",
+      "blurb": "Return the net domain profile. Look up a domain's live A, AAAA, MX, NS and TXT records and parse its SPF and DMARC policy into plain fields, in one call — use it before an agent emails, trusts or sends traffic to a domain it has not seen. E.g. example.com -> null_mx true, spf.all 'fail', dmarc.policy 'reject'.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -11076,7 +11076,7 @@
       "remotePath": "/v1/pass/purchase/trial",
       "alias": "pass_purchase_trial",
       "title": "Pass Purchase Trial",
-      "blurb": "Call the purchase trial. Buy a trial prepaid capacity pass — $0.50 for 20 calls, 7 days. 20 calls, 7 days, scope `micro_le_0.25` — the same scope as the $25 tier, so the same `X-Zeux-Pass` header and the same gate apply with no new logic.",
+      "blurb": "Return the pass purchase trial. Buy a trial prepaid capacity pass — $0.50 for 20 calls, 7 days. 20 calls, 7 days, scope `micro_le_0.25` — the same scope as the $25 tier, so the same `X-Zeux-Pass` header and the same gate apply with no new logic.",
       "annotations": {
         "readOnlyHint": false,
         "idempotentHint": false,
@@ -11308,7 +11308,7 @@
       "remotePath": "/v1/perp/funding",
       "alias": "perp_funding_across_venues",
       "title": "Perp Funding Across Venues",
-      "blurb": "Call the funding across venues. Answers: What does each perpetual venue pay to hold a short perpetual, and where is the carry? Use it when you compare funding across venues, size a basis trade or check whether a perp is crowded, instead of calling each venue yourself. BTC: best carry binance at 0.009691% per 8h (annualised 10.611645%), spread 0.4689 bps across 4 venue(s), 3 other(s) ranked.",
+      "blurb": "Return the perp funding across venues. Answers: What does each perpetual venue pay to hold a short perpetual, and where is the carry? Use it when you compare funding across venues, size a basis trade or check whether a perp is crowded, instead of calling each venue yourself. BTC: best carry binance at 0.009691% per 8h (annualised 10.611645%), spread 0.4689 bps across 4 venue(s), 3 other(s) ranked.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -16365,7 +16365,7 @@
       "remotePath": "/v1/service/contract-verify",
       "alias": "service_contract_verify",
       "title": "Service Contract Verify",
-      "blurb": "Call the contract verify. Answers: Service contract verification: does a service behave as it advertises? THE CALLER SUPPLIES BOTH SIDES OF THE COMPARISON.",
+      "blurb": "Return the service contract verify. Answers: Service contract verification: does a service behave as it advertises? THE CALLER SUPPLIES BOTH SIDES OF THE COMPARISON.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -18180,7 +18180,7 @@
       "remotePath": "/v1/text/keywords",
       "alias": "text_keywords",
       "title": "Text Keywords",
-      "blurb": "Call the keywords. Ranked keywords and key phrases of your text, each with a score and count — use it for document tags or search terms that must repeat: same text, same list. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3).",
+      "blurb": "Return the text keywords. Ranked keywords and key phrases of your text, each with a score and count — use it for document tags or search terms that must repeat: same text, same list. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3).",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -19594,7 +19594,7 @@
       "remotePath": "/v1/web/read",
       "alias": "web_read",
       "title": "Web Read",
-      "blurb": "Call the read. Web page to markdown: fetches one public URL and returns its main text as clean markdown with title, canonical URL, language, publish date and outbound links. For reading a page found by search; no JavaScript rendering. E.g. python.org/about/ -> 'About Python', 412 words No JavaScript is run and no LLM is used.",
+      "blurb": "Return the web read. Web page to markdown: fetches one public URL and returns its main text as clean markdown with title, canonical URL, language, publish date and outbound links. For reading a page found by search; no JavaScript rendering. E.g. python.org/about/ -> 'About Python', 412 words No JavaScript is run and no LLM is used.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
