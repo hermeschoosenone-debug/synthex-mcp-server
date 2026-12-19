@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:25:34.456Z",
+  "generatedAt": "2026-12-19T12:54:24.325Z",
   "source": "https://x402.synthexforge.com/openapi.json",
   "sourceVersion": "2.0.0",
   "paidToolCount": 194,
@@ -2328,10 +2328,7 @@
                 "type": "null"
               }
             ],
-            "description": "Identifier of the service (string), as returned by an earlier call or your own system. Example: \"\". Optional.",
-            "examples": [
-              ""
-            ]
+            "description": "Identifier of the service (string), as returned by an earlier call or your own system. Optional."
           },
           "include_schemas": {
             "type": "boolean",
@@ -14559,7 +14556,7 @@
     },
     {
       "name": "v1_research_attested_brief",
-      "description": "Produce a signed, verifiable research brief on a requested topic with reproducible source evidence; required inputs: `topic`.",
+      "description": "Attested research brief: a deterministic, Ed25519-signed brief on one topic, with a SHA-256 digest, key points and cited source URLs any third party can re-verify. Use it when the brief must be reproducible - a memo, a compliance record. E.g. 3 key points, 6 cited sources; required input: `topic`.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -16995,9 +16992,9 @@
                 "type": "null"
               }
             ],
-            "description": "The topic to research, as a short phrase. Example: \"\". Optional.",
+            "description": "The topic to research, as a short phrase. Example: \"Base L2 fee trends\". Optional.",
             "examples": [
-              ""
+              "Base L2 fee trends"
             ]
           },
           "max_sources": {
@@ -18602,7 +18599,7 @@
     },
     {
       "name": "v1_utils_invoice_extract",
-      "description": "Extract structured invoice and receipt data (vendor, amount, date, line items); required inputs: `text`.",
+      "description": "Invoice field extraction from TEXT you have: vendor, amount, currency, date, invoice number, line items as JSON, signed. Use it when the invoice is text - an email paste, an ERP export. For an uploaded file use POST /v1/invoice-ocr; no OCR here. E.g. amount 10.0; required input: `text`.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -19913,7 +19910,7 @@
     },
     {
       "name": "v1_x402_quote",
-      "description": "The price is the observed 402-envelope amount when we have seen one, else the declared listing amount, else null with confidence 'unknown' — use it to answer: what will this call actually cost the agent, and will it land?; required inputs: `target_url`.",
+      "description": "x402 cost and landing quote: the price measured from its 402 envelope, else its declared amount, else null with confidence 'unknown', probe count and risks. Use it before buying an unfamiliar paid endpoint. Never calls the target or invents a fee. E.g. price_usd 0.01; required input: `target_url`.",
       "inputSchema": {
         "type": "object",
         "properties": {
