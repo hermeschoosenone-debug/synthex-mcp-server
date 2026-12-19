@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:11:12.074Z",
+  "generatedAt": "2026-12-19T10:21:25.059Z",
   "source": "https://x402.synthexforge.com/openapi.json",
   "sourceVersion": "2.0.0",
   "paidToolCount": 194,
@@ -1266,17 +1266,26 @@
         "properties": {
           "scope_kind": {
             "type": "string",
-            "description": "The scope kind, as a string. Optional."
+            "default": "agent",
+            "description": "The scope kind, as a string. Example: \"agent\". Default: \"agent\".",
+            "examples": [
+              "agent"
+            ]
           },
           "scope_id": {
             "type": "string",
-            "description": "Identifier of the scope (string), as returned by an earlier call or your own system. Optional."
+            "default": "",
+            "description": "Identifier of the scope (string), as returned by an earlier call or your own system. Example: \"payverify-example\". Default: \"\".",
+            "examples": [
+              "payverify-example"
+            ]
           },
           "requestId": {
             "type": "string",
-            "description": "A caller-supplied idempotency key. The same key returns the same result instead of charging twice. Example: \"req-2026-12-01-001\". Optional.",
+            "default": "",
+            "description": "Caller-chosen id echoed back in the response so you can correlate retries. Example: \"payverify-example01\". Default: \"\".",
             "examples": [
-              "req-2026-12-01-001"
+              "payverify-example01"
             ]
           }
         }
@@ -1756,10 +1765,18 @@
         "type": "object",
         "properties": {
           "gas_limit": {
-            "type": "string",
-            "description": "The gas limit, as a string. Optional."
+            "type": "integer",
+            "maximum": 30000000,
+            "minimum": 21000,
+            "description": "The gas limit of the transaction to cost, 21000 to 30000000. Example: 21000.",
+            "examples": [
+              21000
+            ]
           }
-        }
+        },
+        "required": [
+          "gas_limit"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -1812,12 +1829,18 @@
         "properties": {
           "address": {
             "type": "string",
-            "description": "EVM address, a 0x-prefixed 40-hex-digit string. Example: \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\". Optional.",
+            "minLength": 42,
+            "maxLength": 42,
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "The ERC-20 token contract address on Base: 0x followed by 40 hex characters. Example: \"0x532f27101965dd16442E59d40670FaF5eBB142E4\".",
             "examples": [
-              "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+              "0x532f27101965dd16442E59d40670FaF5eBB142E4"
             ]
           }
-        }
+        },
+        "required": [
+          "address"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -2297,16 +2320,34 @@
         "type": "object",
         "properties": {
           "service_id": {
-            "type": "string",
-            "description": "Identifier of the service (string), as returned by an earlier call or your own system. Optional."
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Identifier of the service (string), as returned by an earlier call or your own system. Example: \"\". Optional.",
+            "examples": [
+              ""
+            ]
           },
           "include_schemas": {
-            "type": "string",
-            "description": "The include schemas, as a string. Optional."
+            "type": "boolean",
+            "default": true,
+            "description": "The include schemas, as a boolean. Example: true. Default: true.",
+            "examples": [
+              true
+            ]
           },
           "include_limitations": {
-            "type": "string",
-            "description": "The include limitations, as a string. Optional."
+            "type": "boolean",
+            "default": true,
+            "description": "The include limitations, as a boolean. Example: true. Default: true.",
+            "examples": [
+              true
+            ]
           }
         }
       },
@@ -3844,27 +3885,47 @@
         "properties": {
           "from_chain": {
             "type": "string",
-            "description": "The from chain, as a string. Optional."
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Source chain name, key or numeric id, e.g. base, arbitrum, ethereum, polygon, optimism, 8453.",
+            "examples": [
+              "bas"
+            ]
           },
           "to_chain": {
             "type": "string",
-            "description": "The to chain, as a string. Optional."
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Destination chain name, key or numeric id, e.g. arbitrum, base, ethereum, polygon, optimism.",
+            "examples": [
+              "arb"
+            ]
           },
           "token": {
             "type": "string",
-            "description": "Token contract address (0x…) or symbol such as \"USDC\". Example: \"USDC\". Optional.",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Token symbol or address on the source chain, e.g. USDC, WETH, or 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913.",
             "examples": [
               "USDC"
             ]
           },
           "amount": {
             "type": "string",
-            "description": "The amount, in the asset's atomic units unless the operation documents otherwise. Example: \"250000000\". Optional.",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Amount in whole token units as a decimal string, e.g. \"250\" or \"0.5\". Never a float.",
             "examples": [
-              "250000000"
+              "250"
             ]
           }
-        }
+        },
+        "required": [
+          "from_chain",
+          "to_chain",
+          "token",
+          "amount"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -10320,9 +10381,17 @@
         "properties": {
           "domain": {
             "type": "string",
-            "description": "The domain, as a string. Optional."
+            "minLength": 1,
+            "maxLength": 254,
+            "description": "The domain name to look up, for example example.com.",
+            "examples": [
+              "example.com"
+            ]
           }
-        }
+        },
+        "required": [
+          "domain"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -11260,16 +11329,31 @@
         "properties": {
           "asset": {
             "type": "string",
-            "description": "Token contract address or ticker symbol. Example: \"USDC\". Optional.",
+            "minLength": 2,
+            "maxLength": 10,
+            "description": "The base-asset symbol, e.g. BTC, ETH, SOL. The venue's USD perpetual for that asset is read on every supported venue.",
             "examples": [
-              "USDC"
+              "BTC"
             ]
           },
           "venues": {
-            "type": "string",
-            "description": "The venues, as a string. Optional."
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional comma-separated subset of the venues to read: hyperliquid, binance, bybit, okx. Defaults to all four. Example: \"hyperliquid,binance\".",
+            "examples": [
+              "hyperliquid,binance"
+            ]
           }
-        }
+        },
+        "required": [
+          "asset"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -14223,15 +14307,27 @@
         "properties": {
           "base": {
             "type": "string",
-            "description": "The base, as a string. Optional."
+            "default": "",
+            "description": "The base, as a string. Example: \"USD\". Default: \"\".",
+            "examples": [
+              "USD"
+            ]
           },
           "quote": {
             "type": "string",
-            "description": "The quote, as a string. Optional."
+            "default": "",
+            "description": "The quote, as a string. Example: \"EUR\". Default: \"\".",
+            "examples": [
+              "EUR"
+            ]
           },
           "symbol": {
             "type": "string",
-            "description": "The symbol, as a string. Optional."
+            "default": "",
+            "description": "The symbol, as a string. Example: \"\". Default: \"\".",
+            "examples": [
+              ""
+            ]
           }
         }
       },
@@ -16875,26 +16971,60 @@
         "type": "object",
         "properties": {
           "question": {
-            "type": "string",
-            "description": "The question to answer, in plain language. Example: \"What drove ETH funding rates this week?\". Optional.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The question to answer, in plain language. Example: \"What changed in the x402 v2 payment headers?\". Optional.",
             "examples": [
-              "What drove ETH funding rates this week?"
+              "What changed in the x402 v2 payment headers?"
             ]
           },
           "topic": {
-            "type": "string",
-            "description": "The topic to research, as a short phrase. Example: \"Base L2 fee trends\". Optional.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The topic to research, as a short phrase. Example: \"\". Optional.",
             "examples": [
-              "Base L2 fee trends"
+              ""
             ]
           },
           "max_sources": {
-            "type": "string",
-            "description": "The max sources, as a string. Optional."
+            "type": "integer",
+            "maximum": 5,
+            "minimum": 1,
+            "default": 5,
+            "description": "The max sources, as an integer. Example: 5. Default: 5.",
+            "examples": [
+              5
+            ]
           },
           "recency_days": {
-            "type": "string",
-            "description": "recency days, a positive integer. Optional."
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 3650,
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "recency days, a positive integer. Example: 1. Optional.",
+            "examples": [
+              1
+            ]
           }
         }
       },
@@ -17207,20 +17337,33 @@
         "properties": {
           "q": {
             "type": "string",
-            "description": "The q, as a string. Optional."
+            "description": "search query Example: \"bitcoin etf\".",
+            "examples": [
+              "bitcoin etf"
+            ]
           },
           "channels": {
             "type": "string",
-            "description": "The channels, as a string. Optional."
+            "description": "comma-separated channel list (default: all) Example: \"youtube,v2ex,rss\".",
+            "default": "",
+            "examples": [
+              "youtube,v2ex,rss"
+            ]
           },
           "limit": {
-            "type": "string",
-            "description": "Maximum number of items to return. Example: 10. Optional.",
+            "type": "integer",
+            "maximum": 20,
+            "minimum": 1,
+            "default": 5,
+            "description": "Maximum number of items to return (positive integer). Example: 5. Default: 5.",
             "examples": [
-              10
+              5
             ]
           }
-        }
+        },
+        "required": [
+          "q"
+        ]
       },
       "outputSchema": {
         "type": "object",

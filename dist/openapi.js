@@ -215,14 +215,17 @@ export function discoverPaidRoutes(doc) {
                 ? op['parameters']
                 : [];
             const queryParams = [];
+            const queryDefs = {};
             const headerParams = [];
             for (const p of parameters) {
                 const name = String(p['name'] ?? '');
                 const where = String(p['in'] ?? '');
                 if (!name)
                     continue;
-                if (where === 'query')
+                if (where === 'query') {
                     queryParams.push(name);
+                    queryDefs[name] = p;
+                }
                 else if (where === 'header')
                     headerParams.push(name);
             }
@@ -263,6 +266,7 @@ export function discoverPaidRoutes(doc) {
                 ...(requestSchema ? { requestSchema } : {}),
                 ...(responseSchema ? { responseSchema } : {}),
                 queryParams,
+                queryDefs,
                 headerParams,
                 hasBody,
                 multipart,
@@ -305,11 +309,25 @@ export function routesToTools(routes) {
                         required.push(r);
             }
         }
-        // Query parameters for GET routes are part of the tool's input.
+        // Query parameters for GET routes are part of the tool's input. Keep the
+        // route's own schema, description, example and `required` flag.
         for (const q of route.queryParams) {
-            if (!(q in properties)) {
-                properties[q] = { type: 'string', description: `Query parameter \`${q}\`.` };
-            }
+            if (q in properties)
+                continue;
+            const def = route.queryDefs[q] ?? {};
+            const schema = (def['schema'] && typeof def['schema'] === 'object'
+                ? { ...def['schema'] }
+                : { type: 'string' });
+            const description = typeof def['description'] === 'string' ? def['description'] : schema['description'];
+            if (typeof description === 'string' && description)
+                schema['description'] = description;
+            else
+                delete schema['description'];
+            if (def['example'] !== undefined && schema['examples'] === undefined)
+                schema['examples'] = [def['example']];
+            properties[q] = schema;
+            if (def['required'] === true)
+                required.push(q);
         }
         const inputSchema = {
             type: 'object',

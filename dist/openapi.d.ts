@@ -61,6 +61,8 @@ export interface DiscoveredRoute {
     readonly requestSchema?: JsonSchema;
     readonly responseSchema?: JsonSchema;
     readonly queryParams: readonly string[];
+    /** Full OpenAPI definition of each query parameter (schema, docs, required). */
+    readonly queryDefs: Readonly<Record<string, Record<string, unknown>>>;
     readonly headerParams: readonly string[];
     readonly hasBody: boolean;
     readonly multipart: boolean;

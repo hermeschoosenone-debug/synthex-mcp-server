@@ -108,12 +108,15 @@ export const FLAGSHIPS = [
                 description: 'A specific question about the topic, in plain language. Example: "What drove ETH funding rates this week?". Optional.',
             },
             max_sources: {
-                type: 'string',
-                description: 'Maximum number of sources to draw on, as an integer string. Example: "5". Optional.',
+                type: 'integer',
+                minimum: 1,
+                default: 5,
+                description: 'Maximum number of sources to draw on, an integer. Example: 5. Default: 5.',
             },
             recency_days: {
-                type: 'string',
-                description: 'Only use material from the last N days, as an integer string. Example: "30". Optional.',
+                type: 'integer',
+                minimum: 1,
+                description: 'Only use material from the last N days, an integer. Example: 30. Optional.',
             },
         },
         returns: ['research', 'attestation', 'sha256_of', 'generatedAt', 'disclaimer'],
@@ -128,11 +131,14 @@ export const FLAGSHIPS = [
             ' Returns `base_fee_gwei`, priority-fee tiers (`priority_fee_wei`) and `cost_estimate_wei` for your gas limit.',
         params: {
             gas_limit: {
-                type: 'string',
-                description: 'Gas the transaction will use, as a positive integer string. 21000 is a plain ETH transfer. Example: "21000".',
-                examples: ['21000'],
+                type: 'integer',
+                minimum: 21000,
+                maximum: 30000000,
+                description: 'Gas the transaction will use, an integer from 21000 (a plain ETH transfer) to 30000000. Example: 21000.',
+                examples: [21000],
             },
         },
+        required: ['gas_limit'],
         returns: ['base_fee_gwei', 'priority_fee_wei', 'cost_estimate_wei'],
     },
     {
@@ -146,25 +152,26 @@ export const FLAGSHIPS = [
         params: {
             from_chain: {
                 type: 'string',
-                description: 'Source chain name or id. Example: "base" or "8453".',
+                description: 'Source chain name, key or numeric id. Example: "base", "ethereum" or "8453".',
                 examples: ['base'],
             },
             to_chain: {
                 type: 'string',
-                description: 'Destination chain name or id. Example: "arbitrum" or "42161".',
+                description: 'Destination chain name, key or numeric id. Example: "arbitrum", "polygon" or "42161".',
                 examples: ['arbitrum'],
             },
             token: {
                 type: 'string',
-                description: 'Token to move: contract address (0x…) or symbol. Example: "USDC".',
+                description: 'Token on the source chain: symbol or contract address. Example: "USDC" or "WETH".',
                 examples: ['USDC'],
             },
             amount: {
                 type: 'string',
-                description: "Amount in the token's smallest unit as an integer string; USDC has 6 decimals, so 250 USDC is \"250000000\".",
-                examples: ['250000000'],
+                description: 'Amount in whole token units as a decimal string, never a float. Example: "250" or "0.5".',
+                examples: ['250'],
             },
         },
+        required: ['from_chain', 'to_chain', 'token', 'amount'],
         returns: ['cheapest', 'fastest'],
     },
     {

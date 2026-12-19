@@ -134,12 +134,14 @@ def synth_body(tool: dict):
         p = props.get(name, {})
         if "example" in p:
             out[name] = p["example"]
+        elif isinstance(p.get("examples"), list) and p["examples"]:
+            out[name] = p["examples"][0]
         elif p.get("default") not in (None, "", [], {}):
             out[name] = p["default"]
         elif p.get("enum"):
             out[name] = p["enum"][0]
         elif p.get("type") == "integer" or p.get("type") == "number":
-            out[name] = 1
+            out[name] = p.get("minimum", 1)
         elif p.get("type") == "boolean":
             out[name] = True
         elif p.get("type") == "array":
