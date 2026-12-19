@@ -4,7 +4,7 @@
     "hermeschoosenone-debug"
   ],
   "name": "synthex-mcp-server",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "MCP server for the Synthex Forge x402 paid service catalogue. A focused 13-tool default list (search_services, describe_service, call_service plus ten flagship tools) reaches all 194 paid routes: call_service pays for any route by id with x402 (USDC on Base mainnet) and returns the on-chain settlement transaction hash. Set SYNTHX_TOOLSET=all to list every per-route tool.",
   "license": "MIT",
   "homepage": "https://synthexforge.com",

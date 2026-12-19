@@ -110,9 +110,9 @@ export function gatewayTools(manifest) {
             name: SEARCH_TOOL,
             title: 'Search the service catalogue',
             description: `Find paid Synthex Forge routes by need, ranked by keyword match, across all ${n} catalogue routes. ` +
-                `Use it first when none of the listed tools fits, or to compare siblings and prices (for example "verify invoice" or "token risk"); ` +
+                `Use it when none of the listed tools fits, or to compare siblings and prices (for example "verify invoice" or "token risk"); ` +
                 `prefer describe_service once you have an id, and call_service to run it. ` +
-                `Free: no payment and no network call, runs locally on the bundled catalogue; read-only. ` +
+                `Free: no payment and no network call, answers instantly from the bundled catalogue; read-only. ` +
                 `Returns up to max_results hits, each with id, name, price_usd, HTTP method, path and a one-line summary.`,
             inputSchema: {
                 type: 'object',
@@ -167,8 +167,8 @@ export function gatewayTools(manifest) {
             name: DESCRIBE_TOOL,
             title: 'Describe one catalogue route',
             description: `Show everything needed to call one catalogue route: full description, price, input JSON Schema, required fields and a ready-to-use example argument object. ` +
-                `Use it after search_services and before call_service so the arguments are right the first time; the ten listed flagship tools (${flagshipNames}) are already fully described and need no lookup. ` +
-                `Free: no payment and no network call; read-only. Returns id, name, description, price_usd, method, path, input_schema, required and example_arguments; an unknown id returns an error with close matches.`,
+                `Use it when you have an id and want the arguments right the first time, before call_service; prefer search_services when you do not have an id yet; the ten listed flagship tools (${flagshipNames}) are already fully described and need no lookup. ` +
+                `Free: no payment and no network call, answers instantly; read-only. Returns id, name, description, price_usd, method, path, input_schema, required and example_arguments; an unknown id returns an error with close matches.`,
             inputSchema: {
                 type: 'object',
                 properties: {
@@ -202,8 +202,8 @@ export function gatewayTools(manifest) {
             name: CALL_TOOL,
             title: 'Call any catalogue route',
             description: `Call any paid catalogue route by id and pay for it with x402, reaching all ${n} routes. ` +
-                `Use it for routes not in the tool list after search_services and describe_service; prefer the listed flagship tools for the ten common tasks, which carry typed arguments. ` +
-                `Paid: the route's own price in USDC on Base (eip155:8453), signed by the server's payer key and settled only after a successful response; refuses any route priced above max_price_usd (default $${DEFAULT_MAX_PRICE_USD.toFixed(2)}) before paying; ` +
+                `Use it when the route you need is not in the tool list, after search_services and describe_service; prefer the listed flagship tools for the ten common tasks, which carry typed arguments. ` +
+                `Paid: the route's own price in USDC on Base (eip155:8453), signed by the server's payer key and not charged if the call fails, typically answering in a few seconds; refuses any route priced above max_price_usd (default $${DEFAULT_MAX_PRICE_USD.toFixed(2)}) before paying; ` +
                 `side effects depend on the route (describe_service lists them), so it is not marked read-only. ` +
                 `Returns status, remote route, settlement_tx (the on-chain hash) and the route's JSON result.`,
             inputSchema: {

@@ -289,21 +289,21 @@ export const NEIGHBOURS = {
     get_bureau_reputation: 'Use it when you want the bureau’s shared signed observation history; prefer get_agent_reputation to score an agent from your own events',
     extract_invoice_text: 'Use it when the invoice is an image or scan (png, jpg or pdf file); prefer extract_invoice_fields when you already have the invoice text',
     extract_invoice_fields: 'Use it when you already have the invoice as text; prefer extract_invoice_text for an image or scan',
-    get_signed_research_brief: 'Use it for a cheap short brief on one topic; prefer create_signed_research_brief for a longer attested brief with sources',
+    get_signed_research_brief: 'Use it when you need a cheap short brief on one topic; prefer create_signed_research_brief for a longer attested brief with sources',
     create_signed_research_brief: 'Use it when you need a longer attested brief with sources; prefer get_signed_research_brief for a short, cheaper one',
-    score_risk: 'Use it for an overall risk score; prefer score_solvency for ability to pay, score_exposure for how exposed you are, or score_issuer for an issuer’s standing',
-    score_solvency: 'Use it to judge whether a counterparty can meet obligations; prefer score_risk for overall risk',
-    score_exposure: 'Use it to size how exposed you are to a counterparty or asset; prefer score_risk for the counterparty’s own riskiness',
-    score_issuer: 'Use it for an issuer’s legal and reporting standing; prefer score_risk for general risk',
-    score_counterparty: 'Use it to screen an unknown counterparty before dealing; prefer estimate_default_probability for a probability of default',
+    score_risk: 'Use it when you need an overall risk score; prefer score_solvency for ability to pay, score_exposure for how exposed you are, or score_issuer for an issuer’s standing',
+    score_solvency: 'Use it when you need to judge whether a counterparty can meet obligations; prefer score_risk for overall risk',
+    score_exposure: 'Use it when you need to size how exposed you are to a counterparty or asset; prefer score_risk for the counterparty’s own riskiness',
+    score_issuer: 'Use it when you need an issuer’s legal and reporting standing; prefer score_risk for general risk',
+    score_counterparty: 'Use it when you need to screen an unknown counterparty before dealing; prefer estimate_default_probability for a probability of default',
     estimate_default_probability: 'Use it when you need a probability of default; prefer score_counterparty for a 0-100 screening score',
-    score_conduct: 'Use it to score behaviour from a conduct record; prefer score_counterparty for an overall screen',
-    scan_prompt_injection: 'Use it before an agent reads untrusted text, tool descriptions or tool results',
-    base_gas_estimate: 'Use it before sending a Base transaction; prefer cross_chain_route_quote when the transfer crosses chains',
-    cross_chain_route_quote: 'Use it before bridging a token to another chain; prefer base_gas_estimate for a same-chain Base fee',
-    verify_email: 'Use it before sending mail or saving a lead; it does no SMTP probe, so treat "risky" as unverified rather than invalid',
-    web_read: 'Use it to read one page found by search; call it once per URL for several pages',
-    base_token_safety: 'Use it before an agent buys, accepts or lists a Base token; prefer assess_agent_verdict for a wallet address',
+    score_conduct: 'Use it when you need to score behaviour from a conduct record; prefer score_counterparty for an overall screen',
+    scan_prompt_injection: 'Use it when an agent is about to read untrusted text, tool descriptions or tool results',
+    base_gas_estimate: 'Use it when you are about to send a Base transaction; prefer cross_chain_route_quote when the transfer crosses chains',
+    cross_chain_route_quote: 'Use it when you are about to bridge a token to another chain; prefer base_gas_estimate for a same-chain Base fee',
+    verify_email: 'Use it when you are about to send mail or save a lead; it does no SMTP probe, so treat "risky" as unverified rather than invalid',
+    web_read: 'Use it when you need to read one page found by search; call it once per URL for several pages',
+    base_token_safety: 'Use it when an agent is about to buy, accept or list a Base token; prefer assess_agent_verdict for a wallet address',
 };
 /** Format a price for prose: at least two decimals, up to three. */
 export function priceLabel(amountUsd) {
@@ -345,16 +345,16 @@ export function useWhen(tool) {
     const curated = NEIGHBOURS[tool.alias ?? tool.name];
     if (curated)
         return `${curated}.`;
-    return (`Use it for this exact task; it is one of the ${familyOf(tool)} routes, ` +
+    return (`Use it when you need exactly this task; it is one of the ${familyOf(tool)} routes, ` +
         `so call search_services with a few keywords to compare siblings and prices.`);
 }
 /** The "Paid: ..." behaviour sentence. */
 export function behaviour(tool) {
     const readOnly = tool.annotations?.readOnlyHint ?? tool.endpoint.method === 'GET';
     return (`Paid: ${priceLabel(tool.pricing.amountUsd)} USDC per call via x402 on Base (eip155:8453), ` +
-        `settled only after a successful response; ` +
+        `not charged if the call fails; ` +
         `${readOnly ? 'read-only, repeat calls are safe' : 'it records or signs server-side state, so repeat calls are not free of effect'}; ` +
-        `synchronous, one response, no polling.`);
+        `synchronous, typically answering in a few seconds.`);
 }
 /** Compose the full A-template description for a catalogue tool. */
 export function composeDescription(tool) {

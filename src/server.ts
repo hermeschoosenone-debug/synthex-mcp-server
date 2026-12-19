@@ -44,7 +44,7 @@ import {
 } from './types.js';
 
 const SERVER_NAME = 'synthex-mcp-server';
-const SERVER_VERSION = '1.2.0';
+const SERVER_VERSION = '1.2.1';
 
 const INSTRUCTIONS = [
   'Synthex Forge x402 MCP server.',
