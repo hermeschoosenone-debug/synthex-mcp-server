@@ -31,7 +31,17 @@ try {
       const text = (res.content ?? []).map((c) => c.text ?? '').join('');
       let body = {};
       try { body = JSON.parse(text); } catch { /* not JSON */ }
-      const pr = body.payment_required ?? body.body?.payment_required;
+      let pr = body.payment_required ?? body.body?.payment_required ?? body.result?.payment_required;
+      // The server reports the x402 `accepts` array; autopublish.py reads one
+      // requirement with snake_case keys. Normalise so both shapes work.
+      if (Array.isArray(pr)) pr = pr[0];
+      if (pr && typeof pr === 'object') {
+        pr = {
+          ...pr,
+          pay_to: pr.pay_to ?? pr.payTo,
+          amount_atomic: pr.amount_atomic ?? pr.amount ?? pr.maxAmountRequired,
+        };
+      }
       if (res.isError && pr) {
         console.log(JSON.stringify({ tool: name, ok: true, payment_required: pr }));
       } else {
