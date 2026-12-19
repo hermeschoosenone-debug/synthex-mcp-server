@@ -1702,8 +1702,7 @@
               ],
               "title": "Topic"
             },
-            "description": "The `topic` query. See the operation description for its meaning.",
-            "example": ""
+            "description": "The `topic` query. See the operation description for its meaning."
           },
           {
             "name": "max_sources",
@@ -1891,9 +1890,7 @@
                   "type": "http",
                   "queryParams": {
                     "question": "What changed in the x402 v2 payment headers?",
-                    "max_sources": 5,
-                    "topic": "",
-                    "recency_days": ""
+                    "max_sources": 5
                   },
                   "method": "GET"
                 },
@@ -1931,7 +1928,8 @@
                             "description": "the research question"
                           },
                           "topic": {
-                            "type": "string"
+                            "type": "string",
+                            "description": "alias of question"
                           },
                           "max_sources": {
                             "type": "integer",
@@ -1940,7 +1938,9 @@
                             "default": 5
                           },
                           "recency_days": {
-                            "type": "string"
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 3650
                           }
                         },
                         "required": [
@@ -1983,9 +1983,7 @@
                 "type": "http",
                 "queryParams": {
                   "question": "What changed in the x402 v2 payment headers?",
-                  "max_sources": 5,
-                  "topic": "",
-                  "recency_days": ""
+                  "max_sources": 5
                 },
                 "method": "GET"
               },
@@ -2023,7 +2021,8 @@
                           "description": "the research question"
                         },
                         "topic": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "alias of question"
                         },
                         "max_sources": {
                           "type": "integer",
@@ -2032,7 +2031,9 @@
                           "default": 5
                         },
                         "recency_days": {
-                          "type": "string"
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 3650
                         }
                       },
                       "required": [
@@ -6778,7 +6779,7 @@
     },
     "/v1/research/attested-brief": {
       "post": {
-        "summary": "Produce a signed, verifiable research brief on a requested topic with reproducible source evidence; required inputs: `topic`.",
+        "summary": "Attested research brief: a deterministic, Ed25519-signed brief on one topic, with a SHA-256 digest, key points and cited source URLs any third party can re-verify. Use it when the brief must be reproducible - a memo, a compliance record. E.g. 3 key points, 6 cited sources; required input: `topic`.",
         "description": "Produce a REAL, deterministic, Ed25519-signed research brief on a\nrequested topic, with honest, reachable source citations.\n\nPrice $2.00/2,000,000 atomic. The brief is synthesized deterministically\nfrom the internal knowledge base (brief_kb.py); only `generatedAt` varies.\nThe returned sha256 + ed25519Sig let an independent caller reproduce and\nverify the exact bytes.",
         "operationId": "attested_brief_v1_research_attested_brief_post",
         "requestBody": {
@@ -23216,7 +23217,7 @@
     },
     "/v1/utils/invoice-extract": {
       "post": {
-        "summary": "Extract structured invoice and receipt data (vendor, amount, date, line items); required inputs: `text`.",
+        "summary": "Invoice field extraction from TEXT you have: vendor, amount, currency, date, invoice number, line items as JSON, signed. Use it when the invoice is text - an email paste, an ERP export. For an uploaded file use POST /v1/invoice-ocr; no OCR here. E.g. amount 10.0; required input: `text`.",
         "description": "Extract structured invoice/receipt data (vendor, amount, date, line\nitems) and return signed output.",
         "operationId": "utils_invoice_extract_v1_utils_invoice_extract_post",
         "requestBody": {
@@ -32106,7 +32107,17 @@
                       },
                       "queryParams": {
                         "type": "object",
-                        "properties": {}
+                        "properties": {
+                          "scope_kind": {
+                            "type": "string"
+                          },
+                          "scope_id": {
+                            "type": "string"
+                          },
+                          "requestId": {
+                            "type": "string"
+                          }
+                        }
                       }
                     },
                     "required": [
@@ -32331,7 +32342,17 @@
                     },
                     "queryParams": {
                       "type": "object",
-                      "properties": {}
+                      "properties": {
+                        "scope_kind": {
+                          "type": "string"
+                        },
+                        "scope_id": {
+                          "type": "string"
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      }
                     }
                   },
                   "required": [
@@ -59541,7 +59562,11 @@
                       },
                       "queryParams": {
                         "type": "object",
-                        "properties": {}
+                        "properties": {
+                          "domain": {
+                            "type": "string"
+                          }
+                        }
                       }
                     },
                     "required": [
@@ -59950,7 +59975,11 @@
                     },
                     "queryParams": {
                       "type": "object",
-                      "properties": {}
+                      "properties": {
+                        "domain": {
+                          "type": "string"
+                        }
+                      }
                     }
                   },
                   "required": [
@@ -60390,7 +60419,57 @@
                   }
                 },
                 "output": {
-                  "type": "json"
+                  "type": "json",
+                  "example": {
+                    "request_id": "f3696908-6187-b6e2-fe82-59e29dd7d404",
+                    "service_id": "text_keywords",
+                    "service_version": "1.0.0",
+                    "status": "ok",
+                    "result": {
+                      "keywords": [
+                        {
+                          "phrase": "solar panels",
+                          "score": 10,
+                          "count": 2,
+                          "words": 2,
+                          "first_offset": 8
+                        },
+                        {
+                          "phrase": "solar",
+                          "score": 9,
+                          "count": 3,
+                          "words": 1,
+                          "first_offset": 8
+                        },
+                        {
+                          "phrase": "battery storage",
+                          "score": 8,
+                          "count": 2,
+                          "words": 2,
+                          "first_offset": 85
+                        }
+                      ],
+                      "returned": 5,
+                      "candidates": 15,
+                      "max_keywords": 5,
+                      "word_count": 25,
+                      "method": {
+                        "name": "ngram-count/1",
+                        "rules": "NFKC + lowercase; split at punctuation; stop words, numbers and 1-letter words end a phrase; every 1-3 word sequence inside a phrase is a candidate; score = count x sum of its words' frequencies; a phrase inside a longer one with the same …",
+                        "stopword_language": "en",
+                        "stopword_count": 315,
+                        "max_phrase_words": 3
+                      },
+                      "input_sha256": "faf6552895602cbef62b998f0490935bc96995c6111fcd1b6b3e31928d22e627"
+                    },
+                    "source_references": [],
+                    "created_at": "2026-01-01T00:00:00Z",
+                    "limitations": [
+                      "Statistical, not semantic: a phrase ranks by how often it and its words occur (count x summed word frequency), so a synonym or paraphrase of a keyword counts as a different phrase, an idea mentioned once can rank below a common one, and a …",
+                      "The stop-word list is English only (ngram-count/1). Text in other space-separated languages is still split into words but its function words are not removed, and Chinese, Japanese or Thai text without spaces is read as one long word per ru…",
+                      "No stemming or lemmatisation: 'model' and 'models' are separate keywords; only a trailing possessive 's is removed."
+                    ]
+                  }
                 }
               },
               "schema": {
@@ -60613,7 +60692,57 @@
                 }
               },
               "output": {
-                "type": "json"
+                "type": "json",
+                "example": {
+                  "request_id": "f3696908-6187-b6e2-fe82-59e29dd7d404",
+                  "service_id": "text_keywords",
+                  "service_version": "1.0.0",
+                  "status": "ok",
+                  "result": {
+                    "keywords": [
+                      {
+                        "phrase": "solar panels",
+                        "score": 10,
+                        "count": 2,
+                        "words": 2,
+                        "first_offset": 8
+                      },
+                      {
+                        "phrase": "solar",
+                        "score": 9,
+                        "count": 3,
+                        "words": 1,
+                        "first_offset": 8
+                      },
+                      {
+                        "phrase": "battery storage",
+                        "score": 8,
+                        "count": 2,
+                        "words": 2,
+                        "first_offset": 85
+                      }
+                    ],
+                    "returned": 5,
+                    "candidates": 15,
+                    "max_keywords": 5,
+                    "word_count": 25,
+                    "method": {
+                      "name": "ngram-count/1",
+                      "rules": "NFKC + lowercase; split at punctuation; stop words, numbers and 1-letter words end a phrase; every 1-3 word sequence inside a phrase is a candidate; score = count x sum of its words' frequencies; a phrase inside a longer one with the same …",
+                      "stopword_language": "en",
+                      "stopword_count": 315,
+                      "max_phrase_words": 3
+                    },
+                    "input_sha256": "faf6552895602cbef62b998f0490935bc96995c6111fcd1b6b3e31928d22e627"
+                  },
+                  "source_references": [],
+                  "created_at": "2026-01-01T00:00:00Z",
+                  "limitations": [
+                    "Statistical, not semantic: a phrase ranks by how often it and its words occur (count x summed word frequency), so a synonym or paraphrase of a keyword counts as a different phrase, an idea mentioned once can rank below a common one, and a …",
+                    "The stop-word list is English only (ngram-count/1). Text in other space-separated languages is still split into words but its function words are not removed, and Chinese, Japanese or Thai text without spaces is read as one long word per ru…",
+                    "No stemming or lemmatisation: 'model' and 'models' are separate keywords; only a trailing possessive 's is removed."
+                  ]
+                }
               }
             },
             "schema": {
@@ -65421,11 +65550,80 @@
                   "type": "http",
                   "method": "GET",
                   "queryParams": {
-                    "gas_limit": 1
+                    "gas_limit": 21000
                   }
                 },
                 "output": {
-                  "type": "json"
+                  "type": "json",
+                  "example": {
+                    "request_id": "28b348ca-7d13-6c33-da03-2a0d8902ee5d",
+                    "service_id": "base_gas_estimate",
+                    "service_version": "1.0.0",
+                    "status": "ok",
+                    "result": {
+                      "gas_limit": 21000,
+                      "chain": "base",
+                      "chain_id": 8453,
+                      "base_fee_gwei": "0.005",
+                      "base_fee_wei": "5000000",
+                      "priority_fee_tiers": [
+                        {
+                          "percentile": 10,
+                          "priority_fee_gwei": "0.000049734",
+                          "priority_fee_wei": "49734"
+                        },
+                        {
+                          "percentile": 50,
+                          "priority_fee_gwei": "0.001",
+                          "priority_fee_wei": "1000000"
+                        },
+                        {
+                          "percentile": 90,
+                          "priority_fee_gwei": "0.0025",
+                          "priority_fee_wei": "2500000"
+                        }
+                      ],
+                      "cost_estimate_eth": "0.000000126",
+                      "cost_estimate_wei": "126000000000",
+                      "cost_estimate_basis": "gas_limit 21000 x (base fee 0.005 gwei + 50th-percentile priority fee 0.001 gwei)",
+                      "block_range": {
+                        "oldest_block": 72432553,
+                        "last_block": 72432572,
+                        "blocks_covered": 20,
+                        "head_block": 72432574,
+                        "blocks_behind_head": 2
+                      },
+                      "rpc_source": {
+                        "url": "https://mainnet.base.org",
+                        "publisher": "Base (Coinbase)",
+                        "nodes_asked": 1,
+                        "attempts": [
+                          {
+                            "url": "https://mainnet.base.org",
+                            "outcome": "fee_history"
+                          }
+                        ]
+                      },
+                      "method": {
+                        "name": "base-gas-estimate/1",
+                        "rules": "base_gas_estimate_kb.py module docstring"
+                      }
+                    },
+                    "source_references": [
+                      {
+                        "publisher": "Base (Coinbase)",
+                        "url": "https://mainnet.base.org",
+                        "retrieved_at": "2026-01-01T00:00:00Z",
+                        "licence": "public blockchain data read from a keyless public JSON-RPC endpoint"
+                      }
+                    ],
+                    "created_at": "2026-01-01T00:00:00Z",
+                    "limitations": [
+                      "The fee history is read live from one keyless public Base RPC node named in `rpc_source`; this service runs no node of its own. A public node can lag the chain head by a few blocks, so `base_fee_gwei` is the fee for the block AFTER the ran…",
+                      "`priority_fee_tiers` are percentiles of the priority fees other transactions actually paid in the blocks of `block_range` (10th, 50th and 90th). They are what the market paid, not what a node will accept: a transaction can be included belo…",
+                      "`cost_estimate_eth` is the gas cost only: `gas_limit` times the current base fee plus the 50th-percentile priority tier, converted at 1 ETH = 1e18 wei. It does NOT include the L1 data fee Base charges for posting the transaction's data to …"
+                    ]
+                  }
                 }
               },
               "schema": {
@@ -65451,13 +65649,9 @@
                         "type": "object",
                         "properties": {
                           "gas_limit": {
-                            "type": "integer",
-                            "description": "The gas limit of the transaction to cost, 21000 to 30000000."
+                            "type": "integer"
                           }
-                        },
-                        "required": [
-                          "gas_limit"
-                        ]
+                        }
                       }
                     },
                     "required": [
@@ -65490,25 +65684,127 @@
                           "result": {
                             "type": "object",
                             "properties": {
-                              "error": {
-                                "type": "object",
-                                "properties": {
-                                  "code": {
-                                    "type": "string"
-                                  },
-                                  "detail": {
-                                    "type": "string"
+                              "gas_limit": {
+                                "type": "integer"
+                              },
+                              "chain": {
+                                "type": "string"
+                              },
+                              "chain_id": {
+                                "type": "integer"
+                              },
+                              "base_fee_gwei": {
+                                "type": "string"
+                              },
+                              "base_fee_wei": {
+                                "type": "string"
+                              },
+                              "priority_fee_tiers": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "percentile": {
+                                      "type": "integer"
+                                    },
+                                    "priority_fee_gwei": {
+                                      "type": "string"
+                                    },
+                                    "priority_fee_wei": {
+                                      "type": "string"
+                                    }
                                   }
                                 }
                               },
-                              "charged": {
-                                "type": "boolean"
+                              "cost_estimate_eth": {
+                                "type": "string"
+                              },
+                              "cost_estimate_wei": {
+                                "type": "string"
+                              },
+                              "cost_estimate_basis": {
+                                "type": "string"
+                              },
+                              "block_range": {
+                                "type": "object",
+                                "properties": {
+                                  "oldest_block": {
+                                    "type": "integer"
+                                  },
+                                  "last_block": {
+                                    "type": "integer"
+                                  },
+                                  "blocks_covered": {
+                                    "type": "integer"
+                                  },
+                                  "head_block": {
+                                    "type": "integer"
+                                  },
+                                  "blocks_behind_head": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "rpc_source": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "publisher": {
+                                    "type": "string"
+                                  },
+                                  "nodes_asked": {
+                                    "type": "integer"
+                                  },
+                                  "attempts": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "url": {
+                                          "type": "string"
+                                        },
+                                        "outcome": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "method": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "rules": {
+                                    "type": "string"
+                                  }
+                                }
                               }
                             }
                           },
                           "source_references": {
                             "type": "array",
-                            "items": {}
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "retrieved_at": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                }
+                              }
+                            }
                           },
                           "created_at": {
                             "type": "string"
@@ -65541,11 +65837,80 @@
                 "type": "http",
                 "method": "GET",
                 "queryParams": {
-                  "gas_limit": 1
+                  "gas_limit": 21000
                 }
               },
               "output": {
-                "type": "json"
+                "type": "json",
+                "example": {
+                  "request_id": "28b348ca-7d13-6c33-da03-2a0d8902ee5d",
+                  "service_id": "base_gas_estimate",
+                  "service_version": "1.0.0",
+                  "status": "ok",
+                  "result": {
+                    "gas_limit": 21000,
+                    "chain": "base",
+                    "chain_id": 8453,
+                    "base_fee_gwei": "0.005",
+                    "base_fee_wei": "5000000",
+                    "priority_fee_tiers": [
+                      {
+                        "percentile": 10,
+                        "priority_fee_gwei": "0.000049734",
+                        "priority_fee_wei": "49734"
+                      },
+                      {
+                        "percentile": 50,
+                        "priority_fee_gwei": "0.001",
+                        "priority_fee_wei": "1000000"
+                      },
+                      {
+                        "percentile": 90,
+                        "priority_fee_gwei": "0.0025",
+                        "priority_fee_wei": "2500000"
+                      }
+                    ],
+                    "cost_estimate_eth": "0.000000126",
+                    "cost_estimate_wei": "126000000000",
+                    "cost_estimate_basis": "gas_limit 21000 x (base fee 0.005 gwei + 50th-percentile priority fee 0.001 gwei)",
+                    "block_range": {
+                      "oldest_block": 72432553,
+                      "last_block": 72432572,
+                      "blocks_covered": 20,
+                      "head_block": 72432574,
+                      "blocks_behind_head": 2
+                    },
+                    "rpc_source": {
+                      "url": "https://mainnet.base.org",
+                      "publisher": "Base (Coinbase)",
+                      "nodes_asked": 1,
+                      "attempts": [
+                        {
+                          "url": "https://mainnet.base.org",
+                          "outcome": "fee_history"
+                        }
+                      ]
+                    },
+                    "method": {
+                      "name": "base-gas-estimate/1",
+                      "rules": "base_gas_estimate_kb.py module docstring"
+                    }
+                  },
+                  "source_references": [
+                    {
+                      "publisher": "Base (Coinbase)",
+                      "url": "https://mainnet.base.org",
+                      "retrieved_at": "2026-01-01T00:00:00Z",
+                      "licence": "public blockchain data read from a keyless public JSON-RPC endpoint"
+                    }
+                  ],
+                  "created_at": "2026-01-01T00:00:00Z",
+                  "limitations": [
+                    "The fee history is read live from one keyless public Base RPC node named in `rpc_source`; this service runs no node of its own. A public node can lag the chain head by a few blocks, so `base_fee_gwei` is the fee for the block AFTER the ran…",
+                    "`priority_fee_tiers` are percentiles of the priority fees other transactions actually paid in the blocks of `block_range` (10th, 50th and 90th). They are what the market paid, not what a node will accept: a transaction can be included belo…",
+                    "`cost_estimate_eth` is the gas cost only: `gas_limit` times the current base fee plus the 50th-percentile priority tier, converted at 1 ETH = 1e18 wei. It does NOT include the L1 data fee Base charges for posting the transaction's data to …"
+                  ]
+                }
               }
             },
             "schema": {
@@ -65571,13 +65936,9 @@
                       "type": "object",
                       "properties": {
                         "gas_limit": {
-                          "type": "integer",
-                          "description": "The gas limit of the transaction to cost, 21000 to 30000000."
+                          "type": "integer"
                         }
-                      },
-                      "required": [
-                        "gas_limit"
-                      ]
+                      }
                     }
                   },
                   "required": [
@@ -65610,25 +65971,127 @@
                         "result": {
                           "type": "object",
                           "properties": {
-                            "error": {
-                              "type": "object",
-                              "properties": {
-                                "code": {
-                                  "type": "string"
-                                },
-                                "detail": {
-                                  "type": "string"
+                            "gas_limit": {
+                              "type": "integer"
+                            },
+                            "chain": {
+                              "type": "string"
+                            },
+                            "chain_id": {
+                              "type": "integer"
+                            },
+                            "base_fee_gwei": {
+                              "type": "string"
+                            },
+                            "base_fee_wei": {
+                              "type": "string"
+                            },
+                            "priority_fee_tiers": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "percentile": {
+                                    "type": "integer"
+                                  },
+                                  "priority_fee_gwei": {
+                                    "type": "string"
+                                  },
+                                  "priority_fee_wei": {
+                                    "type": "string"
+                                  }
                                 }
                               }
                             },
-                            "charged": {
-                              "type": "boolean"
+                            "cost_estimate_eth": {
+                              "type": "string"
+                            },
+                            "cost_estimate_wei": {
+                              "type": "string"
+                            },
+                            "cost_estimate_basis": {
+                              "type": "string"
+                            },
+                            "block_range": {
+                              "type": "object",
+                              "properties": {
+                                "oldest_block": {
+                                  "type": "integer"
+                                },
+                                "last_block": {
+                                  "type": "integer"
+                                },
+                                "blocks_covered": {
+                                  "type": "integer"
+                                },
+                                "head_block": {
+                                  "type": "integer"
+                                },
+                                "blocks_behind_head": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "rpc_source": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string"
+                                },
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "nodes_asked": {
+                                  "type": "integer"
+                                },
+                                "attempts": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "url": {
+                                        "type": "string"
+                                      },
+                                      "outcome": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "method": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "rules": {
+                                  "type": "string"
+                                }
+                              }
                             }
                           }
                         },
                         "source_references": {
                           "type": "array",
-                          "items": {}
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              },
+                              "licence": {
+                                "type": "string"
+                              }
+                            }
+                          }
                         },
                         "created_at": {
                           "type": "string"
@@ -65682,7 +66145,7 @@
               "title": "Asset"
             },
             "description": "The base-asset symbol, e.g. BTC, ETH, SOL. The venue's USD perpetual for that asset is read on every supported venue.",
-            "example": "USDC"
+            "example": "BTC"
           },
           {
             "name": "venues",
@@ -65704,7 +66167,7 @@
               "title": "Venues"
             },
             "description": "Optional comma-separated subset of the venues to read: hyperliquid, binance, bybit, okx. Defaults to all four.",
-            "example": ""
+            "example": "hyperliquid,binance"
           },
           {
             "name": "X-Zeux-Pass",
@@ -65858,12 +66321,83 @@
                   "type": "http",
                   "method": "GET",
                   "queryParams": {
-                    "asset": "",
-                    "venues": ""
+                    "asset": "BTC",
+                    "venues": "hyperliquid,binance"
                   }
                 },
                 "output": {
-                  "type": "json"
+                  "type": "json",
+                  "example": {
+                    "request_id": "fa35b4cc-6249-fa0d-564a-7912f17e000a",
+                    "service_id": "perp_funding_across_venues",
+                    "service_version": "1.0.0",
+                    "status": "ok",
+                    "result": {
+                      "asset": "BTC",
+                      "venues": [
+                        {
+                          "venue": "hyperliquid",
+                          "instrument": "BTC",
+                          "quote_currency": "USD",
+                          "funding_rate_current": 0.0000125,
+                          "funding_rate_next": 0.0000125,
+                          "next_rate_published": true,
+                          "funding_interval_hours": 1,
+                          "funding_rate_8h": 0.0001,
+                          "funding_rate_8h_pct": 0.01,
+                          "funding_rate_annual_pct": 10.95,
+                          "mark_price": 47051,
+                          "index_price": 47067.8,
+                          "mark_index_premium_bps": -3.5693,
+                          "mark_index_premium_pct": -0.03569319,
+                          "venue_premium": -0.0003569319,
+                          "as_of": "2026-01-01T00:00:00Z",
+                          "age_seconds": 0,
+                          "stale": false,
+                          "publisher": "Hyperliquid",
+                          "source": {
+                            "meta_and_asset_ctxs": "https://api.hyperliquid.xyz/info (type=metaAndAssetCtxs)",
+                            "predicted_fundings": "https://api.hyperliquid.xyz/info (type=predictedFundings)",
+                            "l2_book": "https://api.hyperliquid.xyz/info (type=l2Book)"
+                          },
+                          "next_funding_time": "2026-01-01T00:00:00Z"
+                        }
+                      ],
+                      "best_carry_venue": "hyperliquid",
+                      "best_carry_pays_you": true,
+                      "spread_bps": 0,
+                      "as_of": "2026-01-01T00:00:00Z",
+                      "errors": [],
+                      "limitations": [
+                        "The funding rates are the VENUE'S OWN published numbers for the current funding period. The rate actually charged at th…"
+                      ],
+                      "venues_requested": [
+                        "hyperliquid"
+                      ],
+                      "venues_answered": [
+                        "hyperliquid"
+                      ],
+                      "stale_venues": [],
+                      "method": {
+                        "name": "perp-funding-across-venues/1",
+                        "rules": "perp_funding_kb.py module docstring"
+                      }
+                    },
+                    "source_references": [
+                      {
+                        "publisher": "Hyperliquid",
+                        "url": "https://api.hyperliquid.xyz/info (type=l2Book)",
+                        "retrieved_at": "2026-01-01T00:00:00Z",
+                        "venue_as_of": "2026-01-01T00:00:00Z",
+                        "licence": "public market data read from Hyperliquid's keyless public info API; not relicensed",
+                        "freshness": "fresh"
+                      }
+                    ],
+                    "created_at": "2026-01-01T00:00:00Z",
+                    "limitations": [
+                      "The funding rates are the VENUE'S OWN published numbers for the current funding period. The rate actually charged at th…"
+                    ]
+                  }
                 }
               },
               "schema": {
@@ -65889,17 +66423,12 @@
                         "type": "object",
                         "properties": {
                           "asset": {
-                            "type": "string",
-                            "description": "The base-asset symbol, e.g. BTC, ETH, SOL. The venue's USD perpetual for that asset is read on every supported venue."
+                            "type": "string"
                           },
                           "venues": {
-                            "type": "string",
-                            "description": "Optional comma-separated subset of the venues to read: hyperliquid, binance, bybit, okx. Defaults to all four."
+                            "type": "string"
                           }
-                        },
-                        "required": [
-                          "asset"
-                        ]
+                        }
                       }
                     },
                     "required": [
@@ -65932,25 +66461,167 @@
                           "result": {
                             "type": "object",
                             "properties": {
-                              "error": {
-                                "type": "object",
-                                "properties": {
-                                  "code": {
-                                    "type": "string"
-                                  },
-                                  "detail": {
-                                    "type": "string"
+                              "asset": {
+                                "type": "string"
+                              },
+                              "venues": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "venue": {
+                                      "type": "string"
+                                    },
+                                    "instrument": {
+                                      "type": "string"
+                                    },
+                                    "quote_currency": {
+                                      "type": "string"
+                                    },
+                                    "funding_rate_current": {
+                                      "type": "number"
+                                    },
+                                    "funding_rate_next": {
+                                      "type": "number"
+                                    },
+                                    "next_rate_published": {
+                                      "type": "boolean"
+                                    },
+                                    "funding_interval_hours": {
+                                      "type": "number"
+                                    },
+                                    "funding_rate_8h": {
+                                      "type": "number"
+                                    },
+                                    "funding_rate_8h_pct": {
+                                      "type": "number"
+                                    },
+                                    "funding_rate_annual_pct": {
+                                      "type": "number"
+                                    },
+                                    "mark_price": {
+                                      "type": "number"
+                                    },
+                                    "index_price": {
+                                      "type": "number"
+                                    },
+                                    "mark_index_premium_bps": {
+                                      "type": "number"
+                                    },
+                                    "mark_index_premium_pct": {
+                                      "type": "number"
+                                    },
+                                    "venue_premium": {
+                                      "type": "number"
+                                    },
+                                    "as_of": {
+                                      "type": "string"
+                                    },
+                                    "age_seconds": {
+                                      "type": "number"
+                                    },
+                                    "stale": {
+                                      "type": "boolean"
+                                    },
+                                    "publisher": {
+                                      "type": "string"
+                                    },
+                                    "source": {
+                                      "type": "object",
+                                      "properties": {
+                                        "meta_and_asset_ctxs": {
+                                          "type": "string"
+                                        },
+                                        "predicted_fundings": {
+                                          "type": "string"
+                                        },
+                                        "l2_book": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "next_funding_time": {
+                                      "type": "string"
+                                    }
                                   }
                                 }
                               },
-                              "charged": {
+                              "best_carry_venue": {
+                                "type": "string"
+                              },
+                              "best_carry_pays_you": {
                                 "type": "boolean"
+                              },
+                              "spread_bps": {
+                                "type": "number"
+                              },
+                              "as_of": {
+                                "type": "string"
+                              },
+                              "errors": {
+                                "type": "array",
+                                "items": {}
+                              },
+                              "limitations": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "venues_requested": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "venues_answered": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "stale_venues": {
+                                "type": "array",
+                                "items": {}
+                              },
+                              "method": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "rules": {
+                                    "type": "string"
+                                  }
+                                }
                               }
                             }
                           },
                           "source_references": {
                             "type": "array",
-                            "items": {}
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "retrieved_at": {
+                                  "type": "string"
+                                },
+                                "venue_as_of": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "freshness": {
+                                  "type": "string"
+                                }
+                              }
+                            }
                           },
                           "created_at": {
                             "type": "string"
@@ -65983,12 +66654,83 @@
                 "type": "http",
                 "method": "GET",
                 "queryParams": {
-                  "asset": "",
-                  "venues": ""
+                  "asset": "BTC",
+                  "venues": "hyperliquid,binance"
                 }
               },
               "output": {
-                "type": "json"
+                "type": "json",
+                "example": {
+                  "request_id": "fa35b4cc-6249-fa0d-564a-7912f17e000a",
+                  "service_id": "perp_funding_across_venues",
+                  "service_version": "1.0.0",
+                  "status": "ok",
+                  "result": {
+                    "asset": "BTC",
+                    "venues": [
+                      {
+                        "venue": "hyperliquid",
+                        "instrument": "BTC",
+                        "quote_currency": "USD",
+                        "funding_rate_current": 0.0000125,
+                        "funding_rate_next": 0.0000125,
+                        "next_rate_published": true,
+                        "funding_interval_hours": 1,
+                        "funding_rate_8h": 0.0001,
+                        "funding_rate_8h_pct": 0.01,
+                        "funding_rate_annual_pct": 10.95,
+                        "mark_price": 47051,
+                        "index_price": 47067.8,
+                        "mark_index_premium_bps": -3.5693,
+                        "mark_index_premium_pct": -0.03569319,
+                        "venue_premium": -0.0003569319,
+                        "as_of": "2026-01-01T00:00:00Z",
+                        "age_seconds": 0,
+                        "stale": false,
+                        "publisher": "Hyperliquid",
+                        "source": {
+                          "meta_and_asset_ctxs": "https://api.hyperliquid.xyz/info (type=metaAndAssetCtxs)",
+                          "predicted_fundings": "https://api.hyperliquid.xyz/info (type=predictedFundings)",
+                          "l2_book": "https://api.hyperliquid.xyz/info (type=l2Book)"
+                        },
+                        "next_funding_time": "2026-01-01T00:00:00Z"
+                      }
+                    ],
+                    "best_carry_venue": "hyperliquid",
+                    "best_carry_pays_you": true,
+                    "spread_bps": 0,
+                    "as_of": "2026-01-01T00:00:00Z",
+                    "errors": [],
+                    "limitations": [
+                      "The funding rates are the VENUE'S OWN published numbers for the current funding period. The rate actually charged at th…"
+                    ],
+                    "venues_requested": [
+                      "hyperliquid"
+                    ],
+                    "venues_answered": [
+                      "hyperliquid"
+                    ],
+                    "stale_venues": [],
+                    "method": {
+                      "name": "perp-funding-across-venues/1",
+                      "rules": "perp_funding_kb.py module docstring"
+                    }
+                  },
+                  "source_references": [
+                    {
+                      "publisher": "Hyperliquid",
+                      "url": "https://api.hyperliquid.xyz/info (type=l2Book)",
+                      "retrieved_at": "2026-01-01T00:00:00Z",
+                      "venue_as_of": "2026-01-01T00:00:00Z",
+                      "licence": "public market data read from Hyperliquid's keyless public info API; not relicensed",
+                      "freshness": "fresh"
+                    }
+                  ],
+                  "created_at": "2026-01-01T00:00:00Z",
+                  "limitations": [
+                    "The funding rates are the VENUE'S OWN published numbers for the current funding period. The rate actually charged at th…"
+                  ]
+                }
               }
             },
             "schema": {
@@ -66014,17 +66756,12 @@
                       "type": "object",
                       "properties": {
                         "asset": {
-                          "type": "string",
-                          "description": "The base-asset symbol, e.g. BTC, ETH, SOL. The venue's USD perpetual for that asset is read on every supported venue."
+                          "type": "string"
                         },
                         "venues": {
-                          "type": "string",
-                          "description": "Optional comma-separated subset of the venues to read: hyperliquid, binance, bybit, okx. Defaults to all four."
+                          "type": "string"
                         }
-                      },
-                      "required": [
-                        "asset"
-                      ]
+                      }
                     }
                   },
                   "required": [
@@ -66057,25 +66794,167 @@
                         "result": {
                           "type": "object",
                           "properties": {
-                            "error": {
-                              "type": "object",
-                              "properties": {
-                                "code": {
-                                  "type": "string"
-                                },
-                                "detail": {
-                                  "type": "string"
+                            "asset": {
+                              "type": "string"
+                            },
+                            "venues": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "venue": {
+                                    "type": "string"
+                                  },
+                                  "instrument": {
+                                    "type": "string"
+                                  },
+                                  "quote_currency": {
+                                    "type": "string"
+                                  },
+                                  "funding_rate_current": {
+                                    "type": "number"
+                                  },
+                                  "funding_rate_next": {
+                                    "type": "number"
+                                  },
+                                  "next_rate_published": {
+                                    "type": "boolean"
+                                  },
+                                  "funding_interval_hours": {
+                                    "type": "number"
+                                  },
+                                  "funding_rate_8h": {
+                                    "type": "number"
+                                  },
+                                  "funding_rate_8h_pct": {
+                                    "type": "number"
+                                  },
+                                  "funding_rate_annual_pct": {
+                                    "type": "number"
+                                  },
+                                  "mark_price": {
+                                    "type": "number"
+                                  },
+                                  "index_price": {
+                                    "type": "number"
+                                  },
+                                  "mark_index_premium_bps": {
+                                    "type": "number"
+                                  },
+                                  "mark_index_premium_pct": {
+                                    "type": "number"
+                                  },
+                                  "venue_premium": {
+                                    "type": "number"
+                                  },
+                                  "as_of": {
+                                    "type": "string"
+                                  },
+                                  "age_seconds": {
+                                    "type": "number"
+                                  },
+                                  "stale": {
+                                    "type": "boolean"
+                                  },
+                                  "publisher": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "object",
+                                    "properties": {
+                                      "meta_and_asset_ctxs": {
+                                        "type": "string"
+                                      },
+                                      "predicted_fundings": {
+                                        "type": "string"
+                                      },
+                                      "l2_book": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "next_funding_time": {
+                                    "type": "string"
+                                  }
                                 }
                               }
                             },
-                            "charged": {
+                            "best_carry_venue": {
+                              "type": "string"
+                            },
+                            "best_carry_pays_you": {
                               "type": "boolean"
+                            },
+                            "spread_bps": {
+                              "type": "number"
+                            },
+                            "as_of": {
+                              "type": "string"
+                            },
+                            "errors": {
+                              "type": "array",
+                              "items": {}
+                            },
+                            "limitations": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "venues_requested": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "venues_answered": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "stale_venues": {
+                              "type": "array",
+                              "items": {}
+                            },
+                            "method": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "rules": {
+                                  "type": "string"
+                                }
+                              }
                             }
                           }
                         },
                         "source_references": {
                           "type": "array",
-                          "items": {}
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              },
+                              "venue_as_of": {
+                                "type": "string"
+                              },
+                              "licence": {
+                                "type": "string"
+                              },
+                              "freshness": {
+                                "type": "string"
+                              }
+                            }
+                          }
                         },
                         "created_at": {
                           "type": "string"
@@ -66523,7 +67402,20 @@
                       },
                       "queryParams": {
                         "type": "object",
-                        "properties": {}
+                        "properties": {
+                          "from_chain": {
+                            "type": "string"
+                          },
+                          "to_chain": {
+                            "type": "string"
+                          },
+                          "token": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "string"
+                          }
+                        }
                       }
                     },
                     "required": [
@@ -67173,7 +68065,20 @@
                     },
                     "queryParams": {
                       "type": "object",
-                      "properties": {}
+                      "properties": {
+                        "from_chain": {
+                          "type": "string"
+                        },
+                        "to_chain": {
+                          "type": "string"
+                        },
+                        "token": {
+                          "type": "string"
+                        },
+                        "amount": {
+                          "type": "string"
+                        }
+                      }
                     }
                   },
                   "required": [
@@ -128663,6 +129568,12 @@
                       "queryParams": {
                         "type": "object",
                         "properties": {
+                          "base": {
+                            "type": "string"
+                          },
+                          "quote": {
+                            "type": "string"
+                          },
                           "symbol": {
                             "type": "string"
                           }
@@ -128817,6 +129728,12 @@
                     "queryParams": {
                       "type": "object",
                       "properties": {
+                        "base": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        },
                         "symbol": {
                           "type": "string"
                         }
@@ -142937,8 +143854,7 @@
               ],
               "title": "Service Id"
             },
-            "description": "The `service_id` query. See the operation description for its meaning.",
-            "example": ""
+            "description": "The `service_id` query. See the operation description for its meaning."
           },
           {
             "name": "include_schemas",
@@ -143116,7 +144032,7 @@
                   "type": "http",
                   "method": "GET",
                   "queryParams": {
-                    "service_id": "",
+                    "service_id": "example",
                     "include_schemas": true,
                     "include_limitations": true
                   }
@@ -143542,7 +144458,7 @@
                 "type": "http",
                 "method": "GET",
                 "queryParams": {
-                  "service_id": "",
+                  "service_id": "example",
                   "include_schemas": true,
                   "include_limitations": true
                 }
@@ -151304,7 +152220,7 @@
         "tags": [
           "preflight"
         ],
-        "summary": "The price is the observed 402-envelope amount when we have seen one, else the declared listing amount, else null with confidence 'unknown' — use it to answer: what will this call actually cost the agent, and will it land?; required inputs: `target_url`.",
+        "summary": "x402 cost and landing quote: the price measured from its 402 envelope, else its declared amount, else null with confidence 'unknown', probe count and risks. Use it before buying an unfamiliar paid endpoint. Never calls the target or invents a fee. E.g. price_usd 0.01; required input: `target_url`.",
         "description": "What will this call actually cost me, and will it land?\n\nPrice $0.01 / 10000 atomic per quote.\n\nHONESTY BOUNDARIES (the product, not a disclaimer):\n  * The price is the OBSERVED 402-envelope amount when we have seen\n    one. A DECLARED listing amount is reported as `declared`, never\n    as `measured`.\n  * A target we have NEVER observed is `unknown` with the probe\n    count. It is NOT given a price and it is NOT given a zero.\n  * We NEVER invent a fee. If we hold no measured fee for the rail,\n    the fee is null and the risk list says so.\n  * We NEVER call the target, and we NEVER call the target's paid\n    path — that would be paying the call we were asked to quote.",
         "operationId": "x402_quote_v1_x402_quote_post",
         "requestBody": {
