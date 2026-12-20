@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-19T12:54:24.325Z",
+  "generatedAt": "2026-12-20T20:59:27.873Z",
   "source": "https://x402.synthexforge.com/openapi.json",
   "sourceVersion": "2.0.0",
-  "paidToolCount": 194,
+  "paidToolCount": 211,
   "freeToolCount": 1,
   "tools": [
     {
@@ -60,7 +60,7 @@
     },
     {
       "name": "v1_a2a_escrow",
-      "description": "Turn a deal between two agents into signed, machine-checkable release terms.",
+      "description": "Agent-to-agent escrow terms: returns signed, machine-checkable release conditions for a deal and names every gap. Use it before one agent pays another for delegated work, to fix what must be true before funds are released; it never holds or moves funds.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1823,7 +1823,7 @@
     },
     {
       "name": "v1_base_token_safety",
-      "description": "Is this Base token risky to buy? Returns a low/medium/high risk level with reasons from public chain data: verified source, proxy, owner mint/pause/blacklist/fee powers, top-10 holder share, liquidity pools. Use it before an agent buys, accepts or lists a token; required inputs: `address`.",
+      "description": "Is this Base token risky to buy? Returns a plain-language verdict and risk level with reasons ranked by severity: copycat token, buys with no sells, owner mint/pause/fee powers, holders, USD liquidity, age. Use it before an agent buys, accepts or lists a token; required inputs: `address`.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1878,7 +1878,7 @@
       "remotePath": "/v1/base/token-safety",
       "alias": "base_token_safety",
       "title": "Base Token Safety",
-      "blurb": "Return the base token safety. Answers: Is this Base token risky to buy? Returns a low/medium/high risk level with reasons from public chain data: verified source, proxy, owner mint/pause/blacklist/fee powers, top-10 holder share, liquidity pools. Use it before an agent buys, accepts or lists a token No LLM; never calls a token safe.",
+      "blurb": "Return the base token safety. Answers: Is this Base token risky to buy? Returns a plain-language verdict and risk level with reasons ranked by severity: copycat token, buys with no sells, owner mint/pause/fee powers, holders, USD liquidity, age. Use it before an agent buys, accepts or lists a token No LLM; never calls a token safe.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -4576,6 +4576,175 @@
       "outputMore": 12
     },
     {
+      "name": "v1_company_check",
+      "description": "Is this company real, and is anything wrong? Use it before an agent pays, hires or signs with a business. GLEIF, SEC EDGAR, Companies House, sanctions, RDAP/MX/TLS in one call; e.g. 'Apple Inc.' -> LEI HWUPKR0MPOU8FGXBT394 (ACTIVE), SEC CIK 0000320193, domain registered 1987, 0 flag(s); input: `name` and/or `domain`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The company's legal or trading name. Example: \"Apple Inc.\". Optional.",
+            "examples": [
+              "Apple Inc."
+            ]
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 253
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The company's website hostname, e.g. example.com. Optional.",
+            "examples": [
+              "apple.com"
+            ]
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO 3166-1 alpha-2 country code; US searches SEC EDGAR, GB searches Companies House; empty searches both. Example: \"US\". Optional.",
+            "examples": [
+              "US"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/company/check",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "name",
+          "domain",
+          "country"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.25",
+        "currency": "USD",
+        "amountAtomic": "250000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "company_check_v1_company_check_get",
+      "remotePath": "/v1/company/check",
+      "alias": "company_check",
+      "title": "Company Check",
+      "blurb": "Return the company check. Answers: Is this company real, and is anything wrong? Use it before an agent pays, hires or signs with a business. GLEIF, SEC EDGAR, Companies House, sanctions, RDAP/MX/TLS in one call; e.g. 'Apple Inc.' -> LEI HWUPKR0MPOU8FGXBT394 (ACTIVE), SEC CIK 0000320193, domain registered 1987, 0 flag(s) and/or `domain`.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_company_contacts",
+      "description": "How does this business want to be contacted? Role emails, phones, socials and postal address from up to 8 pages of its own site; personal emails dropped. Cached 6 hours. Returns e.g. stripe.com: sales@stripe.com, dpo@stripe.com; 8 socials from 8 pages. Input: `domain`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253,
+            "description": "The company's website domain, such as stripe.com. A URL is reduced to its host; IP addresses and private-use domains are refused and not charged. Example: \"stripe.com\".",
+            "examples": [
+              "stripe.com"
+            ]
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/company/contacts",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "domain"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.004",
+        "currency": "USD",
+        "amountAtomic": "4000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "company_contacts_v1_company_contacts_get",
+      "remotePath": "/v1/company/contacts",
+      "alias": "company_contacts",
+      "title": "Company Contacts",
+      "blurb": "Return the company contacts. Answers: How does this business want to be contacted? Role emails, phones, socials and postal address from up to 8 pages of its own site; personal emails dropped. Cached 6 hours. Returns e.g. stripe.com: sales@stripe.com, dpo@stripe.com; 8 socials from 8 pages.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "address",
+        "bytes",
+        "cached",
+        "charged",
+        "checked_at"
+      ],
+      "outputMore": 40
+    },
+    {
       "name": "v1_compliance_check",
       "description": "Classify an AI use-case against EU AI Act Annex iii risk classes and list applicable obligations; required inputs: `purpose`.",
       "inputSchema": {
@@ -5600,6 +5769,84 @@
         "error_message"
       ],
       "outputMore": 21
+    },
+    {
+      "name": "v1_crypto_prices",
+      "description": "Price up to 50 crypto tokens in one call, each with its source pool and age. Returns e.g. 4 of 5 priced, first ETH $1,553.23 (bsc pancakeswap). Input: `tokens`. No charge if none can be priced.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokens": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "description": "1 to 50 entries, each a symbol (e.g. ETH) or chain:address (e.g. base:0x...). Duplicates are answered once, in input order.",
+            "examples": [
+              [
+                "ETH",
+                "base:0x4200000000000000000000000000000000000006",
+                "PEPE",
+                "base:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "NOTAREALTOKENXYZ"
+              ]
+            ]
+          }
+        },
+        "required": [
+          "tokens"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "POST",
+        "path": "/v1/crypto/prices",
+        "hasBody": true,
+        "multipart": false,
+        "queryParams": [],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "crypto_price_batch_v1_crypto_prices_post",
+      "remotePath": "/v1/crypto/prices",
+      "alias": "crypto_price_batch",
+      "title": "Crypto Price Batch",
+      "blurb": "Return the crypto price batch. Prices up to 50 tokens (symbols or chain:address) from DexScreener's public API in one call. Use it when an agent values a portfolio or watches several tokens, instead of paying one price call per token.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "method",
+        "prices",
+        "requested",
+        "resolved"
+      ],
+      "outputMore": 4
     },
     {
       "name": "v1_data_c2pa_verify",
@@ -8699,6 +8946,95 @@
       "outputMore": 1
     },
     {
+      "name": "v1_jobs_openings",
+      "description": "Every open role at a company from its own ATS (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). Cached 6 h; not charged if no board or it fails. Returns e.g. discord.com: 23 roles on greenhouse, newest 'QA Automation Engineer, Oracle ERP'. Input: `company` domain or board.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Company domain (discord.com) or ATS board name (discord). Example: \"discord.com\".",
+            "examples": [
+              "discord.com"
+            ]
+          },
+          "ats": {
+            "enum": [
+              "auto",
+              "greenhouse",
+              "lever",
+              "ashby",
+              "workable",
+              "smartrecruiters",
+              "recruitee"
+            ],
+            "type": "string",
+            "description": "Which applicant tracking system to read; auto detects it in the order greenhouse, lever, ashby, workable, smartrecruiters, recruitee. One of: auto, greenhouse, lever, ashby, workable, smartrecruiters, recruitee. Example: \"auto\". Default: \"auto\".",
+            "default": "auto",
+            "examples": [
+              "auto"
+            ]
+          }
+        },
+        "required": [
+          "company"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/jobs/openings",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "company",
+          "ats"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "job_openings_v1_jobs_openings_get",
+      "remotePath": "/v1/jobs/openings",
+      "alias": "job_openings",
+      "title": "Job Openings",
+      "blurb": "Return the job openings. Every open role at a company from its own ATS (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). Cached 6 h; not charged if no board or it fails. Returns e.g. discord.com: 23 roles on greenhouse, newest 'QA Automation Engineer, Oracle ERP'. domain or board.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "ats",
+        "board",
+        "cached",
+        "company",
+        "cost"
+      ],
+      "outputMore": 8
+    },
+    {
       "name": "v1_latency_benchmark",
       "description": "Percentiles are computed only from real samples; fewer than 20 samples and the verdict is 'insufficient_samples' with no percentiles published; required inputs: `url`.",
       "inputSchema": {
@@ -9796,6 +10132,151 @@
       "alias": "scan_intel_ioc",
       "title": "Scan Intel Ioc",
       "blurb": "Scan the intel ioc. MCP intel IOC lookup: a signed, machine-verifiable threat-intel coverage verdict for one indicator. The caller submits {indicator, indicator_type, observations[{date, mcp_ioc_source_families, mcp_ioc_detection_confidence_pct, mcp_ioc_corroboration_count}], as_of}.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_mcp_server_check",
+      "description": "Before your agent connects to an MCP server: its official registry record and verified publisher, the tools it serves right now, hidden instructions in those tools, and what changed since we first saw it; e.g. io.github.example-org/weather-mcp -- registry v1.2.0, 3 version(s) since 2026-08-01 -- live 2 tools, 212ms -- 0 flag(s); input: `name` or `url`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 250
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The server's official MCP registry name, e.g. io.github.owner/server or com.example/server. Give this or url. Optional.",
+            "examples": [
+              "io.github.example-org/weather-mcp"
+            ]
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The server's https MCP endpoint. Give this or name. Example: \"https://example.com/page\". Optional.",
+            "examples": [
+              "https://example.com/page"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/mcp/server-check",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "name",
+          "url"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "mcp_server_check_v1_mcp_server_check_get",
+      "remotePath": "/v1/mcp/server-check",
+      "alias": "mcp_server_check",
+      "title": "Mcp Server Check",
+      "blurb": "Return the mcp server check. Before your agent connects to an MCP server: its official registry record and verified publisher, the tools it serves right now, hidden instructions in those tools, and what changed since we first saw it; e.g. io.github.example-org/weather-mcp -- registry v1.2.0, 3 version(s) since 2026-08-01 -- live 2 tools, 212ms -- 0 flag(s) or `url`.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_mcp_site_lookup",
+      "description": "Does this business publish its OWN MCP server, where is it, does it answer now, and is it really theirs? Registry answers are cached for 6 hours, endpoint probes 5 minutes, DNS 24 hours. Returns e.g. com.409acost/site at https://409acost.com/mcp, 5 tools, answering now: True. Input: `domain`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253,
+            "description": "The business's domain such as example.com, or the business's name such as 'Order Group'. A value with a dot is read as a domain; a value without one is read as a name.",
+            "examples": [
+              "409acost.com"
+            ]
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/mcp/site-lookup",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "domain"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "mcp_site_lookup_v1_mcp_site_lookup_get",
+      "remotePath": "/v1/mcp/site-lookup",
+      "alias": "mcp_site_lookup",
+      "title": "Mcp Site Lookup",
+      "blurb": "Return the mcp site lookup. Answers: Does this business publish its OWN MCP server, where is it, does it answer now, and is it really theirs? Registry answers are cached for 6 hours, endpoint probes 5 minutes, DNS 24 hours. Returns e.g. com.409acost/site at https://409acost.com/mcp, 5 tools, answering now: True.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -11390,6 +11871,141 @@
       "alias": "perp_funding_across_venues",
       "title": "Perp Funding Across Venues",
       "blurb": "Return the perp funding across venues. Answers: What does each perpetual venue pay to hold a short perpetual, and where is the carry? Use it when you compare funding across venues, size a basis trade or check whether a perp is crowded, instead of calling each venue yourself. BTC: best carry binance at 0.009691% per 8h (annualised 10.611645%), spread 0.4689 bps across 4 venue(s), 3 other(s) ranked.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_places_search",
+      "description": "Businesses near a place or point, from OpenStreetMap: name, address, website, phone, hours, distance; 25 max, nearest first. Cached 24 hours; not charged if OSM fails. Returns e.g. cafe near Shoreditch, London: 25 places, nearest Franco's Take Away 43 m. Input: `query` and `near` or `lat`+`lon`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "The category to find, e.g. cafe, dentist or hardware store.",
+            "examples": [
+              "cafe"
+            ]
+          },
+          "near": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A place name to search around, e.g. 'Shoreditch, London'. Give this or lat and lon. Optional.",
+            "examples": [
+              "Shoreditch, London"
+            ]
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90,
+                "minimum": -90
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Latitude of the centre (WGS84). Give with lon, instead of near. Example: -90. Optional.",
+            "examples": [
+              -90
+            ]
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 180,
+                "minimum": -180
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Longitude of the centre (WGS84). Give with lat, instead of near. Example: -180. Optional.",
+            "examples": [
+              -180
+            ]
+          },
+          "radius_m": {
+            "type": "integer",
+            "maximum": 20000,
+            "minimum": 50,
+            "description": "Search radius in metres, 50 to 20000. Default 2000. Example: 50.",
+            "default": 2000,
+            "examples": [
+              50
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 25,
+            "minimum": 1,
+            "description": "How many places to return, nearest first, 1 to 25. Default 25. Example: 1.",
+            "default": 25,
+            "examples": [
+              1
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/places/search",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "query",
+          "near",
+          "lat",
+          "lon",
+          "radius_m",
+          "limit"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "places_search_v1_places_search_get",
+      "remotePath": "/v1/places/search",
+      "alias": "places_search",
+      "title": "Places Search",
+      "blurb": "Return the places search. Businesses near a place or point, from OpenStreetMap: name, address, website, phone, hours, distance; 25 max, nearest first. Cached 24 hours; not charged if OSM fails. Returns e.g. cafe near Shoreditch, London: 25 places, nearest Franco's Take Away 43 m. and `near` or `lat`+`lon`.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -13663,6 +14279,77 @@
       "outputMore": 48
     },
     {
+      "name": "v1_product_extract",
+      "description": "What does this merchant's own page say this product is? The published price, availability, SKU/GTIN, images and variants, read from the page's own schema.org data. Cached for 5 minutes. Returns e.g. Women's Bra Liner at 24 USD. Input: `url`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "The public product page to read, such as https://shop.example.com/products/blue-shirt. It must be an http(s) URL on a merchant or brand store; marketplaces whose terms forbid automated collection are refused and not charged.",
+            "examples": [
+              "https://www.cottonique.com/products/allergy-free-womens-bra-liner-1"
+            ]
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/product/extract",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "url"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "product_extract_v1_product_extract_get",
+      "remotePath": "/v1/product/extract",
+      "alias": "product_extract",
+      "title": "Product Extract",
+      "blurb": "Return the product extract. Answers: What does this merchant's own page say this product is? The published price, availability, SKU/GTIN, images and variants, read from the page's own schema.org data. Cached for 5 minutes. Returns e.g. Women's Bra Liner at 24 USD.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "_microdata",
+        "availability",
+        "best_rating",
+        "brand",
+        "brand_logo"
+      ],
+      "outputMore": 46
+    },
+    {
       "name": "v1_provenance_overlay",
       "description": "Signed provenance for a piece of content, so a buyer can see where it came from.",
       "inputSchema": {
@@ -15489,6 +16176,86 @@
       }
     },
     {
+      "name": "v1_screen_party",
+      "description": "Is this name or wallet on a sanctions list? Use it before an agent pays or signs with someone. Screens OFAC (incl. wallets), EU, UK, UN lists recorded daily; e.g. 'Korea Mining Development Trading Corporation' -> possible_match, 3 candidate(s) on eu_csl, ofac_sdn, un_sc; input: `q`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The person or company name, or the crypto wallet address (0x..., bc1..., T...), to screen. Example: \"Korea Mining Development Trading Corporation\".",
+            "examples": [
+              "Korea Mining Development Trading Corporation"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "auto (default: an address is screened as a wallet, anything else as a name), name or wallet. Example: \"auto\".",
+            "examples": [
+              "auto"
+            ],
+            "default": "auto"
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/screen/party",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "q",
+          "type"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.05",
+        "currency": "USD",
+        "amountAtomic": "50000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "screen_party_v1_screen_party_get",
+      "remotePath": "/v1/screen/party",
+      "alias": "screen_party",
+      "title": "Screen Party",
+      "blurb": "Screen the party. Answers: Is this name or wallet on a sanctions list? Use it before an agent pays or signs with someone. Screens OFAC (incl. wallets), EU, UK, UN lists recorded daily; e.g. 'Korea Mining Development Trading Corporation' -> possible_match, 3 candidate(s) on eu_csl, ofac_sdn, un_sc.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "asset",
+        "charged",
+        "code",
+        "detail",
+        "entity_type"
+      ],
+      "outputMore": 30
+    },
+    {
       "name": "v1_sec_extract",
       "description": "Extract structured company and SEC filing data for a stock ticker; required inputs: `ticker`.",
       "inputSchema": {
@@ -15549,6 +16316,80 @@
         "detail"
       ],
       "outputMore": 13
+    },
+    {
+      "name": "v1_sec_insider_trades",
+      "description": "What have this company's insiders been buying and selling — and is it a cluster buy? Use it when you screen a ticker for insider activity or need the source filing behind a trade. Returns e.g. AAPL (0000320193): 56 insider trade(s) in 90 days, 0 buy and 38 sell, no cluster buy, with the filing link on every row; nothing is charged when EDGAR cannot answer; required inputs: `ticker`, `days`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "The US ticker symbol whose SEC Form 4 insider trades you want, e.g. AAPL, NVDA, MSFT.",
+            "examples": [
+              "AAPL"
+            ]
+          },
+          "days": {
+            "type": "integer",
+            "maximum": 365,
+            "minimum": 1,
+            "description": "How many days back to look, 1 to 365. Defaults to 90. Example: 90.",
+            "examples": [
+              90
+            ],
+            "default": 90
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/sec/insider-trades",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "ticker",
+          "days"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "sec_insider_trades_v1_sec_insider_trades_get",
+      "remotePath": "/v1/sec/insider-trades",
+      "alias": "sec_insider_trades",
+      "title": "Sec Insider Trades",
+      "blurb": "Return the sec insider trades. Answers: What have this company's insiders been buying and selling — and is it a cluster buy? Use it when you screen a ticker for insider activity or need the source filing behind a trade. AAPL (0000320193): 56 insider trade(s) in 90 days, 0 buy and 38 sell, no cluster buy, with the filing link on every row; nothing is charged when EDGAR cannot answer; required.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "v1_security_agent_scan",
@@ -18258,7 +19099,7 @@
     },
     {
       "name": "v1_text_keywords",
-      "description": "Ranked keywords and key phrases of your text, each with a score and count — use it for document tags or search terms that must repeat: same text, same list. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3); required inputs: `text`, `max_keywords`.",
+      "description": "Ranked keywords and key phrases of your text with score and count, plus key sentences as an extractive summary on request — use it for tags, search terms or a summary that must repeat. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3); required input: `text`.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -18275,15 +19116,25 @@
             "type": "integer",
             "maximum": 50,
             "minimum": 1,
-            "description": "How many keywords to return, 1 to 50. Example: 5.",
+            "description": "How many keywords to return, 1 to 50 (default 10). Example: 5.",
+            "default": 10,
             "examples": [
               5
+            ]
+          },
+          "summary_sentences": {
+            "type": "integer",
+            "maximum": 10,
+            "minimum": 0,
+            "description": "Also return this many key sentences of the text, verbatim with offsets, as an extractive summary; 0 to 10 (default 0, off). Example: 2.",
+            "default": 0,
+            "examples": [
+              2
             ]
           }
         },
         "required": [
-          "text",
-          "max_keywords"
+          "text"
         ]
       },
       "outputSchema": {
@@ -18320,7 +19171,7 @@
       "remotePath": "/v1/text/keywords",
       "alias": "text_keywords",
       "title": "Text Keywords",
-      "blurb": "Return the text keywords. Ranked keywords and key phrases of your text, each with a score and count — use it for document tags or search terms that must repeat: same text, same list. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3).",
+      "blurb": "Return the text keywords. Ranked keywords and key phrases of your text with score and count, plus key sentences as an extractive summary on request — use it for tags, search terms or a summary that must repeat. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3).",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -18329,7 +19180,7 @@
     },
     {
       "name": "v1_text_outline",
-      "description": "Turn a long text or markdown document into a nested outline: `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.'; required inputs: `text`.",
+      "description": "Outline a long text or markdown document: nested `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections or chunk it; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.'; required inputs: `text`.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -18381,12 +19232,82 @@
       "remotePath": "/v1/text/outline",
       "alias": "text_outline",
       "title": "Text Outline",
-      "blurb": "Turn a long text or markdown document into a nested outline: `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.' Same text, same outline: fixed parsing rules, no model reading the document.",
+      "blurb": "Return the text outline. Outline a long text or markdown document: nested `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections or chunk it; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.' Same text, same outline: fixed parsing rules, no model reading the document.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
         "openWorldHint": false
       }
+    },
+    {
+      "name": "v1_token_pretrade",
+      "description": "Before you buy a token on Base: contract powers, liquidity, holder concentration, and its owner, deployer and top holders screened against OFAC, in one call; e.g. FIX (0x1111111111111111111111111111111111111111) -- 4210 holders, 97d old, $0.0412 -- pool found -- 0 flag(s); input: `address`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "maxLength": 42,
+            "description": "The token contract address on Base, 0x followed by 40 hex characters. Example: \"0x1111111111111111111111111111111111111111\".",
+            "examples": [
+              "0x1111111111111111111111111111111111111111"
+            ]
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/token/pretrade",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "address"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.02",
+        "currency": "USD",
+        "amountAtomic": "20000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "token_pretrade_v1_token_pretrade_get",
+      "remotePath": "/v1/token/pretrade",
+      "alias": "token_pretrade_check",
+      "title": "Token Pretrade Check",
+      "blurb": "Return the token pretrade check. Before you buy a token on Base: contract powers, liquidity, holder concentration, and its owner, deployer and top holders screened against OFAC, in one call; e.g. FIX (0x1111…1111) -- 4210 holders, 97d old, $0.0412 -- pool found -- 0 flag(s).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "address",
+        "chain",
+        "charged",
+        "code",
+        "detail"
+      ],
+      "outputMore": 16
     },
     {
       "name": "v1_uptime_attest",
@@ -19676,6 +20597,288 @@
       "outputMore": 33
     },
     {
+      "name": "v1_wallet_risk",
+      "description": "Before you pay or accept money from a Base wallet, check it and everyone it dealt with directly against the OFAC addresses we record daily; e.g. 0x0c121d7857eaa264a3e7d883d1496658f6e74647 -- 2 counterparties screened in its last 3 transfers since 2026-12-06 -- 0 flag(s); input: `address`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "maxLength": 42,
+            "description": "The Base (EVM) wallet address to check, 0x followed by 40 hex characters. Example: \"0x0c121d7857eaa264A3E7D883D1496658f6E74647\".",
+            "examples": [
+              "0x0c121d7857eaa264A3E7D883D1496658f6E74647"
+            ]
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/wallet/risk",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "address"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.05",
+        "currency": "USD",
+        "amountAtomic": "50000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "wallet_risk_v1_wallet_risk_get",
+      "remotePath": "/v1/wallet/risk",
+      "alias": "wallet_risk",
+      "title": "Wallet Risk",
+      "blurb": "Return the wallet risk. Before you pay or accept money from a Base wallet, check it and everyone it dealt with directly against the OFAC addresses we record daily; e.g. 0x0c12…4647 -- 2 counterparties screened in its last 3 transfers since 2026-12-06 -- 0 flag(s).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "activity",
+        "address",
+        "amount",
+        "asset",
+        "at"
+      ],
+      "outputMore": 40
+    },
+    {
+      "name": "v1_watch_subscribe",
+      "description": "Sanctions Watch — keep up to 100 names, companies or crypto wallets under a daily re-screen for 30 days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional name for this watch, for your own records. Default: \"\".",
+            "default": ""
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "POST",
+        "path": "/v1/watch/subscribe",
+        "hasBody": true,
+        "multipart": false,
+        "queryParams": [],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "29.00",
+        "currency": "USD",
+        "amountAtomic": "29000000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "watch_subscribe_v1_watch_subscribe_post",
+      "remotePath": "/v1/watch/subscribe",
+      "alias": "sanctions_watch_subscribe",
+      "title": "Sanctions Watch Subscribe",
+      "blurb": "Return the sanctions watch subscribe. Sanctions Watch — keep up to 100 names, companies or crypto wallets under a daily re-screen for 30 days. (shown once), `plan`, `max_entries` and `expires_at`. Returns `add_entries`, `alerts`, `error`, `error_message`, `header` and 3 more fields.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "watch_id",
+        "watch_token"
+      ]
+    },
+    {
+      "name": "v1_watch_subscribe_trial",
+      "description": "Sanctions Watch trial — the same daily re-screen and change alerts as post /v1/watch/subscribe, for up to 5 names, companies or wallets over 7 days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Optional name for this watch, for your own records. Default: \"\".",
+            "default": ""
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "POST",
+        "path": "/v1/watch/subscribe-trial",
+        "hasBody": true,
+        "multipart": false,
+        "queryParams": [],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.50",
+        "currency": "USD",
+        "amountAtomic": "500000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "watch_subscribe_trial_v1_watch_subscribe_trial_post",
+      "remotePath": "/v1/watch/subscribe-trial",
+      "alias": "sanctions_watch_trial",
+      "title": "Sanctions Watch Trial",
+      "blurb": "Return the sanctions watch trial. Sanctions Watch trial — the same daily re-screen and change alerts as post /v1/watch/subscribe, for up to 5 names, companies or wallets over 7 days. (shown once), `plan`, `max_entries` and `expires_at`. Returns `add_entries`, `alerts`, `error`, `error_message`, `header` and 3 more fields.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "watch_id",
+        "watch_token"
+      ]
+    },
+    {
+      "name": "v1_web_crawl",
+      "description": "Crawl one public website, sitemap first, and return up to 15 same-site pages as clean markdown with URL, title and depth. Crawls are cached for 15 minutes. Returns e.g. 6 pages, first FastAPI - FastAPI. Input: `url`. Crawler: SynthexForgeWebCrawl (synthexforge.com).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 1,
+            "description": "The public website to crawl: an http or https URL on port 80 or 443. The crawl starts here, reads the site's own sitemap, and returns same-site pages only. Example: \"https://example.com/docs\".",
+            "examples": [
+              "https://example.com/docs"
+            ]
+          },
+          "max_pages": {
+            "type": "integer",
+            "maximum": 15,
+            "minimum": 1,
+            "description": "How many pages to return, 1 to 15. Defaults to 15. The crawl is capped at 15 pages and 20 seconds; a larger site is answered with the pages that did load and a `skipped` list of the rest. Example: 15.",
+            "default": 15,
+            "examples": [
+              15
+            ]
+          },
+          "include": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An optional path prefix the crawl stays inside, e.g. `/docs`. Only pages under it are crawled; the rest are named in `skipped`.",
+            "examples": [
+              "/docs"
+            ]
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "POST",
+        "path": "/v1/web/crawl",
+        "hasBody": true,
+        "multipart": false,
+        "queryParams": [],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.006",
+        "currency": "USD",
+        "amountAtomic": "6000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "web_crawl_v1_web_crawl_post",
+      "remotePath": "/v1/web/crawl",
+      "alias": "web_crawl",
+      "title": "Web Crawl",
+      "blurb": "Return the web crawl. Crawl one public website, sitemap first, and return up to 15 same-site pages as clean markdown with URL, title and depth. Crawls are cached for 15 minutes. Returns e.g. 6 pages, first FastAPI - FastAPI. Crawler: SynthexForgeWebCrawl (synthexforge.com).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "answered",
+        "cache",
+        "canonical_url",
+        "charged",
+        "checked_at"
+      ],
+      "outputMore": 40
+    },
+    {
       "name": "v1_web_read",
       "description": "Web page to markdown: fetches one public URL and returns its main text as clean markdown with title, canonical URL, language, publish date and outbound links. For reading a page found by search; no JavaScript rendering. E.g. python.org/about/ -> 'About Python', 412 words; required inputs: `url`.",
       "inputSchema": {
@@ -19740,6 +20943,94 @@
         "idempotentHint": true,
         "openWorldHint": true
       }
+    },
+    {
+      "name": "v1_web_read_batch",
+      "description": "Read up to 10 public web pages in one call as clean markdown with title, final URL, status and word count. Pages are cached for 10 minutes. Returns e.g. 5 of 5 pages read, first \"Example Domain\" (25 words). Input: `urls`. No charge if every URL fails.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "description": "The pages to read: 1 to 10 public http or https URLs on port 80 or 443, e.g. the links a search returned. Each is read once (duplicates share one read) and answered in the same order.",
+            "examples": [
+              [
+                "https://example.com/",
+                "https://www.iana.org/help/example-domains",
+                "https://www.rfc-editor.org/rfc/rfc9110.html",
+                "https://docs.python.org/3/library/urllib.parse.html",
+                "https://en.wikipedia.org/wiki/Markdown"
+              ]
+            ]
+          },
+          "max_chars_per_page": {
+            "type": "integer",
+            "maximum": 100000,
+            "minimum": 500,
+            "description": "The most markdown characters returned per page, 500 to 100000. Defaults to 20000. A longer page is cut and marked `truncated: true`; `word_count` still counts the whole page. Example: 20000.",
+            "default": 20000,
+            "examples": [
+              20000
+            ]
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "POST",
+        "path": "/v1/web/read-batch",
+        "hasBody": true,
+        "multipart": false,
+        "queryParams": [],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.004",
+        "currency": "USD",
+        "amountAtomic": "4000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "web_read_batch_v1_web_read_batch_post",
+      "remotePath": "/v1/web/read-batch",
+      "alias": "web_read_batch",
+      "title": "Web Read Batch",
+      "blurb": "Read up to 10 public web pages in one call as clean markdown with title, final URL, status and word count. Pages are cached for 10 minutes. Returns e.g. 5 of 5 pages read, first \"Example Domain\" (25 words). No charge if every URL fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "cache",
+        "charged_pages",
+        "cost",
+        "failed_urls",
+        "fetched_at"
+      ],
+      "outputMore": 9
     },
     {
       "name": "v1_x402_anchor",
@@ -19981,6 +21272,68 @@
         "asset"
       ],
       "outputMore": 53
+    },
+    {
+      "name": "v1_x402_seller_check",
+      "description": "Before you pay an x402 seller, check it: our own 6-hourly history of the endpoint, its listing, a live unpaid probe and a payTo sanctions screen, with plain flags; e.g. x402.synthexforge.com/v1/x402/index -- observed 8x over 26d, 100.0% payable -- asks $0.02 on eip155:8453 now (212 ms) -- 0 flag(s); input: `url`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The x402 endpoint URL you are about to pay. Example: \"https://x402.synthexforge.com/v1/x402/index\".",
+            "examples": [
+              "https://x402.synthexforge.com/v1/x402/index"
+            ]
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/x402/seller-check",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "url"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "x402_seller_check_v1_x402_seller_check_get",
+      "remotePath": "/v1/x402/seller-check",
+      "alias": "x402_seller_check",
+      "title": "X402 Seller Check",
+      "blurb": "Return the x402 seller check. Before you pay an x402 seller, check it: our own 6-hourly history of the endpoint, its listing, a live unpaid probe and a payee sanctions screen, with plain flags; e.g. x402.synthexforge.com/v1/x402/index -- observed 8x over 26d, 100.0% payable -- asks $0.02 on eip155:8453 now (212 ms) -- 0 flag(s).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     }
   ]
 }

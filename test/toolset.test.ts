@@ -46,6 +46,35 @@ describe('toolset selection', () => {
     );
   });
 
+  it('reads SYNTHX_TOOLSET=premium', () => {
+    expect(toolsetFromEnv({ SYNTHX_TOOLSET: 'premium' })).toBe('premium');
+    expect(toolsetFromEnv({ SYNTHX_TOOLSET: ' Premium ' })).toBe('premium');
+  });
+
+  it('premium is the three gateway tools plus six verb-first Counterparty-Check tools', () => {
+    const names = buildToolList(MANIFEST, 'premium').map((x) => x.name);
+    expect(names).toEqual([
+      'search_services', 'describe_service', 'call_service',
+      'screen_sanctions', 'check_company', 'check_x402_seller',
+      'check_wallet_risk', 'check_token_pretrade', 'check_mcp_server',
+    ]);
+    const def = buildToolList(MANIFEST, 'default').map((x) => x.name);
+    expect(def.length).toBe(13);
+    for (const n of names.slice(3)) expect(def).not.toContain(n);
+  });
+
+  it('each premium tool proxies its route and a premium name resolves in call_service', () => {
+    const routes: Record<string, string> = {
+      screen_sanctions: '/v1/screen/party', check_company: '/v1/company/check',
+      check_x402_seller: '/v1/x402/seller-check', check_wallet_risk: '/v1/wallet/risk',
+      check_token_pretrade: '/v1/token/pretrade', check_mcp_server: '/v1/mcp/server-check',
+    };
+    for (const [name, path] of Object.entries(routes)) {
+      const t = resolveService(MANIFEST, name);
+      expect(t?.remotePath, name).toBe(path);
+    }
+  });
+
   it('lists every route in the full set, so nothing is removed', () => {
     const tools = buildToolList(MANIFEST, 'all');
     expect(tools).toHaveLength(MANIFEST.paidToolCount + 1);

@@ -18,8 +18,8 @@ import { type JsonSchema, type ToolDefinition, type ToolManifest } from './types
 /** The committed tool manifest, loaded once at import time. */
 export declare const MANIFEST: ToolManifest;
 /** Which tools `tools/list` returns. */
-export type Toolset = 'default' | 'all';
-/** Read SYNTHX_TOOLSET: "all" (or "full") lists every route; anything else is the default. */
+export type Toolset = 'default' | 'premium' | 'all';
+/** Read SYNTHX_TOOLSET: "all" (or "full") lists every route, "premium" the gateway plus the six Counterparty-Check tools; anything else is the default. */
 export declare function toolsetFromEnv(env?: NodeJS.ProcessEnv): Toolset;
 /** Convert an internal tool definition into the MCP `Tool` shape (the full per-route tool). */
 export declare function toMcpTool(tool: ToolDefinition): Tool;
@@ -29,6 +29,7 @@ export declare function toFlagshipTool(flagship: Flagship, tool: ToolDefinition)
  * The tool list for a toolset.
  *
  *  - `all`:     every per-route tool (v1_* ids) plus the free `catalogue` tool.
+ *  - `premium`: three gateway tools plus the six Counterparty-Check tools.
  *  - `default`: three gateway tools plus ten flagships. Every route stays
  *               reachable through `call_service`.
  */

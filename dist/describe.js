@@ -233,6 +233,7 @@ export function cleanHosted(description) {
         d = d.replace(m[0], '').trim();
     }
     d = d.replace(/0x[0-9a-fA-F]{40}/g, (a) => `${a.slice(0, 6)}…${a.slice(-4)}`);
+    d = d.replace(/\bpayTo\b/g, 'payee');
     // Lead with what the tool does, not a question: move a leading question to the end.
     const sentences = d.split(/(?<=[.?!])\s+(?=[A-Z])/);
     const verbFirst = (x) => VERBS.has((x.split(/\s+/)[0] ?? '').toLowerCase());

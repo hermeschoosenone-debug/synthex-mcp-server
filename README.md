@@ -69,7 +69,7 @@ service and run nothing locally:
 https://x402.synthexforge.com/mcp
 ```
 
-That endpoint serves the **gateway tools** (17 in total: 8 paid, 9 free; measured 2026-12-19) —
+That endpoint serves the **gateway tools** (15 in total: 6 paid, 9 free; measured 2026-12-20) —
 the short list: free health, discovery and preflight helpers such as
 `get_service_health` and `search_capabilities`, plus a few paid tools such as
 `web_read`, `verify_email` and `verify_mcp_uptime`.
@@ -80,15 +80,15 @@ For the **full catalogue**, use the `/mcp/all` variant:
 https://x402.synthexforge.com/mcp/all
 ```
 
-That served **226 tools** (194 paid, 32 free) when measured on 2026-12-19 (`tools/list` over
-`POST https://x402.synthexforge.com/mcp/all`); every one of the 226 carried
+That served **241 tools** (211 paid, 30 free) when measured on 2026-12-20 (`tools/list` over
+`POST https://x402.synthexforge.com/mcp/all`); every one of the 241 carried
 `x402.price_usd`, `x402.httpRoute` and `x402.payTo`.
 
 > Counts above are live-service measurements, not package constants. The package
-> itself ships **194 paid tools + 1 free tool** (195 total), regenerated from
+> itself ships **211 paid tools + 1 free tool** (212 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. `GET https://x402.synthexforge.com/v1/public/stats`
-> reported **194 paid and 157 free HTTP routes** on 2026-12-19, so the package
+> reported **211 paid and 160 free HTTP routes** on 2026-12-20, so the package
 > snapshot is **0** paid routes behind. Run `npm run generate:check` to see
 > which routes differ.
 >
@@ -145,7 +145,7 @@ yourself (see `GET /docs`).
 (`eip155:8453`) to `0x0c121d7857eaa264A3E7D883D1496658f6E74647`. The
 cheapest paid tool on the hosted `/mcp/all` endpoint costs **$0.001**; the first
 two calls below are `verify_email` at **$0.002** and `web_read` at **$0.002**
-(measured 2026-12-19 across all 226 `/mcp/all` tools). The price you pay is
+(measured 2026-12-20 across all 241 `/mcp/all` tools). The price you pay is
 always the amount in the live `402`, not a number printed here or in the
 package manifest. What costs nothing is the `catalogue` tool, `tools/list`, and the
 unpaid probes below: an unpaid request gets `HTTP 402` with a
@@ -285,14 +285,16 @@ curl -s -X POST https://x402.synthexforge.com/v1/invoice-ocr \
 ### Toolsets: a short default list, every route still reachable
 
 `tools/list` returns **13 tools** by default, so an agent sees a focused menu
-instead of 194 near-neighbours. Nothing is removed: `call_service` pays for any
-catalogue route by id, and `SYNTHX_TOOLSET=all` lists every per-route tool.
+instead of 211 near-neighbours. Nothing is removed: `call_service` pays for any
+catalogue route by id, `SYNTHX_TOOLSET=all` lists every per-route tool, and
+`SYNTHX_TOOLSET=premium` lists the three gateway tools plus six counterparty-check
+tools (below).
 
 | Tool | Price | Use it to |
 |---|---|---|
 | `search_services` | free | find a catalogue route by need (local, no network) |
 | `describe_service` | free | get one route's schema, price and a ready example |
-| `call_service` | route price | call ANY of the 194 paid routes by id (`max_price_usd` guard, default $1) |
+| `call_service` | route price | call ANY of the 211 paid routes by id (`max_price_usd` guard, default $1) |
 | `read_web_page` | $0.002 | read a public page as clean markdown |
 | `verify_email` | $0.002 | check an address can receive mail |
 | `extract_invoice_text` | $0.02 | pull vendor, total and line items from an invoice image |
@@ -312,9 +314,25 @@ has an `outputSchema` and truthful `readOnlyHint` / `idempotentHint` /
 (it runs inside `npm test`); set `TDQS_BIN=tdqs` to also run the official
 [`tdqs`](https://github.com/glama-ai/tdqs) linter.
 
+### Premium toolset: counterparty checks
+
+`SYNTHX_TOOLSET=premium` lists the three gateway tools plus six tools for
+checking who you are about to pay. The default list is unchanged, and all six
+are reachable from the default set through `search_services` and `call_service`.
+Each gives evidence for a decision, never a safe or unsafe ruling.
+
+| Tool | Price | Use it to |
+|---|---|---|
+| `screen_sanctions` | $0.05 | screen a name or wallet against OFAC, EU, UK and UN lists (recorded daily) |
+| `check_company` | $0.25 | is this company real: LEI, SEC, Companies House, sanctions, domain age, MX, TLS |
+| `check_x402_seller` | $0.005 | history, live probe and payee screen of an x402 seller before you pay it |
+| `check_wallet_risk` | $0.05 | a Base wallet and its direct counterparties against OFAC |
+| `check_token_pretrade` | $0.02 | a Base token plus its owner, deployer and top holders against OFAC |
+| `check_mcp_server` | $0.005 | registry record, live tools and hidden-instruction scan of an MCP server |
+
 **Full list.** Set `SYNTHX_TOOLSET=all` to list:
 
-- **194 paid tools** — one per paid route, named `v1_*` as before (the verb_noun
+- **211 paid tools** — one per paid route, named `v1_*` as before (the verb_noun
   alias, e.g. `verify_email`, is also accepted when calling). Descriptions,
   parameter docs and annotations are generated from the live OpenAPI document
   and hosted surface by `npm run generate`, so they stay in template on every
@@ -415,9 +433,9 @@ Both also work from GitHub with
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-194
+211
 1
-195
+212
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
@@ -441,13 +459,13 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 
 ```bash
 $ npm run handshake
-HANDSHAKE_OK server=synthex-mcp-server version=1.2.1
+HANDSHAKE_OK server=synthex-mcp-server version=1.3.0
 HANDSHAKE_OK capabilities.tools=yes
-HANDSHAKE_OK tool_count=195
+HANDSHAKE_OK tool_count=212
 HANDSHAKE_OK free_tool_present=true
 ```
 
-`tool_count` (195) equals `--count` (194 paid + 1 free) — the server serves
+`tool_count` (212) equals `--count` (211 paid + 1 free) — the server serves
 exactly the manifest it ships.
 
 ## Regenerating the tool list

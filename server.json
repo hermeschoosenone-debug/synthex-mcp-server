@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.hermeschoosenone-debug/synthex-mcp-server",
-  "description": "Focused 13-tool MCP list that reaches all 194 paid Synthex Forge x402 routes (USDC on Base) via search, describe and call tools.",
-  "version": "1.2.1",
+  "description": "Focused 13-tool MCP list that reaches all 211 paid Synthex Forge x402 routes (USDC on Base) via search, describe and call tools.",
+  "version": "1.3.0",
   "repository": {
     "url": "https://github.com/hermeschoosenone-debug/synthex-mcp-server",
     "source": "github"
@@ -11,7 +11,7 @@
     {
       "registry_type": "npm",
       "identifier": "synthex-mcp-server",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "transport": {
         "type": "stdio"
       },

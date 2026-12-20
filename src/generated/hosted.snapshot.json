@@ -50,7 +50,7 @@
       "type": "object",
       "properties": {
         "gas_limit": {
-          "type": "string",
+          "type": "integer",
           "description": "The gas limit this operation operates on. See the schema for its type and whether it is required."
         }
       }
@@ -65,7 +65,7 @@
   "GET /v1/base/token-safety": {
     "name": "base_token_safety",
     "title": "Base Token Safety",
-    "description": "Is this Base token risky to buy? Returns a low/medium/high risk level with reasons from public chain data: verified source, proxy, owner mint/pause/blacklist/fee powers, top-10 holder share, liquidity pools. Use it before an agent buys, accepts or lists a token; required inputs: `address`. No LLM; never calls a token safe. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "description": "Is this Base token risky to buy? Returns a plain-language verdict and risk level with reasons ranked by severity: copycat token, buys with no sells, owner mint/pause/fee powers, holders, USD liquidity, age. Use it before an agent buys, accepts or lists a token; required inputs: `address`. No LLM; never calls a token safe. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -94,11 +94,11 @@
           "description": "The service id this operation operates on. See the schema for its type and whether it is required."
         },
         "include_schemas": {
-          "type": "string",
+          "type": "boolean",
           "description": "The include schemas this operation operates on. See the schema for its type and whether it is required."
         },
         "include_limitations": {
-          "type": "string",
+          "type": "boolean",
           "description": "The include limitations this operation operates on. See the schema for its type and whether it is required."
         }
       }
@@ -132,6 +132,122 @@
         "amount": {
           "type": "string",
           "description": "The amount, in the asset's atomic units unless the operation documents otherwise."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/company/check": {
+    "name": "company_check",
+    "title": "Company Check",
+    "description": "Is this company real, and is anything wrong? Use it before an agent pays, hires or signs with a business. GLEIF, SEC EDGAR, Companies House, sanctions, RDAP/MX/TLS in one call; e.g. 'Apple Inc.' -> LEI HWUPKR0MPOU8FGXBT394 (ACTIVE), SEC CIK 0000320193, domain registered 1987, 0 flag(s); input: `name` and/or `domain`. Costs $0.25 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name this operation operates on. See the schema for its type and whether it is required."
+        },
+        "domain": {
+          "type": "string",
+          "description": "The domain this operation operates on. See the schema for its type and whether it is required."
+        },
+        "country": {
+          "type": "string",
+          "description": "The country this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/company/contacts": {
+    "name": "company_contacts",
+    "title": "Company Contacts",
+    "description": "How does this business want to be contacted? Role emails, phones, socials and postal address from up to 8 pages of its own site; personal emails dropped. Cached 6 hours. Returns e.g. stripe.com: sales@stripe.com, dpo@stripe.com; 8 socials from 8 pages. Input: `domain`. Returns `address`, `bytes`, `cached`, `charged`, `checked_at` and 40 more fields. Costs $0.004 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "The domain this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/jobs/openings": {
+    "name": "job_openings",
+    "title": "Job Openings",
+    "description": "Every open role at a company from its own ATS (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). Cached 6 h; not charged if no board or it fails. Returns e.g. discord.com: 23 roles on greenhouse, newest 'QA Automation Engineer, Oracle ERP'. Input: `company` domain or board. Returns `ats`, `board`, `cached`, `company`, `cost` and 8 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "company": {
+          "type": "string",
+          "description": "The company this operation operates on. See the schema for its type and whether it is required."
+        },
+        "ats": {
+          "type": "string",
+          "description": "The ats this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/mcp/server-check": {
+    "name": "mcp_server_check",
+    "title": "Mcp Server Check",
+    "description": "Before your agent connects to an MCP server: its official registry record and verified publisher, the tools it serves right now, hidden instructions in those tools, and what changed since we first saw it; e.g. io.github.example-org/weather-mcp -- registry v1.2.0, 3 version(s) since 2026-08-01 -- live 2 tools, 212ms -- 0 flag(s); input: `name` or `url`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name this operation operates on. See the schema for its type and whether it is required."
+        },
+        "url": {
+          "type": "string",
+          "description": "The URL to fetch, verify or route to."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/mcp/site-lookup": {
+    "name": "mcp_site_lookup",
+    "title": "Mcp Site Lookup",
+    "description": "Does this business publish its OWN MCP server, where is it, does it answer now, and is it really theirs? Registry answers are cached for 6 hours, endpoint probes 5 minutes, DNS 24 hours. Returns e.g. com.409acost/site at https://409acost.com/mcp, 5 tools, answering now: True. Input: `domain`. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "The domain this operation operates on. See the schema for its type and whether it is required."
         }
       }
     },
@@ -186,6 +302,66 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/places/search": {
+    "name": "places_search",
+    "title": "Places Search",
+    "description": "Businesses near a place or point, from OpenStreetMap: name, address, website, phone, hours, distance; 25 max, nearest first. Cached 24 hours; not charged if OSM fails. Returns e.g. cafe near Shoreditch, London: 25 places, nearest Franco's Take Away 43 m. Input: `query` and `near` or `lat`+`lon`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "The query the operation runs."
+        },
+        "near": {
+          "type": "string",
+          "description": "The near this operation operates on. See the schema for its type and whether it is required."
+        },
+        "lat": {
+          "type": "number",
+          "description": "The lat this operation operates on. See the schema for its type and whether it is required."
+        },
+        "lon": {
+          "type": "number",
+          "description": "The lon this operation operates on. See the schema for its type and whether it is required."
+        },
+        "radius_m": {
+          "type": "integer",
+          "description": "The radius m this operation operates on. See the schema for its type and whether it is required."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of items to return."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/product/extract": {
+    "name": "product_extract",
+    "title": "Product Extract",
+    "description": "What does this merchant's own page say this product is? The published price, availability, SKU/GTIN, images and variants, read from the page's own schema.org data. Cached for 5 minutes. Returns e.g. Women's Bra Liner at 24 USD. Input: `url`. Returns `_microdata`, `availability`, `best_rating`, `brand`, `brand_logo` and 46 more fields. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "The URL to fetch, verify or route to."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/rates/reference": {
     "name": "get_rates_reference",
     "title": "Get Rates Reference",
@@ -214,6 +390,54 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/screen/party": {
+    "name": "screen_party",
+    "title": "Screen Party",
+    "description": "Is this name or wallet on a sanctions list? Use it before an agent pays or signs with someone. Screens OFAC (incl. wallets), EU, UK, UN lists recorded daily; e.g. 'Korea Mining Development Trading Corporation' -> possible_match, 3 candidate(s) on eu_csl, ofac_sdn, un_sc; input: `q`. Returns `asset`, `charged`, `code`, `detail`, `entity_type` and 30 more fields. Costs $0.05 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "The q this operation operates on. See the schema for its type and whether it is required."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/sec/insider-trades": {
+    "name": "sec_insider_trades",
+    "title": "Sec Insider Trades",
+    "description": "What have this company's insiders been buying and selling — and is it a cluster buy? Use it when you screen a ticker for insider activity or need the source filing behind a trade. Returns e.g. AAPL (0000320193): 56 insider trade(s) in 90 days, 0 buy and 38 sell, no cluster buy, with the filing link on every row; nothing is charged when EDGAR cannot answer; required. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "description": "The ticker this operation operates on. See the schema for its type and whether it is required."
+        },
+        "days": {
+          "type": "integer",
+          "description": "The days this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/signed-research": {
     "name": "get_signed_research_brief",
     "title": "Get Signed Research Brief",
@@ -229,10 +453,10 @@
           "description": "The topic the operation concerns."
         },
         "max_sources": {
-          "type": "string"
+          "type": "integer"
         },
         "recency_days": {
-          "type": "string"
+          "type": "integer"
         }
       }
     },
@@ -259,8 +483,68 @@
           "description": "The channels this operation operates on. See the schema for its type and whether it is required."
         },
         "limit": {
-          "type": "string",
+          "type": "integer",
           "description": "Maximum number of items to return."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/token/pretrade": {
+    "name": "token_pretrade_check",
+    "title": "Token Pretrade Check",
+    "description": "Before you buy a token on Base: contract powers, liquidity, holder concentration, and its owner, deployer and top holders screened against OFAC, in one call; e.g. FIX (0x1111111111111111111111111111111111111111) -- 4210 holders, 97d old, $0.0412 -- pool found -- 0 flag(s); input: `address`. Returns `address`, `chain`, `charged`, `code`, `detail` and 16 more fields. Costs $0.02 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/wallet/risk": {
+    "name": "wallet_risk",
+    "title": "Wallet Risk",
+    "description": "Before you pay or accept money from a Base wallet, check it and everyone it dealt with directly against the OFAC addresses we record daily; e.g. 0x0c121d7857eaa264a3e7d883d1496658f6e74647 -- 2 counterparties screened in its last 3 transfers since 2026-12-06 -- 0 flag(s); input: `address`. Returns `activity`, `address`, `amount`, `asset`, `at` and 40 more fields. Costs $0.05 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/x402/seller-check": {
+    "name": "x402_seller_check",
+    "title": "X402 Seller Check",
+    "description": "Before you pay an x402 seller, check it: our own 6-hourly history of the endpoint, its listing, a live unpaid probe and a payTo sanctions screen, with plain flags; e.g. x402.synthexforge.com/v1/x402/index -- observed 8x over 26d, 100.0% payable -- asks $0.02 on eip155:8453 now (212 ms) -- 0 flag(s); input: `url`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "The URL to fetch, verify or route to."
         }
       }
     },
@@ -3023,6 +3307,44 @@
       "idempotentHint": false,
       "openWorldHint": false,
       "readOnlyHint": false
+    }
+  },
+  "POST /v1/crypto/prices": {
+    "name": "crypto_price_batch",
+    "title": "Crypto Price Batch",
+    "description": "Prices up to 50 tokens (symbols or chain:address) from DexScreener's public API in one call. Use it when an agent values a portfolio or watches several tokens, instead of paying one price call per token. Returns `as_of`, `method`, `prices`, `requested`, `resolved` and 4 more fields. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Tokens",
+          "description": "1 to 50 entries, each a symbol (e.g. ETH) or chain:address (e.g. base:0x...). Duplicates are answered once, in input order.",
+          "examples": [
+            [
+              "ETH",
+              "base:0x4200000000000000000000000000000000000006",
+              "PEPE",
+              "base:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+              "NOTAREALTOKENXYZ"
+            ]
+          ]
+        }
+      },
+      "required": [
+        "tokens"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
     }
   },
   "POST /v1/data/c2pa/verify": {
@@ -8638,7 +8960,7 @@
   "POST /v1/text/keywords": {
     "name": "text_keywords",
     "title": "Text Keywords",
-    "description": "Ranked keywords and key phrases of your text, each with a score and count — use it for document tags or search terms that must repeat: same text, same list. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3); required inputs: `text`, `max_keywords`. Costs $0.0075 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "description": "Ranked keywords and key phrases of your text with score and count, plus key sentences as an extractive summary on request — use it for tags, search terms or a summary that must repeat. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3); required input: `text`. Costs $0.0075 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -8657,15 +8979,26 @@
           "maximum": 50,
           "minimum": 1,
           "title": "Max Keywords",
-          "description": "How many keywords to return, 1 to 50.",
+          "description": "How many keywords to return, 1 to 50 (default 10).",
+          "default": 10,
           "examples": [
             5
+          ]
+        },
+        "summary_sentences": {
+          "type": "integer",
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Summary Sentences",
+          "description": "Also return this many key sentences of the text, verbatim with offsets, as an extractive summary; 0 to 10 (default 0, off).",
+          "default": 0,
+          "examples": [
+            2
           ]
         }
       },
       "required": [
-        "text",
-        "max_keywords"
+        "text"
       ]
     },
     "annotations": {
@@ -8678,7 +9011,7 @@
   "POST /v1/text/outline": {
     "name": "text_outline",
     "title": "Text Outline",
-    "description": "Turn a long text or markdown document into a nested outline: `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.'; required inputs: `text`. Same text, same outline: fixed parsing rules, no model reading the document. Costs $0.0075 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "description": "Outline a long text or markdown document: nested `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections or chunk it; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.'; required inputs: `text`. Same text, same outline: fixed parsing rules, no model reading the document. Costs $0.0075 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -9290,6 +9623,108 @@
       "readOnlyHint": true
     }
   },
+  "POST /v1/watch/subscribe": {
+    "name": "sanctions_watch_subscribe",
+    "title": "Sanctions Watch Subscribe",
+    "description": "Sanctions Watch — keep up to 100 names, companies or crypto wallets under a daily re-screen for 30 days. Returns `watch_id`, `watch_token` (shown once), `plan`, `max_entries` and `expires_at`. Returns `add_entries`, `alerts`, `error`, `error_message`, `header` and 3 more fields. Costs $29 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 80,
+          "title": "Label",
+          "description": "Optional name for this watch, for your own records.",
+          "default": ""
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "POST /v1/watch/subscribe-trial": {
+    "name": "sanctions_watch_trial",
+    "title": "Sanctions Watch Trial",
+    "description": "Sanctions Watch trial — the same daily re-screen and change alerts as post /v1/watch/subscribe, for up to 5 names, companies or wallets over 7 days. Returns `watch_id`, `watch_token` (shown once), `plan`, `max_entries` and `expires_at`. Returns `add_entries`, `alerts`, `error`, `error_message`, `header` and 3 more fields. Costs $0.5 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 80,
+          "title": "Label",
+          "description": "Optional name for this watch, for your own records.",
+          "default": ""
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "POST /v1/web/crawl": {
+    "name": "web_crawl",
+    "title": "Web Crawl",
+    "description": "Crawl one public website, sitemap first, and return up to 15 same-site pages as clean markdown with URL, title and depth. Crawls are cached for 15 minutes. Returns e.g. 6 pages, first FastAPI - FastAPI. Input: `url`. Crawler: SynthexForgeWebCrawl (synthexforge.com). Returns `answered`, `cache`, `canonical_url`, `charged`, `checked_at` and 40 more fields. Costs $0.006 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Url",
+          "description": "The public website to crawl: an http or https URL on port 80 or 443. The crawl starts here, reads the site's own sitemap, and returns same-site pages only.",
+          "examples": [
+            "https://example.com/docs"
+          ]
+        },
+        "max_pages": {
+          "type": "integer",
+          "maximum": 15,
+          "minimum": 1,
+          "title": "Max Pages",
+          "description": "How many pages to return, 1 to 15. Defaults to 15. The crawl is capped at 15 pages and 20 seconds; a larger site is answered with the pages that did load and a `skipped` list of the rest.",
+          "default": 15,
+          "examples": [
+            15
+          ]
+        },
+        "include": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Include",
+          "description": "An optional path prefix the crawl stays inside, e.g. `/docs`. Only pages under it are crawled; the rest are named in `skipped`.",
+          "examples": [
+            "/docs"
+          ]
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "POST /v1/web/read": {
     "name": "web_read",
     "title": "Web Read",
@@ -9319,6 +9754,55 @@
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": true,
+      "readOnlyHint": true
+    }
+  },
+  "POST /v1/web/read-batch": {
+    "name": "web_read_batch",
+    "title": "Web Read Batch",
+    "description": "Read up to 10 public web pages in one call as clean markdown with title, final URL, status and word count. Pages are cached for 10 minutes. Returns e.g. 5 of 5 pages read, first \"Example Domain\" (25 words). Input: `urls`. No charge if every URL fails. Returns `cache`, `charged_pages`, `cost`, `failed_urls`, `fetched_at` and 9 more fields. Costs $0.004 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Urls",
+          "description": "The pages to read: 1 to 10 public http or https URLs on port 80 or 443, e.g. the links a search returned. Each is read once (duplicates share one read) and answered in the same order.",
+          "examples": [
+            [
+              "https://example.com/",
+              "https://www.iana.org/help/example-domains",
+              "https://www.rfc-editor.org/rfc/rfc9110.html",
+              "https://docs.python.org/3/library/urllib.parse.html",
+              "https://en.wikipedia.org/wiki/Markdown"
+            ]
+          ]
+        },
+        "max_chars_per_page": {
+          "type": "integer",
+          "maximum": 100000,
+          "minimum": 500,
+          "title": "Max Chars Per Page",
+          "description": "The most markdown characters returned per page, 500 to 100000. Defaults to 20000. A longer page is cut and marked `truncated: true`; `word_count` still counts the whole page.",
+          "default": 20000,
+          "examples": [
+            20000
+          ]
+        }
+      },
+      "required": [
+        "urls"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
       "readOnlyHint": true
     }
   },
@@ -9497,92 +9981,6 @@
       "readOnlyHint": true
     }
   },
-  "POST /v1/discover": {
-    "name": "discover_capabilities",
-    "title": "Discover Capabilities",
-    "description": "Give a task in plain English and get the services that can perform it: their price, their input and output schemas, what they cost, which are essential and which optional, and what NO service provides. It invokes none.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "task": {
-          "type": "string",
-          "description": "What you want to do, in your own words. The Gateway derives the capability requirements from it."
-        },
-        "capabilities_required": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "The capabilities you need. When you give this list it IS the requirement set and the Gateway does not second-guess it."
-        },
-        "budget_usd": {
-          "type": "number",
-          "description": "The most you are willing to spend, in USD. The Gateway reports whether the matched services fit inside it. It never spends."
-        },
-        "protocol_preference": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Preferred protocols (for example 'x402'). Recorded and echoed."
-        },
-        "limit": {
-          "type": "integer",
-          "description": "How many matches to return. Maximum 25."
-        }
-      },
-      "required": []
-    },
-    "annotations": {
-      "readOnlyHint": true,
-      "destructiveHint": false,
-      "idempotentHint": true,
-      "openWorldHint": false
-    }
-  },
-  "POST /v1/preflight-plan": {
-    "name": "plan_preflight",
-    "title": "Plan Preflight",
-    "description": "Turn a task into an executable plan before you spend anything: the steps in the order they should run, what each step costs, what would fail, and every field you have to supply first. It never invokes anything.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "task": {
-          "type": "string",
-          "description": "What you want to do, in your own words."
-        },
-        "capabilities_required": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "The capabilities you need. When you give this list it IS the requirement set."
-        },
-        "budget_usd": {
-          "type": "number",
-          "description": "The most you are willing to spend, in USD."
-        },
-        "protocol_preference": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Preferred protocols. Recorded and echoed."
-        },
-        "limit": {
-          "type": "integer",
-          "description": "How many matches to plan around. Maximum 25."
-        }
-      },
-      "required": []
-    },
-    "annotations": {
-      "readOnlyHint": true,
-      "destructiveHint": false,
-      "idempotentHint": true,
-      "openWorldHint": false
-    }
-  },
   "POST /v1/demand/insights": {
     "name": "demand_insights",
     "title": "Demand Insights",
@@ -9722,7 +10120,7 @@
   "POST /v1/output/preflight": {
     "name": "get_output_preflight",
     "title": "Get Output Preflight",
-    "description": "Deterministic shape preflight (L1 schema-shape + L4 evidence-shape ONLY). Never issues a verdict, never signs content. Returns `assessable`, `axis`, `clause`, `counts`, `coverage_gaps` and 27 more fields. Free: no payment needed.",
+    "description": "Deterministic shape preflight (L1 schema-shape + L4 evidence-shape ONLY). It issues no verdict and signs no content. Returns `assessable`, `axis`, `clause`, `counts`, `coverage_gaps` and 27 more fields. Free: no payment needed.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -10533,6 +10931,92 @@
       "idempotentHint": true,
       "openWorldHint": false,
       "readOnlyHint": true
+    }
+  },
+  "POST /v1/discover": {
+    "name": "discover_capabilities",
+    "title": "Discover Capabilities",
+    "description": "Give a task in plain English and get the services that can perform it: their price, their input and output schemas, what they cost, which are essential and which optional, and what NO service provides. It invokes none.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "description": "What you want to do, in your own words. The Gateway derives the capability requirements from it."
+        },
+        "capabilities_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The capabilities you need. When you give this list it IS the requirement set and the Gateway does not second-guess it."
+        },
+        "budget_usd": {
+          "type": "number",
+          "description": "The most you are willing to spend, in USD. The Gateway reports whether the matched services fit inside it. It never spends."
+        },
+        "protocol_preference": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Preferred protocols (for example 'x402'). Recorded and echoed."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "How many matches to return. Maximum 25."
+        }
+      },
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "POST /v1/preflight-plan": {
+    "name": "plan_preflight",
+    "title": "Plan Preflight",
+    "description": "Turn a task into an executable plan before you spend anything: the steps in the order they should run, what each step costs, what would fail, and every field you have to supply first. It never invokes anything.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "description": "What you want to do, in your own words."
+        },
+        "capabilities_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The capabilities you need. When you give this list it IS the requirement set."
+        },
+        "budget_usd": {
+          "type": "number",
+          "description": "The most you are willing to spend, in USD."
+        },
+        "protocol_preference": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Preferred protocols. Recorded and echoed."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "How many matches to plan around. Maximum 25."
+        }
+      },
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
   }
 }

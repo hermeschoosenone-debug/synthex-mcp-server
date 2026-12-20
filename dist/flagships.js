@@ -257,6 +257,139 @@ export const FLAGSHIPS = [
         returns: ['alive', 'checks_passed', 'changed_last_30d', 'basis'],
     },
 ];
+/**
+ * The premium toolset (`SYNTHX_TOOLSET=premium`): the three gateway tools plus
+ * these six Counterparty-Check routes. Kept out of the default list so the
+ * default stays inside the 3-15 band that registries grade.
+ */
+export const PREMIUM = [
+    {
+        name: 'screen_sanctions',
+        route: 'GET /v1/screen/party',
+        title: 'Screen a name or wallet against sanctions lists',
+        description: 'Screen one person, company or crypto wallet against the OFAC (including wallets), EU, UK and UN sanctions lists we record daily, and return candidate matches with list, programme and match quality. ' +
+            'Use it when an agent is about to pay, hire or sign with someone; prefer check_company to vet a whole business, or check_wallet_risk to also screen a wallet\'s counterparties. It gives evidence for a human decision, never a "sanctioned" or "safe" ruling; lists are a daily recording, not a live feed. ' +
+            PAID('$0.05') +
+            ' Returns `verdict` (no_match, possible_match, ambiguous or exact_wallet_match), `matches` with list and programme, and the lists screened with their recording dates.',
+        params: {
+            q: {
+                type: 'string',
+                description: 'The person or company name, or the wallet address (0x..., bc1..., T...), to screen, 1 to 200 characters. Example: "Korea Mining Development Trading Corporation".',
+                examples: ['Korea Mining Development Trading Corporation'],
+            },
+            type: {
+                type: 'string',
+                description: 'How to read `q`: "auto" (an address is screened as a wallet, anything else as a name), "name" or "wallet". Default: "auto".',
+                default: 'auto',
+            },
+        },
+        required: ['q'],
+        returns: ['verdict', 'matches', 'lists_screened', 'warnings'],
+    },
+    {
+        name: 'check_company',
+        route: 'GET /v1/company/check',
+        title: 'Check whether a company is real',
+        description: 'Check one company by name and/or website against the GLEIF LEI register, SEC EDGAR (US), UK Companies House (GB), the sanctions lists, and the domain\'s age, MX records and TLS certificate, each with its source. ' +
+            'Use it when an agent is about to pay, hire or sign with a business; prefer screen_sanctions for a sanctions-only check of a person or wallet. It returns plain flags such as "domain registered 12 days ago", never a "safe" or "unsafe" ruling, and answers `degraded` if a register was down. ' +
+            PAID('$0.25') +
+            ' Returns `legal_entity`, `sanctions`, `domain`, `flags` and a one-line `summary`.',
+        params: {
+            name: {
+                type: 'string',
+                description: 'The company\'s legal or trading name, up to 200 characters. Example: "Apple Inc.". Give this or `domain`.',
+                examples: ['Apple Inc.'],
+            },
+            domain: {
+                type: 'string',
+                description: 'The company\'s website hostname, not a URL. Example: "apple.com". Give this or `name`.',
+                examples: ['apple.com'],
+            },
+            country: {
+                type: 'string',
+                description: 'ISO 3166-1 alpha-2 country code: "US" searches SEC EDGAR, "GB" searches Companies House; omit to search both. Example: "US". Optional.',
+                examples: ['US'],
+            },
+        },
+        returns: ['legal_entity', 'sanctions', 'domain', 'flags', 'summary', 'sources_unavailable'],
+    },
+    {
+        name: 'check_x402_seller',
+        route: 'GET /v1/x402/seller-check',
+        title: 'Check an x402 seller before paying it',
+        description: 'Check one x402 endpoint before an agent pays it: our own 6-hourly history of the endpoint, its Bazaar listing, a live unpaid probe of its payment challenge, and a sanctions screen of the address it asks to be paid at. ' +
+            'Use it when an agent is about to make a first payment to an x402 seller; prefer check_counterparty for a signed host preflight, or assess_endpoint for a verdict from history alone. It sends no payment, gives plain flags rather than a verdict, and says "no history" for an endpoint never observed. ' +
+            PAID('$0.005') +
+            ' Returns `summary`, `flags`, the observed history and uptime, the live challenge and the payee screen.',
+        params: {
+            url: {
+                type: 'string',
+                description: 'The full x402 endpoint URL you are about to pay, an https URL up to 2048 characters. Example: "https://x402.synthexforge.com/v1/x402/index".',
+                examples: ['https://x402.synthexforge.com/v1/x402/index'],
+            },
+        },
+        required: ['url'],
+        returns: ['summary', 'flags', 'history', 'live', 'sanctions'],
+    },
+    {
+        name: 'check_wallet_risk',
+        route: 'GET /v1/wallet/risk',
+        title: 'Check a Base wallet and its counterparties',
+        description: 'Check one Base wallet and everyone it dealt with directly in its recent transfers against the OFAC addresses we record daily, and report the activity window it covers. ' +
+            'Use it when an agent is about to pay or accept money from a wallet; prefer screen_sanctions for a single name or address with no transfer history, or check_token_pretrade when the subject is a token contract. It covers Base mainnet only, gives evidence rather than a risk score or ruling, and says when the window was cut short. ' +
+            PAID('$0.05') +
+            ' Returns `summary`, `flags`, `activity` (window, counterparties) and `sanctions` for the wallet and its top counterparties.',
+        params: {
+            address: {
+                type: 'string',
+                description: 'The Base (EVM) wallet address to check: 0x followed by 40 hex characters. Example: "0x0c121d7857eaa264A3E7D883D1496658f6E74647".',
+                examples: ['0x0c121d7857eaa264A3E7D883D1496658f6E74647'],
+            },
+        },
+        required: ['address'],
+        returns: ['summary', 'flags', 'activity', 'sanctions', 'sources_unavailable'],
+    },
+    {
+        name: 'check_token_pretrade',
+        route: 'GET /v1/token/pretrade',
+        title: 'Check a Base token and the people behind it',
+        description: 'Check one Base token before an agent buys it: contract powers, liquidity pools, holder count and concentration, token age and price, and its owner, deployer and top holders screened against the OFAC addresses we record daily. ' +
+            'Use it when an agent is about to buy or list a token and wants the people behind it checked; prefer check_token_safety for the cheaper plain risk rating alone, or check_wallet_risk when the subject is a wallet. It gives evidence for a trading decision, never a "buy", "safe" or "scam" verdict. ' +
+            PAID('$0.02') +
+            ' Returns `summary`, `flags`, `market`, `holders` and `sanctions` for the deployer, owner and top holders.',
+        params: {
+            address: {
+                type: 'string',
+                description: 'The token contract address on Base: 0x followed by 40 hex characters. Example: "0x940181a94A35A4569E4529A3CDfB74e38FD98631" (AERO).',
+                examples: ['0x940181a94A35A4569E4529A3CDfB74e38FD98631'],
+            },
+        },
+        required: ['address'],
+        returns: ['summary', 'flags', 'market', 'holders', 'sanctions'],
+    },
+    {
+        name: 'check_mcp_server',
+        route: 'GET /v1/mcp/server-check',
+        title: 'Check an MCP server before connecting',
+        description: 'Check one MCP server before an agent connects to it: its official registry record and publisher, the tools it serves right now, hidden or model-directed text in those tool descriptions, and what changed since we first saw it. ' +
+            'Use it when an agent is about to add a new MCP server; prefer call_service with the security MCP-scan route to scan a server you already run. It makes no paid or authenticated call to the server, says "needs credentials" when auth is required, and gives flags, not a ruling. ' +
+            PAID('$0.005') +
+            ' Returns `summary`, `flags`, the registry record, the live tool list and the version history.',
+        params: {
+            name: {
+                type: 'string',
+                description: 'The server\'s official MCP registry name. Example: "io.github.example-org/weather-mcp". Give this or `url`.',
+                examples: ['io.github.example-org/weather-mcp'],
+            },
+            url: {
+                type: 'string',
+                description: 'The server\'s https MCP endpoint. Example: "https://example.com/mcp". Give this or `name`.',
+                examples: ['https://example.com/mcp'],
+            },
+        },
+        returns: ['summary', 'flags', 'registry', 'live', 'changes'],
+    },
+];
 /** The flagship output schema envelope's `result` object, from field names. */
 export function resultSchema(fields) {
     const properties = {};
