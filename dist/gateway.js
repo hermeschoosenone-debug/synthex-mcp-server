@@ -7,7 +7,7 @@
  * every per-route tool, behind the same SYNTHX_ALLOW_LIVE_SPEND switch.
  */
 import { composeDescription, priceLabel } from './describe.js';
-import { FLAGSHIPS } from './flagships.js';
+import { FLAGSHIPS, PREMIUM } from './flagships.js';
 export const SEARCH_TOOL = 'search_services';
 export const DESCRIBE_TOOL = 'describe_service';
 export const CALL_TOOL = 'call_service';
@@ -22,7 +22,7 @@ export function catalogueId(tool) {
 export function resolveService(manifest, id) {
     const needle = id.trim();
     const lower = needle.toLowerCase();
-    const flagship = FLAGSHIPS.find((f) => f.name === needle);
+    const flagship = [...FLAGSHIPS, ...PREMIUM].find((f) => f.name === needle);
     for (const t of manifest.tools) {
         const route = `${t.endpoint.method} ${t.remotePath}`;
         if (t.name === needle ||
@@ -38,6 +38,7 @@ const tokens = (s) => s
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 1);
+const HAND_WRITTEN = new Map([...FLAGSHIPS, ...PREMIUM].map((f) => [f.route, f]));
 /** Rank catalogue routes against a free-text need. */
 export function searchServices(manifest, query, maxResults, maxPriceUsd) {
     const q = tokens(query);
@@ -48,8 +49,11 @@ export function searchServices(manifest, query, maxResults, maxPriceUsd) {
         const price = Number(t.pricing.amountUsd);
         if (maxPriceUsd !== undefined && price > maxPriceUsd)
             continue;
-        const nameToks = new Set(tokens(`${t.name} ${t.alias ?? ''} ${t.remotePath}`));
-        const textToks = new Set(tokens(t.blurb ?? t.description));
+        // A hand-written flagship/premium entry adds its verb_noun name, title and
+        // description, so a need like "sanctions" finds `screen_sanctions`.
+        const hand = HAND_WRITTEN.get(`${t.endpoint.method} ${t.remotePath}`);
+        const nameToks = new Set(tokens(`${t.name} ${t.alias ?? ''} ${t.remotePath} ${hand ? `${hand.name} ${hand.title}` : ''}`));
+        const textToks = new Set(tokens(`${t.blurb ?? t.description} ${hand ? hand.description : ''}`));
         let score = 0;
         for (const w of q) {
             if (nameToks.has(w))

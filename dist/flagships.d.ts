@@ -27,6 +27,12 @@ export interface Flagship {
     readonly returns: readonly string[];
 }
 export declare const FLAGSHIPS: readonly Flagship[];
+/**
+ * The premium toolset (`SYNTHX_TOOLSET=premium`): the three gateway tools plus
+ * these six Counterparty-Check routes. Kept out of the default list so the
+ * default stays inside the 3-15 band that registries grade.
+ */
+export declare const PREMIUM: readonly Flagship[];
 /** The flagship output schema envelope's `result` object, from field names. */
 export declare function resultSchema(fields: readonly string[]): JsonSchema;
 //# sourceMappingURL=flagships.d.ts.map

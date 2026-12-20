@@ -14,11 +14,11 @@ import { z } from 'zod';
 import manifestJson from './generated/tools.manifest.json' with { type: 'json' };
 import { callCatalogue, callPaidTool, isBinarySchema, } from './proxy.js';
 import { composeDescription } from './describe.js';
-import { FLAGSHIPS, resultSchema } from './flagships.js';
+import { FLAGSHIPS, PREMIUM, resultSchema } from './flagships.js';
 import { CALL_TOOL, DEFAULT_MAX_PRICE_USD, DESCRIBE_TOOL, GATEWAY_TOOLS, SEARCH_TOOL, describeService, gatewayTools, resolveService, searchServices, } from './gateway.js';
 import { FREE_TOOL_NAME, } from './types.js';
 const SERVER_NAME = 'synthex-mcp-server';
-const SERVER_VERSION = '1.2.1';
+const SERVER_VERSION = '1.3.0';
 const INSTRUCTIONS = [
     'Synthex Forge x402 MCP server.',
     '',
@@ -82,10 +82,12 @@ function withFileHints(tool) {
     }
     return { ...tool.inputSchema, properties: hinted };
 }
-/** Read SYNTHX_TOOLSET: "all" (or "full") lists every route; anything else is the default. */
+/** Read SYNTHX_TOOLSET: "all" (or "full") lists every route, "premium" the gateway plus the six Counterparty-Check tools; anything else is the default. */
 export function toolsetFromEnv(env = process.env) {
     const v = (env['SYNTHX_TOOLSET'] ?? '').trim().toLowerCase();
-    return v === 'all' || v === 'full' ? 'all' : 'default';
+    if (v === 'all' || v === 'full')
+        return 'all';
+    return v === 'premium' ? 'premium' : 'default';
 }
 /** The generic response envelope every paid tool returns as structuredContent. */
 function envelopeSchema(result) {
@@ -179,6 +181,7 @@ export function toFlagshipTool(flagship, tool) {
  * The tool list for a toolset.
  *
  *  - `all`:     every per-route tool (v1_* ids) plus the free `catalogue` tool.
+ *  - `premium`: three gateway tools plus the six Counterparty-Check tools.
  *  - `default`: three gateway tools plus ten flagships. Every route stays
  *               reachable through `call_service`.
  */
@@ -187,7 +190,7 @@ export function buildToolList(manifest = MANIFEST, toolset = 'all') {
         return [...manifest.tools.map(toMcpTool), CATALOGUE_TOOL];
     }
     const flagships = [];
-    for (const f of FLAGSHIPS) {
+    for (const f of toolset === 'premium' ? PREMIUM : FLAGSHIPS) {
         const tool = resolveService(manifest, f.route);
         if (tool)
             flagships.push(toFlagshipTool(f, tool));

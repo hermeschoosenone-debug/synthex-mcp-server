@@ -24,7 +24,7 @@ import {
   type ProxyConfig,
 } from './proxy.js';
 import { composeDescription } from './describe.js';
-import { FLAGSHIPS, resultSchema, type Flagship } from './flagships.js';
+import { FLAGSHIPS, PREMIUM, resultSchema, type Flagship } from './flagships.js';
 import {
   CALL_TOOL,
   DEFAULT_MAX_PRICE_USD,
@@ -44,7 +44,7 @@ import {
 } from './types.js';
 
 const SERVER_NAME = 'synthex-mcp-server';
-const SERVER_VERSION = '1.2.1';
+const SERVER_VERSION = '1.3.0';
 
 const INSTRUCTIONS = [
   'Synthex Forge x402 MCP server.',
@@ -119,12 +119,13 @@ function withFileHints(tool: ToolDefinition): JsonSchema {
 
 
 /** Which tools `tools/list` returns. */
-export type Toolset = 'default' | 'all';
+export type Toolset = 'default' | 'premium' | 'all';
 
-/** Read SYNTHX_TOOLSET: "all" (or "full") lists every route; anything else is the default. */
+/** Read SYNTHX_TOOLSET: "all" (or "full") lists every route, "premium" the gateway plus the six Counterparty-Check tools; anything else is the default. */
 export function toolsetFromEnv(env: NodeJS.ProcessEnv = process.env): Toolset {
   const v = (env['SYNTHX_TOOLSET'] ?? '').trim().toLowerCase();
-  return v === 'all' || v === 'full' ? 'all' : 'default';
+  if (v === 'all' || v === 'full') return 'all';
+  return v === 'premium' ? 'premium' : 'default';
 }
 
 /** The generic response envelope every paid tool returns as structuredContent. */
@@ -228,6 +229,7 @@ export function toFlagshipTool(flagship: Flagship, tool: ToolDefinition): Tool {
  * The tool list for a toolset.
  *
  *  - `all`:     every per-route tool (v1_* ids) plus the free `catalogue` tool.
+ *  - `premium`: three gateway tools plus the six Counterparty-Check tools.
  *  - `default`: three gateway tools plus ten flagships. Every route stays
  *               reachable through `call_service`.
  */
@@ -239,7 +241,7 @@ export function buildToolList(
     return [...manifest.tools.map(toMcpTool), CATALOGUE_TOOL];
   }
   const flagships: Tool[] = [];
-  for (const f of FLAGSHIPS) {
+  for (const f of toolset === 'premium' ? PREMIUM : FLAGSHIPS) {
     const tool = resolveService(manifest, f.route);
     if (tool) flagships.push(toFlagshipTool(f, tool));
   }

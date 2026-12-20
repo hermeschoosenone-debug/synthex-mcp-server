@@ -121,6 +121,14 @@ function main(): void {
   }
   if (dr.errors + dr.warns > 0) failed = true; // warnings fail for the default set
 
+  const pr = lintSet('premium', true);
+  const prr = report('premium toolset (SYNTHX_TOOLSET=premium)', pr.tools, pr.findings);
+  if (pr.tools.length > 15) {
+    process.stdout.write(`  ERROR premium toolset has ${pr.tools.length} tools; the band is 3-15\n`);
+    failed = true;
+  }
+  if (prr.errors + prr.warns > 0) failed = true;
+
   const a = lintSet('all', false);
   const ar = report('full toolset (SYNTHX_TOOLSET=all)', a.tools, a.findings);
   if (ar.errors > 0) failed = true; // errors only for the full set

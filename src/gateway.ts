@@ -9,7 +9,7 @@
 
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import { composeDescription, priceLabel } from './describe.js';
-import { FLAGSHIPS } from './flagships.js';
+import { FLAGSHIPS, PREMIUM } from './flagships.js';
 import type { JsonSchema, ToolDefinition, ToolManifest } from './types.js';
 
 export const SEARCH_TOOL = 'search_services';
@@ -32,7 +32,7 @@ export function resolveService(
 ): ToolDefinition | undefined {
   const needle = id.trim();
   const lower = needle.toLowerCase();
-  const flagship = FLAGSHIPS.find((f) => f.name === needle);
+  const flagship = [...FLAGSHIPS, ...PREMIUM].find((f) => f.name === needle);
   for (const t of manifest.tools) {
     const route = `${t.endpoint.method} ${t.remotePath}`;
     if (
@@ -64,6 +64,8 @@ export interface ServiceHit {
   readonly score: number;
 }
 
+const HAND_WRITTEN = new Map([...FLAGSHIPS, ...PREMIUM].map((f) => [f.route, f] as const));
+
 /** Rank catalogue routes against a free-text need. */
 export function searchServices(
   manifest: ToolManifest,
@@ -77,8 +79,11 @@ export function searchServices(
   for (const t of manifest.tools) {
     const price = Number(t.pricing.amountUsd);
     if (maxPriceUsd !== undefined && price > maxPriceUsd) continue;
-    const nameToks = new Set(tokens(`${t.name} ${t.alias ?? ''} ${t.remotePath}`));
-    const textToks = new Set(tokens(t.blurb ?? t.description));
+    // A hand-written flagship/premium entry adds its verb_noun name, title and
+    // description, so a need like "sanctions" finds `screen_sanctions`.
+    const hand = HAND_WRITTEN.get(`${t.endpoint.method} ${t.remotePath}`);
+    const nameToks = new Set(tokens(`${t.name} ${t.alias ?? ''} ${t.remotePath} ${hand ? `${hand.name} ${hand.title}` : ''}`));
+    const textToks = new Set(tokens(`${t.blurb ?? t.description} ${hand ? hand.description : ''}`));
     let score = 0;
     for (const w of q) {
       if (nameToks.has(w)) score += 3;

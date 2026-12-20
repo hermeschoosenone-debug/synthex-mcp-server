@@ -4,8 +4,8 @@
     "hermeschoosenone-debug"
   ],
   "name": "synthex-mcp-server",
-  "version": "1.2.1",
-  "description": "MCP server for the Synthex Forge x402 paid service catalogue. A focused 13-tool default list (search_services, describe_service, call_service plus ten flagship tools) reaches all 194 paid routes: call_service pays for any route by id with x402 (USDC on Base mainnet) and returns the on-chain settlement transaction hash. Set SYNTHX_TOOLSET=all to list every per-route tool.",
+  "version": "1.3.0",
+  "description": "MCP server for the Synthex Forge x402 paid service catalogue. A focused 13-tool default list (search_services, describe_service, call_service plus ten flagship tools) reaches all 211 paid routes: call_service pays for any route by id with x402 (USDC on Base mainnet) and returns the on-chain settlement transaction hash. Set SYNTHX_TOOLSET=premium for the gateway plus six counterparty-check tools, or SYNTHX_TOOLSET=all to list every per-route tool.",
   "license": "MIT",
   "homepage": "https://synthexforge.com",
   "repository": {
@@ -28,7 +28,7 @@
   ],
   "pricing": {
     "paid": {
-      "toolCount": 194,
+      "toolCount": 211,
       "currency": "USD",
       "rail": "x402/base/usdc",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -58,7 +58,7 @@
     "environment": {
       "SYNTHX_PAYER_PRIVATE_KEY": "The payer private key for x402 payments. Read from the environment only; never logged, never written to disk.",
       "SYNTHX_ALLOW_LIVE_SPEND": "Set to 1 to permit real on-chain payment. Off by default.",
-      "SYNTHX_TOOLSET": "Set to `all` to list every per-route tool (194 paid + catalogue) instead of the 13-tool default."
+      "SYNTHX_TOOLSET": "Set to `all` to list every per-route tool (211 paid + catalogue) instead of the 13-tool default."
     }
   },
   "installations": {
