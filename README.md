@@ -85,11 +85,11 @@ That served **252 tools** (218 paid, 34 free) when measured on 2026-12-21 (`tool
 `x402.price_usd`, `x402.httpRoute` and `x402.payTo`.
 
 > Counts above are live-service measurements, not package constants. The package
-> itself ships **211 paid tools + 1 free tool** (212 total), regenerated from
+> itself ships **219 paid tools + 1 free tool** (220 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. `GET https://x402.synthexforge.com/v1/public/stats`
 > reported **219 paid and 160 free HTTP routes** on 2026-12-21, so the package
-> snapshot is **8** paid routes behind. Run `npm run generate:check` to see
+> snapshot is **0** paid routes behind. Run `npm run generate:check` to see
 > which routes differ.
 >
 > The live numbers in this README (flagship prices, tool counts, route counts)
@@ -332,7 +332,7 @@ Each gives evidence for a decision, never a safe or unsafe ruling.
 
 **Full list.** Set `SYNTHX_TOOLSET=all` to list:
 
-- **211 paid tools** — one per paid route, named `v1_*` as before (the verb_noun
+- **219 paid tools** — one per paid route, named `v1_*` as before (the verb_noun
   alias, e.g. `verify_email`, is also accepted when calling). Descriptions,
   parameter docs and annotations are generated from the live OpenAPI document
   and hosted surface by `npm run generate`, so they stay in template on every
@@ -432,9 +432,9 @@ Both also work from GitHub with
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-211
+219
 1
-212
+220
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
@@ -460,11 +460,11 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 $ npm run handshake
 HANDSHAKE_OK server=synthex-mcp-server version=1.3.0
 HANDSHAKE_OK capabilities.tools=yes
-HANDSHAKE_OK tool_count=212
+HANDSHAKE_OK tool_count=220
 HANDSHAKE_OK free_tool_present=true
 ```
 
-`tool_count` (212) equals `--count` (211 paid + 1 free) — the server serves
+`tool_count` (220) equals `--count` (219 paid + 1 free) — the server serves
 exactly the manifest it ships.
 
 ## Regenerating the tool list
