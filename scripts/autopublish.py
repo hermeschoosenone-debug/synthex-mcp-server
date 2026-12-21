@@ -284,9 +284,27 @@ def main() -> int:
         if state.get("paid_ok") == paid_key and time.time() - state.get("paid_at", 0) < 86400:
             log(f"payment test (b) already passed for {paid_key} within 24h; not paying again")
         else:
-            rc, dry = run(pay_args(method, route, body), stage=stage, timeout=180, check=False)
-            if rc != 0 or "DRY RUN OK" not in dry:
-                raise Fail(stage, f"pay_one dry run refused {method} {route}\n{dry[-1200:]}")
+            # The payer gate allows one paid call per route, so the first pick may be spent
+            # already. The dry run is free: walk the remaining affordable routes (new/changed
+            # first, then the canary) and pay the first one the gate accepts.
+            picks = [(method, route, body)]
+            for k in candidates:
+                tk = new_by[k]
+                picks.append((tk["endpoint"]["method"], tk["remotePath"], synth_body(tk)))
+            picks.append((CANARY["method"], CANARY["route"], CANARY["body"]))
+            refused, seen = [], set()
+            for m_, r_, b_ in picks:
+                if (m_, r_) in seen:
+                    continue
+                seen.add((m_, r_))
+                rc, dry = run(pay_args(m_, r_, b_), stage=stage, timeout=180, check=False)
+                if rc == 0 and "DRY RUN OK" in dry:
+                    method, route, body = m_, r_, b_
+                    break
+                refused.append(f"{m_} {r_}: {dry.strip().splitlines()[-1][:160] if dry.strip() else 'no output'}")
+            else:
+                raise Fail(stage, "pay_one dry run refused every affordable route (the gate allows one paid call "
+                                  "per route; an owner exception is needed):\n" + "\n".join(refused[:8]))
             if args.dry_run:
                 log(f"DRY RUN: would pay {method} {route} (pay_one dry run ok); stopping before payment")
                 return 0
