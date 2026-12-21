@@ -305,7 +305,7 @@ export const SLOTS: readonly Slot[] = [
   {
     id: 'top-10 table price',
     pattern: /^\| `(?<tool>\w+)` \| `(?<route>(?:GET|POST) \/[^`\s]+)` \| \$(?<usd>[\d.]+) \|/gmd,
-    min: 10,
+    min: 9,
     usdGroups: ['usd'],
     fixedGroups: ['tool', 'route'],
     expect: (g, { live }) => {

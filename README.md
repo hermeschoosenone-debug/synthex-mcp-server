@@ -69,7 +69,7 @@ service and run nothing locally:
 https://x402.synthexforge.com/mcp
 ```
 
-That endpoint serves the **gateway tools** (15 in total: 6 paid, 9 free; measured 2026-12-20) —
+That endpoint serves the **gateway tools** (15 in total: 6 paid, 9 free; measured 2026-12-21) —
 the short list: free health, discovery and preflight helpers such as
 `get_service_health` and `search_capabilities`, plus a few paid tools such as
 `web_read`, `verify_email` and `verify_mcp_uptime`.
@@ -80,16 +80,16 @@ For the **full catalogue**, use the `/mcp/all` variant:
 https://x402.synthexforge.com/mcp/all
 ```
 
-That served **241 tools** (211 paid, 30 free) when measured on 2026-12-20 (`tools/list` over
-`POST https://x402.synthexforge.com/mcp/all`); every one of the 241 carried
+That served **252 tools** (218 paid, 34 free) when measured on 2026-12-21 (`tools/list` over
+`POST https://x402.synthexforge.com/mcp/all`); every one of the 252 carried
 `x402.price_usd`, `x402.httpRoute` and `x402.payTo`.
 
 > Counts above are live-service measurements, not package constants. The package
 > itself ships **211 paid tools + 1 free tool** (212 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. `GET https://x402.synthexforge.com/v1/public/stats`
-> reported **211 paid and 160 free HTTP routes** on 2026-12-20, so the package
-> snapshot is **0** paid routes behind. Run `npm run generate:check` to see
+> reported **219 paid and 160 free HTTP routes** on 2026-12-21, so the package
+> snapshot is **8** paid routes behind. Run `npm run generate:check` to see
 > which routes differ.
 >
 > The live numbers in this README (flagship prices, tool counts, route counts)
@@ -145,7 +145,7 @@ yourself (see `GET /docs`).
 (`eip155:8453`) to `0x0c121d7857eaa264A3E7D883D1496658f6E74647`. The
 cheapest paid tool on the hosted `/mcp/all` endpoint costs **$0.001**; the first
 two calls below are `verify_email` at **$0.002** and `web_read` at **$0.002**
-(measured 2026-12-20 across all 241 `/mcp/all` tools). The price you pay is
+(measured 2026-12-21 across all 252 `/mcp/all` tools). The price you pay is
 always the amount in the live `402`, not a number printed here or in the
 package manifest. What costs nothing is the `catalogue` tool, `tools/list`, and the
 unpaid probes below: an unpaid request gets `HTTP 402` with a
@@ -341,7 +341,7 @@ Each gives evidence for a decision, never a safe or unsafe ruling.
   (`GET /.well-known/x402.json`) with no payment, so you can verify the server
   works without spending anything.
 
-### Top 10 tools
+### Top 9 tools
 
 Ranked by external x402 payment challenges per route in the origin request
 log (our own monitoring probes excluded), measured 2026-12-05. This ranks
@@ -356,7 +356,6 @@ demand, not sales. Prices are USDC on Base, per call.
 | `v1_score_issuer_score` | `POST /v1/score/issuer-score` | $0.75 | Score an issuer's legal and reporting standing, 0-100, from your own dated observations. |
 | `v1_score_conduct_score` | `POST /v1/score/conduct-score` | $0.75 | Score a counterparty's conduct record, 0-100, from your own dated observations. |
 | `v1_score_counterparty_score` | `POST /v1/score/counterparty-score` | $0.75 | Score an unknown counterparty before you deal with it, 0-100, from your own dated observations. |
-| `api_ebook_download` | `GET /api/ebook/download` | $29.00 | Download the full ebook 'x402 — The Agent Economy' (Facilitator Press / Synthex Forge): 121 pages, 12 chapters, 19 code blocks on building machine-native services agents pay for over x402. |
 | `v1_agent_reputation` | `POST /v1/agent-reputation` | $0.25 | Compute + sign a deterministic reputation composite ('Credit Bureau of the Agentic Economy') for an agent from its signed outcome events; required inputs: `agent`, `events`. |
 | `v1_signed_research` | `GET /v1/signed-research` | $0.035 | Generate a tamper-evident signed research brief on a requested topic (Ed25519 + SHA-256); required inputs: `topic`. |
 
