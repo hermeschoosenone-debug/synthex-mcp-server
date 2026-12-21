@@ -1,19 +1,4 @@
 {
-  "GET /api/ebook/download": {
-    "name": "api_ebook_download",
-    "title": "Api Ebook Download",
-    "description": "The full 121-page book 'x402 — The Agent Economy' — the definitive account of building machine-native services agents pay for, in one file. Stream the full 121-page PDF on settlement. Returns `content`, `content_type`, `filename`. Costs $29 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
-    "inputSchema": {
-      "type": "object",
-      "properties": {}
-    },
-    "annotations": {
-      "destructiveHint": false,
-      "idempotentHint": true,
-      "openWorldHint": false,
-      "readOnlyHint": true
-    }
-  },
   "GET /v1/agent/treasury/report": {
     "name": "report_treasury_spend",
     "title": "Report Treasury Spend",
@@ -190,6 +175,26 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/econ/series": {
+    "name": "econ_series_card",
+    "title": "Econ Series Card",
+    "description": "Latest US macro print (CPI, jobs, GDP, fed funds, Treasury yields) from the agency, with change vs prior and year ago. Use it when an agent needs the newest print; e.g. UNRATE 4.0% for 2026-11 (-0.1 pp on the prior print), next release 2027-01-08. No charge if the agency cannot be read. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "type": "string",
+          "description": "The time series the operation reads."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/jobs/openings": {
     "name": "job_openings",
     "title": "Job Openings",
@@ -204,6 +209,26 @@
         "ats": {
           "type": "string",
           "description": "The ats this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/link/check": {
+    "name": "link_check",
+    "title": "Link Check",
+    "description": "Before your agent opens a link, signs or pays: is the domain on the phishing and drainer lists we record daily, does it look like a well-known wallet or exchange domain, how old is it and where does it really redirect; e.g. app.uniswap.org (uniswap.org) -- registered 2018-03-02 -- live 200 after 0 redirect(s) -- 0 flag(s); input: `url`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "The URL to fetch, verify or route to."
         }
       }
     },
@@ -268,6 +293,34 @@
         "domain": {
           "type": "string",
           "description": "The domain this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/package/check": {
+    "name": "package_check",
+    "title": "Package Check",
+    "description": "Before your agent installs an npm or PyPI package: does it exist, known vulnerabilities in that version, install-time code, look-alike names of popular packages, and new publishers since we first saw it; e.g. npm:fixture-http-client@2.3.1 -- first published 2021-03-01, 2 versions, popular rank 6 -- 0 known vuln(s) -- 0 flag(s); input: `ecosystem`, `name`, optional. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ecosystem": {
+          "type": "string",
+          "description": "The ecosystem this operation operates on. See the schema for its type and whether it is required."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name this operation operates on. See the schema for its type and whether it is required."
+        },
+        "version": {
+          "type": "string",
+          "description": "The version this operation operates on. See the schema for its type and whether it is required."
         }
       }
     },
@@ -495,10 +548,94 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/stablecoin/depeg-check": {
+    "name": "stablecoin_depeg_check",
+    "title": "Stablecoin Depeg Check",
+    "description": "Is a US-dollar stablecoin holding its $1 peg: DeFiLlama price vs $1 with a stable/watch/depegged label and thresholds, supply by chain and the issuer's latest reserve report date; use before you accept or pay in a stablecoin; returns e.g. label=stable price=0.9998 deviation_pct=-0.0231 attestation=2026-10-31; no charge if DeFiLlama cannot be read; input: `symbol`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "description": "The symbol this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/stablecoin/freeze-check": {
+    "name": "stablecoin_freeze_check",
+    "title": "Stablecoin Freeze Check",
+    "description": "Check whether an EVM address is frozen by Circle USDC (Base, Ethereum) or Tether USDT (Ethereum), or on OFAC; use before you send or take stablecoins; returns e.g. frozen_usdc_base=true frozen_usdc_ethereum=true frozen_usdt_ethereum=true ofac_match=true; no charge if a read fails; input: `address`. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/token/pretrade": {
     "name": "token_pretrade_check",
     "title": "Token Pretrade Check",
     "description": "Before you buy a token on Base: contract powers, liquidity, holder concentration, and its owner, deployer and top holders screened against OFAC, in one call; e.g. FIX (0x1111111111111111111111111111111111111111) -- 4210 holders, 97d old, $0.0412 -- pool found -- 0 flag(s); input: `address`. Returns `address`, `chain`, `charged`, `code`, `detail` and 16 more fields. Costs $0.02 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/token/verdict": {
+    "name": "token_pretrade_verdict",
+    "title": "Token Pretrade Verdict",
+    "description": "Should I buy this token now? A go | caution | avoid verdict on Base, Ethereum or Solana. Returns e.g. verdict go, price $0.002577, 24h +2.72%, liquidity $227,120.78, top-10 holders 29.91%, mint power none. You are only charged when the call succeeds. Required input: `address`. Returns `abi`, `active`, `address`, `admin`, `as_of_block` and 95 more fields. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address this operation operates on. See the schema for its type and whether it is required."
+        },
+        "chain": {
+          "type": "string",
+          "description": "The chain this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/wallet/approvals": {
+    "name": "wallet_approvals_check",
+    "title": "Wallet Approvals Check",
+    "description": "Which contracts and addresses can still move a Base wallet's tokens: every open allowance, NFT operator and Permit2 approval at its current on-chain value, spenders on drainer or sanctions lists, what each could move now, and the revoke transaction; e.g. 0x0c121d7857eaa264a3e7d883d1496658f6e74647 -- 2 open approval(s) -- $12.50 movable -- 2 flag(s): 1 unlimited. Costs $0.02 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -9928,6 +10065,51 @@
       "readOnlyHint": true
     }
   },
+  "POST /v1/x402/tool-finder": {
+    "name": "x402_tool_finder",
+    "title": "X402 Tool Finder",
+    "description": "Given a job in plain words (e.g. 'current funding rate for ETH perps'), return up to 5 paid x402 endpoints that do it, ranked by repeat buyers over 30 days, with price, networks, uptime and our probe verdict on whether each delivers after payment. Use it before paying an x402 endpoint you have not used. Returns `results`, `catalogue_as_of`, `method`, `limitations`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 3,
+          "title": "Task",
+          "description": "What the agent needs done, in plain words, 3 to 300 characters.",
+          "examples": [
+            "current funding rate for ETH perps"
+          ]
+        },
+        "max_price_usd": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 16
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Price Usd",
+          "description": "Optional price ceiling per call as a decimal string, e.g. \"0.01\".",
+          "examples": [
+            "0.01"
+          ]
+        }
+      },
+      "required": [
+        "task"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /health": {
     "name": "get_service_health",
     "title": "Get Service Health",
@@ -10936,7 +11118,7 @@
   "POST /v1/discover": {
     "name": "discover_capabilities",
     "title": "Discover Capabilities",
-    "description": "Give a task in plain English and get the services that can perform it: their price, their input and output schemas, what they cost, which are essential and which optional, and what NO service provides. It invokes none.",
+    "description": "Give a task in plain English and get the services that can perform it: their price, their input and output schemas, what they cost, which are essential and which optional, and what NO service provides. It invokes none. Free: no payment; read-only; synchronous.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -10979,7 +11161,7 @@
   "POST /v1/preflight-plan": {
     "name": "plan_preflight",
     "title": "Plan Preflight",
-    "description": "Turn a task into an executable plan before you spend anything: the steps in the order they should run, what each step costs, what would fail, and every field you have to supply first. It never invokes anything.",
+    "description": "Turn a task into an executable plan before you spend anything: the steps in the order they should run, what each step costs, what would fail, and every field you have to supply first. It never invokes anything. Free: no payment; read-only; synchronous.",
     "inputSchema": {
       "type": "object",
       "properties": {
