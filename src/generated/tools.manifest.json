@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-22T13:34:19.294Z",
+  "generatedAt": "2026-12-22T23:17:24.753Z",
   "source": "https://x402.synthexforge.com/openapi.json",
   "sourceVersion": "2.0.0",
-  "paidToolCount": 231,
+  "paidToolCount": 260,
   "freeToolCount": 1,
   "tools": [
     {
@@ -4332,6 +4332,318 @@
       }
     },
     {
+      "name": "v1_climate_weather_alerts_ca",
+      "description": "Active ECCC weather warnings, watches and advisories at one point in Canada; use it before routing freight or field work, not for forecasts; returns e.g. 45.2,-77.63: alert_count=1 highest_severity=statement; cached 5 min; no charge if the publisher fails (ECCC); input: `lat`, `lon`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "description": "Latitude in decimal degrees (WGS84), e.g. 43.65 (Toronto).",
+            "examples": [
+              45.2
+            ]
+          },
+          "lon": {
+            "type": "number",
+            "description": "Longitude in decimal degrees (WGS84), e.g. -79.38 (Toronto); negative is west.",
+            "examples": [
+              -77.63
+            ]
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/climate/weather-alerts/ca",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "lat",
+          "lon"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "weather_alerts_ca_v1_climate_weather_alerts_ca_get",
+      "remotePath": "/v1/climate/weather-alerts/ca",
+      "alias": "weather_alerts_ca",
+      "title": "Weather Alerts Ca",
+      "blurb": "Return the weather alerts ca. Active ECCC weather warnings, watches and advisories at one point in Canada; use it before routing freight or field work, not for forecasts; returns e.g. 45.2,-77.63: alert_count=1 highest_severity=statement; cached 5 min; no charge if the publisher fails (ECCC).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "alert_count",
+        "alerts",
+        "area",
+        "as_of",
+        "cached"
+      ],
+      "outputMore": 12
+    },
+    {
+      "name": "v1_climate_weather_alerts_de",
+      "description": "Active DWD weather warnings at one point in Germany, in German as published; use it before routing freight or field work, not for forecasts; returns e.g. 54.16,9: alert_count=2 highest_severity=Minor; cached 5 min; no charge if the publisher fails (DWD); input: `lat`, `lon`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "description": "Latitude in decimal degrees (WGS84), e.g. 52.52 (Berlin).",
+            "examples": [
+              54.16
+            ]
+          },
+          "lon": {
+            "type": "number",
+            "description": "Longitude in decimal degrees (WGS84), e.g. 13.405 (Berlin); negative is west.",
+            "examples": [
+              9
+            ]
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/climate/weather-alerts/de",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "lat",
+          "lon"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "weather_alerts_de_v1_climate_weather_alerts_de_get",
+      "remotePath": "/v1/climate/weather-alerts/de",
+      "alias": "weather_alerts_de",
+      "title": "Weather Alerts De",
+      "blurb": "Return the weather alerts de. Active DWD weather warnings at one point in Germany, in German as published; use it before routing freight or field work, not for forecasts; returns e.g. 54.16,9: alert_count=2 highest_severity=Minor; cached 5 min; no charge if the publisher fails (DWD).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "alert_count",
+        "alerts",
+        "area",
+        "as_of",
+        "cached"
+      ],
+      "outputMore": 12
+    },
+    {
+      "name": "v1_climate_weather_alerts_fi",
+      "description": "Active FMI weather warnings at one point in Finland or its seas; use it before routing freight or field work, not for forecasts; returns e.g. 62.8,29.92: alert_count=3 highest_severity=Moderate; cached 5 min; no charge if the publisher fails (FMI); input: `lat`, `lon`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "description": "Latitude in decimal degrees (WGS84), e.g. 60.17 (Helsinki).",
+            "examples": [
+              62.8
+            ]
+          },
+          "lon": {
+            "type": "number",
+            "description": "Longitude in decimal degrees (WGS84), e.g. 24.94 (Helsinki); negative is west.",
+            "examples": [
+              29.92
+            ]
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/climate/weather-alerts/fi",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "lat",
+          "lon"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "weather_alerts_fi_v1_climate_weather_alerts_fi_get",
+      "remotePath": "/v1/climate/weather-alerts/fi",
+      "alias": "weather_alerts_fi",
+      "title": "Weather Alerts Fi",
+      "blurb": "Return the weather alerts fi. Active FMI weather warnings at one point in Finland or its seas; use it before routing freight or field work, not for forecasts; returns e.g. 62.8,29.92: alert_count=3 highest_severity=Moderate; cached 5 min; no charge if the publisher fails (FMI).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "alert_count",
+        "alerts",
+        "area",
+        "as_of",
+        "cached"
+      ],
+      "outputMore": 12
+    },
+    {
+      "name": "v1_climate_weather_alerts_no",
+      "description": "Active MET Norway weather warnings at one point in Norway or its seas; use it before routing freight or field work, not for forecasts; returns e.g. 61.67,4.74: alert_count=1 highest_severity=Moderate; cached 5 min; no charge if the publisher fails (MET Norway); input: `lat`, `lon`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "description": "Latitude in decimal degrees (WGS84), e.g. 60.39 (Bergen).",
+            "examples": [
+              61.67
+            ]
+          },
+          "lon": {
+            "type": "number",
+            "description": "Longitude in decimal degrees (WGS84), e.g. 5.32 (Bergen); negative is west.",
+            "examples": [
+              4.74
+            ]
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/climate/weather-alerts/no",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "lat",
+          "lon"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "weather_alerts_no_v1_climate_weather_alerts_no_get",
+      "remotePath": "/v1/climate/weather-alerts/no",
+      "alias": "weather_alerts_no",
+      "title": "Weather Alerts No",
+      "blurb": "Return the weather alerts no. Active MET Norway weather warnings at one point in Norway or its seas; use it before routing freight or field work, not for forecasts; returns e.g. 61.67,4.74: alert_count=1 highest_severity=Moderate; cached 5 min; no charge if the publisher fails (MET Norway).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "alert_count",
+        "alerts",
+        "area",
+        "as_of",
+        "cached"
+      ],
+      "outputMore": 12
+    },
+    {
       "name": "v1_commerce_deliverable_acceptance",
       "description": "Checks every requirement on four dimensions — presence, integrity (digest), size and format — and returns accept | reject | accept_with_notes with a per-requirement row — use it to answer: is the delivered artifact set the deliverable?",
       "inputSchema": {
@@ -4874,6 +5186,144 @@
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_company_register_ca",
+      "description": "Look up a Canadian federal corporation by 7-digit number in the Corporations Canada register to confirm it exists and if it is active or dissolved; returns e.g. DISPLÉTECH CORP., status Active; cached 6 h; no charge if not found or the register fails; input: `corporation_number`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "corporation_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Corporations Canada corporation number, 7 digits, e.g. 2000016 Optional.",
+            "examples": [
+              "2000016"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/company/register/ca",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "corporation_number"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "company_register_ca_v1_company_register_ca_get",
+      "remotePath": "/v1/company/register/ca",
+      "alias": "company_register_ca",
+      "title": "Company Register Ca",
+      "blurb": "Return the company register ca. Look up a Canadian federal corporation by 7-digit number in the Corporations Canada register to confirm it exists and if it is active or dissolved; returns e.g. DISPLÉTECH CORP., status Active; cached 6 h; no charge if not found or the register fails.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "address",
+        "as_of",
+        "cached",
+        "country",
+        "legal_form"
+      ],
+      "outputMore": 9
+    },
+    {
+      "name": "v1_company_register_lv",
+      "description": "Look up a Latvian company by 11-digit registration number in the Register of Enterprises open data to confirm it exists and if it is terminated; returns e.g. Akciju sabiedrība \"Latvenergo\", status terminated=null; closed=; cached 6 h; no charge if not found or the register fails; input: `regcode`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "regcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Latvian registration number, exactly 11 digits, e.g. 40003032949 Optional.",
+            "examples": [
+              "40003032949"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/company/register/lv",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "regcode"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "company_register_lv_v1_company_register_lv_get",
+      "remotePath": "/v1/company/register/lv",
+      "alias": "company_register_lv",
+      "title": "Company Register Lv",
+      "blurb": "Return the company register lv. Look up a Latvian company by 11-digit registration number in the Register of Enterprises open data to confirm it exists and if it is terminated; returns e.g. Akciju sabiedrība \"Latvenergo\", status terminated=null; closed=; cached 6 h; no charge if not found or the register fails.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },
@@ -7308,6 +7758,509 @@
       }
     },
     {
+      "name": "v1_econ_series_abs",
+      "description": "Latest Australia macro print and the prior value from the Australian Bureau of Statistics; use it for labour force, CPI, GDP or retail trade; returns e.g. LF,1.0.0/M13.3.1599.20.AUS.M 2026-11 4.83083193 PCT (prior 2026-10 4.86222005); cached 1 h; not charged on failure; input: `series`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ABS SDMX series as DATAFLOW,VERSION/KEY, e.g. LF,1.0.0/M13.3.1599.20.AUS.M (unemployment rate, seasonally adjusted) or CPI,2.0.0/1.10001.10.50.Q (CPI, all groups, Australia). Optional.",
+            "examples": [
+              "LF,1.0.0/M13.3.1599.20.AUS.M"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/series/abs",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "series"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.001",
+        "currency": "USD",
+        "amountAtomic": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_series_abs_v1_econ_series_abs_get",
+      "remotePath": "/v1/econ/series/abs",
+      "alias": "econ_series_abs",
+      "title": "Econ Series Abs",
+      "blurb": "Return the econ series abs. Latest Australia macro print and the prior value from the Australian Bureau of Statistics; use it for labour force, CPI, GDP or retail trade; returns e.g. LF,1.0.0/M13.3.1599.20.AUS.M 2026-11 4.83083193 PCT (prior 2026-10 4.86222005); cached 1 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "area",
+        "as_of",
+        "cached",
+        "derived",
+        "limitations"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_econ_series_bundesbank",
+      "description": "Latest Germany macro print and the prior value from the Deutsche Bundesbank; use it for Bund yields, bank rates or German prices; returns e.g. BBEX3.D.USD.EUR.BB.AC.000 2026-12-21 1.0707 USD (prior 2026-12-18 1.0704); cached 1 h; not charged on failure; input: `series_key`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Bundesbank series key as FLOW.KEY, e.g. BBEX3.D.USD.EUR.BB.AC.000 (euro reference rate in USD) or BBSIS.M.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A (10-year Bund yield, monthly). Optional.",
+            "examples": [
+              "BBEX3.D.USD.EUR.BB.AC.000"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/series/bundesbank",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "series_key"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.001",
+        "currency": "USD",
+        "amountAtomic": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_series_bundesbank_v1_econ_series_bundesbank_get",
+      "remotePath": "/v1/econ/series/bundesbank",
+      "alias": "econ_series_bundesbank",
+      "title": "Econ Series Bundesbank",
+      "blurb": "Return the econ series bundesbank. Latest Germany macro print and the prior value from the Deutsche Bundesbank; use it for Bund yields, bank rates or German prices; returns e.g. BBEX3.D.USD.EUR.BB.AC.000 2026-12-21 1.0707 USD (prior 2026-12-18 1.0704); cached 1 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "area",
+        "as_of",
+        "cached",
+        "derived",
+        "limitations"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_econ_series_ecb",
+      "description": "Latest euro area macro print and the prior value from the European Central Bank; use it for ECB policy rates, the euro short-term rate or HICP; returns e.g. FM.B.U2.EUR.4F.KR.MRR_FR.LEV 2026-12-23 2.9 PCPA (prior 2026-09-16 2.65); cached 1 h; not charged on failure; input: `series_key`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ECB SDMX series key as DATAFLOW.KEY, e.g. FM.B.U2.EUR.4F.KR.MRR_FR.LEV (main refinancing rate) or EST.B.EU000A2X2A25.WT (euro short-term rate). Optional.",
+            "examples": [
+              "FM.B.U2.EUR.4F.KR.MRR_FR.LEV"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/series/ecb",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "series_key"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.001",
+        "currency": "USD",
+        "amountAtomic": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_series_ecb_v1_econ_series_ecb_get",
+      "remotePath": "/v1/econ/series/ecb",
+      "alias": "econ_series_ecb",
+      "title": "Econ Series Ecb",
+      "blurb": "Return the econ series ecb. Latest euro area macro print and the prior value from the European Central Bank; use it for ECB policy rates, the euro short-term rate or HICP; returns e.g. FM.B.U2.EUR.4F.KR.MRR_FR.LEV 2026-12-23 2.9 PCPA (prior 2026-09-16 2.65); cached 1 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "area",
+        "as_of",
+        "cached",
+        "derived",
+        "limitations"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_econ_series_eurostat",
+      "description": "Latest EU state or EU aggregate macro print and the prior value from Eurostat; use it for HICP, unemployment or GDP; returns e.g. prc_hicp_minr?geo=DE&coicop18=TOTAL&unit=RCH_A 2026-11 2.7 Annual rate of change (prior 2026-10 2.9); cached 1 h; not charged on failure; input: `series`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Eurostat dataset code with one value per dimension as DATASET?dim=VALUE&dim=VALUE, URL-encoded as one query value, e.g. prc_hicp_minr?geo=DE&coicop18=TOTAL&unit=RCH_A (Germany HICP annual rate) or une_rt_m?geo=FR&age=TOTAL&sex=T&s_adj=SA&unit=PC_ACT. Optional.",
+            "examples": [
+              "prc_hicp_minr?geo=DE&coicop18=TOTAL&unit=RCH_A"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/series/eurostat",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "series"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.001",
+        "currency": "USD",
+        "amountAtomic": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_series_eurostat_v1_econ_series_eurostat_get",
+      "remotePath": "/v1/econ/series/eurostat",
+      "alias": "econ_series_eurostat",
+      "title": "Econ Series Eurostat",
+      "blurb": "Return the econ series eurostat. Latest EU state or EU aggregate macro print and the prior value from Eurostat; use it for HICP, unemployment or GDP; returns e.g. prc_hicp_minr?geo=DE&coicop18=TOTAL&unit=RCH_A 2026-11 2.7 Annual rate of change (prior 2026-10 2.9); cached 1 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "area",
+        "as_of",
+        "cached",
+        "derived",
+        "limitations"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_econ_series_ons",
+      "description": "Latest United Kingdom macro print and the prior value from the ONS; use it for CPI, unemployment, GDP or retail sales; returns e.g. d7g7/mm23 2026 NOV 3.6 % (prior 2026 OCT 3.6); cached 1 h; not charged on failure; input: `series`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ONS time-series id as CDID/DATASET, e.g. d7g7/mm23 (CPI annual rate) or mgsx/lms (unemployment rate). Optional.",
+            "examples": [
+              "d7g7/mm23"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/series/ons",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "series"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.001",
+        "currency": "USD",
+        "amountAtomic": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_series_ons_v1_econ_series_ons_get",
+      "remotePath": "/v1/econ/series/ons",
+      "alias": "econ_series_ons",
+      "title": "Econ Series Ons",
+      "blurb": "Return the econ series ons. Latest United Kingdom macro print and the prior value from the ONS; use it for CPI, unemployment, GDP or retail sales; returns e.g. d7g7/mm23 2026 NOV 3.6 % (prior 2026 OCT 3.6); cached 1 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "area",
+        "as_of",
+        "cached",
+        "derived",
+        "limitations"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_econ_series_statcan",
+      "description": "Latest Canada macro print and the prior value from Statistics Canada; use it for CPI, labour force, GDP or retail trade; returns e.g. 41690973 2026-11-01 169.3 2002=100 (prior 2026-10-01 170.4); cached 1 h; not charged on failure; input: `vector_id`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vector_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Statistics Canada vector id, e.g. 41690973 (CPI all-items, Canada) or v2062815 (unemployment rate). Optional.",
+            "examples": [
+              "41690973"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/series/statcan",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "vector_id"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.001",
+        "currency": "USD",
+        "amountAtomic": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_series_statcan_v1_econ_series_statcan_get",
+      "remotePath": "/v1/econ/series/statcan",
+      "alias": "econ_series_statcan",
+      "title": "Econ Series Statcan",
+      "blurb": "Return the econ series statcan. Latest Canada macro print and the prior value from Statistics Canada; use it for CPI, labour force, GDP or retail trade; returns e.g. 41690973 2026-11-01 169.3 2002=100 (prior 2026-10-01 170.4); cached 1 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "area",
+        "as_of",
+        "cached",
+        "derived",
+        "limitations"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_econ_series_worldbank",
+      "description": "Latest annual macro print and the prior value for 217 economies from the World Bank; use it for GDP growth, inflation or debt where no national API exists; returns e.g. BRA/NY.GDP.MKTP.KD.ZG 2025 2.2857464902475 % (prior 2024 3.41931516501906); cached 1 h; not charged on failure; input: `series`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO3 country and WDI indicator as ISO3/INDICATOR, e.g. BRA/NY.GDP.MKTP.KD.ZG (Brazil GDP growth) or IND/FP.CPI.TOTL.ZG. Optional.",
+            "examples": [
+              "BRA/NY.GDP.MKTP.KD.ZG"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/series/worldbank",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "series"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.001",
+        "currency": "USD",
+        "amountAtomic": "1000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_series_worldbank_v1_econ_series_worldbank_get",
+      "remotePath": "/v1/econ/series/worldbank",
+      "alias": "econ_series_worldbank",
+      "title": "Econ Series Worldbank",
+      "blurb": "Return the econ series worldbank. Latest annual macro print and the prior value for 217 economies from the World Bank; use it for GDP growth, inflation or debt where no national API exists; returns e.g. BRA/NY.GDP.MKTP.KD.ZG 2025 2.2857464902475 % (prior 2024 3.41931516501906); cached 1 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "v1_edge_prior",
       "description": "Includes the failures: public quant libraries sell what worked; nobody publishes negative results with sample sizes — use it to answer: the prior-test registry, has this been tested before, and what was the result?",
       "inputSchema": {
@@ -7795,6 +8748,71 @@
       "alias": "grid_carbon_dk",
       "title": "Grid Carbon Dk",
       "blurb": "Return the grid carbon dk. Denmark's grid carbon intensity in gCO2/kWh (DK1, DK2, national) and generation mix from Energinet; use it when scheduling compute or EV charging in Denmark; returns e.g. intensity_gco2_kwh 127.7, offshore_wind 0.3567; cached 5 min; no charge if the source fails or is stale; input: optional `at`.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_energy_grid_carbon_fr",
+      "description": "France's electricity carbon intensity in gCO2/kWh and generation mix by fuel from RTE eCO2mix via ODRE; use it when scheduling compute or EV charging in France, not for other countries; returns e.g. as_of 2026-12-22T05:30:00Z: nuclear 0.7131, wind 0.1476, hydro 0.0888, intensity_gco2_kwh 23; cached 15 min; no charge if ODRE fails or is stale; input: optional `at`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional UTC moment in ISO 8601, e.g. 2026-12-21T14:00:00Z; omit for the latest published interval.",
+            "examples": [
+              "2026-12-22T05:40:00Z"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/energy/grid-carbon/fr",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "at"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "grid_carbon_fr_v1_energy_grid_carbon_fr_get",
+      "remotePath": "/v1/energy/grid-carbon/fr",
+      "alias": "grid_carbon_fr",
+      "title": "Grid Carbon Fr",
+      "blurb": "Return the grid carbon fr. France's electricity carbon intensity in gCO2/kWh and generation mix by fuel from RTE eCO2mix via ODRE; use it when scheduling compute or EV charging in France, not for other countries; returns e.g. as_of 2026-12-22T05:30:00Z: nuclear 0.7131, wind 0.1476, hydro 0.0888, intensity_gco2_kwh 23; cached 15 min; no charge if ODRE fails or is stale; input: optional `at`.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -9087,6 +10105,189 @@
       "alias": "drug_safety_brief",
       "title": "Drug Safety Brief",
       "blurb": "Return the drug safety brief. FDA safety record for one drug from openFDA: adverse event reports, serious share, top reactions, label warnings and boxed warning; use before a pharmacovigilance review, not for dosing; returns e.g. metformin: adverse_event_reports=360956 serious_share=0.6884 top reaction DIARRHOEA, boxed warning yes; cached 24 h; not medical advice; no charge if openFDA fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_health_drug_safety_ca",
+      "description": "Canadian drug product record (Health Canada DPD): DIN, company, marketing status, schedule; returns e.g. 6 of 6 records, as_of 2026-09-22: DIN 02471477 OZEMPIC, Dormant, schedule PRESCRIPTION, SCHEDULE D; cached 24 h; not medical advice; no charge if Health Canada fails or no match; input: `drug`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "drug": {
+            "type": "string",
+            "description": "Brand or active-substance name, e.g. ozempic or tylenol (Health Canada matches the brand name as a substring).",
+            "examples": [
+              "ozempic"
+            ]
+          }
+        },
+        "required": [
+          "drug"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/health/drug-safety/ca",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "drug"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.01",
+        "currency": "USD",
+        "amountAtomic": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "drug_safety_ca_v1_health_drug_safety_ca_get",
+      "remotePath": "/v1/health/drug-safety/ca",
+      "alias": "drug_safety_ca",
+      "title": "Drug Safety Ca",
+      "blurb": "Return the drug safety ca. Canadian drug product record (Health Canada DPD): DIN, company, marketing status, schedule; returns e.g. 6 of 6 records, as_of 2026-09-22: DIN 02471477 OZEMPIC, Dormant, schedule PRESCRIPTION, SCHEDULE D; cached 24 h; not medical advice; no charge if Health Canada fails or no match.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_health_drug_safety_eu",
+      "description": "EU central authorisation record (EMA): status, additional-monitoring flag, holder, ATC code; returns e.g. 16 of 16 records, as_of 2026-12-22T18:06:32Z: Absimky EMEA/H/C/006585, Withdrawn, additional monitoring Yes; cached 24 h; not medical advice; no charge if EMA fails or no match; input: `drug`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "drug": {
+            "type": "string",
+            "description": "Medicine or active-substance name, e.g. ustekinumab or Ozempic.",
+            "examples": [
+              "ustekinumab"
+            ]
+          }
+        },
+        "required": [
+          "drug"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/health/drug-safety/eu",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "drug"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.01",
+        "currency": "USD",
+        "amountAtomic": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "drug_safety_eu_v1_health_drug_safety_eu_get",
+      "remotePath": "/v1/health/drug-safety/eu",
+      "alias": "drug_safety_eu",
+      "title": "Drug Safety Eu",
+      "blurb": "Return the drug safety eu. EU central authorisation record (EMA): status, additional-monitoring flag, holder, ATC code; returns e.g. 16 of 16 records, as_of 2026-12-22T18:06:32Z: Absimky EMEA/H/C/006585, Withdrawn, additional monitoring Yes; cached 24 h; not medical advice; no charge if EMA fails or no match.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_health_drug_safety_fr",
+      "description": "French medicine record + ANSM notices; returns e.g. 20 of 31 records, as_of 2026-11-30: CIS 64793681 DOLIPRANE 100 mg, poudre pour solution buvable en sachet-dose, Non commercialisée, surveillance renforcée Non; cached 24 h; not medical advice; no charge if BDPM fails or no match; input: `drug`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "drug": {
+            "type": "string",
+            "description": "Medicine or active-substance name, e.g. doliprane or paracétamol (accents optional).",
+            "examples": [
+              "doliprane"
+            ]
+          }
+        },
+        "required": [
+          "drug"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/health/drug-safety/fr",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "drug"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.01",
+        "currency": "USD",
+        "amountAtomic": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "drug_safety_fr_v1_health_drug_safety_fr_get",
+      "remotePath": "/v1/health/drug-safety/fr",
+      "alias": "drug_safety_fr",
+      "title": "Drug Safety Fr",
+      "blurb": "Return the drug safety fr. French medicine record + ANSM notices; returns e.g. 20 of 31 records, as_of 2026-11-30: CIS 64793681 DOLIPRANE 100 mg, poudre pour solution buvable en sachet-dose, Non commercialisée, surveillance renforcée Non; cached 24 h; not medical advice; no charge if BDPM fails or no match.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -15814,6 +17015,486 @@
       "outputMore": 24
     },
     {
+      "name": "v1_recalls_food_gb",
+      "description": "UK FSA food recall and allergy alerts by product, with batch details; returns e.g. 20 of 20 notices, as_of 2026-12-22; Facts on record, not advice; no charge if FSA fails; inputs: `product`, `since`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "Product name, brand or keyword, 2-80 characters, matched as free text, e.g. peanut butter.",
+            "examples": [
+              "peanut"
+            ]
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional earliest recall date, format YYYY-MM-DD, e.g. 2025-01-01."
+          }
+        },
+        "required": [
+          "product"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/recalls/food/gb",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "product",
+          "since"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "recalls_gb_fsa_food_v1_recalls_food_gb_get",
+      "remotePath": "/v1/recalls/food/gb",
+      "alias": "recalls_gb_fsa_food",
+      "title": "Recalls Gb Fsa Food",
+      "blurb": "Return the recalls gb fsa food. UK FSA food recall and allergy alerts by product, with batch details; returns e.g. 20 of 20 notices, as_of 2026-12-22; Facts on record, not advice; no charge if FSA fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "cached",
+        "cost",
+        "count",
+        "found"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_recalls_products_ca",
+      "description": "Canada recall and safety alert notices (Health Canada, CFIA, Transport Canada) by product; returns e.g. 20 of 102 notices, as_of 2026-12-21; Facts on record, not advice; no charge if the Canada file fails; inputs: `product`, `since`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "Product name, brand or keyword, 2-80 characters, matched as free text, e.g. crib.",
+            "examples": [
+              "crib"
+            ]
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional earliest recall date, format YYYY-MM-DD, e.g. 2025-01-01."
+          }
+        },
+        "required": [
+          "product"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/recalls/products/ca",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "product",
+          "since"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "recalls_ca_health_canada_v1_recalls_products_ca_get",
+      "remotePath": "/v1/recalls/products/ca",
+      "alias": "recalls_ca_health_canada",
+      "title": "Recalls Ca Health Canada",
+      "blurb": "Return the recalls ca health canada. Canada recall and safety alert notices (Health Canada, CFIA, Transport Canada) by product; returns e.g. 20 of 102 notices, as_of 2026-12-21; Facts on record, not advice; no charge if the Canada file fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "cached",
+        "cost",
+        "count",
+        "found"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_recalls_products_fr",
+      "description": "France RappelConso recall notices by product, brand or GTIN; returns e.g. 20 of 34 notices, as_of 2026-12-22; Facts on record, not advice; no charge if RappelConso fails; inputs: `product`, `since`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "Product name, brand or GTIN/EAN barcode (8-14 digits), e.g. 3273120020025 or celnat.",
+            "examples": [
+              "celnat"
+            ]
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional earliest recall date, format YYYY-MM-DD, e.g. 2025-01-01."
+          }
+        },
+        "required": [
+          "product"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/recalls/products/fr",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "product",
+          "since"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "recalls_fr_rappelconso_v1_recalls_products_fr_get",
+      "remotePath": "/v1/recalls/products/fr",
+      "alias": "recalls_fr_rappelconso",
+      "title": "Recalls Fr Rappelconso",
+      "blurb": "Return the recalls fr rappelconso. France RappelConso recall notices by product, brand or GTIN; returns e.g. 20 of 34 notices, as_of 2026-12-22; Facts on record, not advice; no charge if RappelConso fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "cached",
+        "cost",
+        "count",
+        "found"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_recalls_products_gb",
+      "description": "UK OPSS product safety alerts and recalls by product; returns e.g. 9 of 9 notices, as_of 2026-12-22; Facts on record, not advice; no charge if GOV.UK fails; inputs: `product`, `since`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "description": "Product name, brand or keyword, 2-80 characters, matched as free text, e.g. kettle.",
+            "examples": [
+              "kettle"
+            ]
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional earliest recall date, format YYYY-MM-DD, e.g. 2025-01-01."
+          }
+        },
+        "required": [
+          "product"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/recalls/products/gb",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "product",
+          "since"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "recalls_gb_opss_v1_recalls_products_gb_get",
+      "remotePath": "/v1/recalls/products/gb",
+      "alias": "recalls_gb_opss",
+      "title": "Recalls Gb Opss",
+      "blurb": "Return the recalls gb opss. UK OPSS product safety alerts and recalls by product; returns e.g. 9 of 9 notices, as_of 2026-12-22; Facts on record, not advice; no charge if GOV.UK fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "cached",
+        "cost",
+        "count",
+        "found"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_recalls_vehicles_ca",
+      "description": "Canada vehicle safety recalls (Transport Canada) for one make, model and year; returns e.g. 8 of 8 notices, as_of 2026-12-22; Facts on record, not advice; no charge if Transport Canada fails; inputs: `make`, `model`, `year`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "make": {
+            "type": "string",
+            "description": "Vehicle make as Transport Canada spells it, 2-40 characters, e.g. HONDA.",
+            "examples": [
+              "HONDA"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model name, 1-40 characters, e.g. ACCORD.",
+            "examples": [
+              "ACCORD"
+            ]
+          },
+          "year": {
+            "type": "string",
+            "description": "Model year, 4 digits 1950-2030, e.g. 2018.",
+            "examples": [
+              "2018"
+            ]
+          }
+        },
+        "required": [
+          "make",
+          "model",
+          "year"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/recalls/vehicles/ca",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "make",
+          "model",
+          "year"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "recalls_ca_transport_canada_v1_recalls_vehicles_ca_get",
+      "remotePath": "/v1/recalls/vehicles/ca",
+      "alias": "recalls_ca_transport_canada",
+      "title": "Recalls Ca Transport Canada",
+      "blurb": "Return the recalls ca transport canada. Canada vehicle safety recalls (Transport Canada) for one make, model and year; returns e.g. 8 of 8 notices, as_of 2026-12-22; Facts on record, not advice; no charge if Transport Canada fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "cached",
+        "cost",
+        "count",
+        "found"
+      ],
+      "outputMore": 11
+    },
+    {
+      "name": "v1_recalls_vehicles_nl",
+      "description": "Netherlands vehicle recalls and repair status by number plate (RDW); returns e.g. 2 of 2 notices, as_of 2026-12-22; Facts on record, not advice; no charge if RDW fails; input: `plate`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plate": {
+            "type": "string",
+            "description": "Dutch number plate (kenteken), letters and digits with or without dashes, e.g. 00-BBL-8 or 00BBL8.",
+            "examples": [
+              "00BBN6"
+            ]
+          }
+        },
+        "required": [
+          "plate"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/recalls/vehicles/nl",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "plate"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "recalls_nl_rdw_v1_recalls_vehicles_nl_get",
+      "remotePath": "/v1/recalls/vehicles/nl",
+      "alias": "recalls_nl_rdw",
+      "title": "Recalls Nl Rdw",
+      "blurb": "Return the recalls nl rdw. Netherlands vehicle recalls and repair status by number plate (RDW); returns e.g. 2 of 2 notices, as_of 2026-12-22; Facts on record, not advice; no charge if RDW fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "cached",
+        "cost",
+        "count",
+        "found"
+      ],
+      "outputMore": 11
+    },
+    {
       "name": "v1_receipts_mint",
       "description": "Mint a typed, signed attestation receipt for any tx/action — a structured per-transaction receipt schema distinct from flat notarization, wrapped around the live veritrack-attest spine (Ed25519 + SHA-256); required inputs: `receipt_type`, `tx`, `action`.",
       "inputSchema": {
@@ -17432,6 +19113,282 @@
         "UNKNOWN"
       ],
       "outputMore": 37
+    },
+    {
+      "name": "v1_security_exploit_intel_cve_record",
+      "description": "Official CVE record (CVE Program, MITRE) with CISA SSVC; returns e.g. CVE Program (MITRE): CVE-2024-3400 PUBLISHED, SSVC exploitation active; cached 6 h; not advice; no charge if CVE Services fails; input: `cve`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "type": "string",
+            "description": "CVE identifier, format CVE-YYYY-NNNN (4 or more digits), e.g. CVE-2021-44228 (Log4Shell). Case-insensitive.",
+            "examples": [
+              "CVE-2024-3400"
+            ]
+          }
+        },
+        "required": [
+          "cve"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/security/exploit-intel/cve-record",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "cve"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "exploit_intel_cve_record_v1_security_exploit_intel_cve_record_get",
+      "remotePath": "/v1/security/exploit-intel/cve-record",
+      "alias": "exploit_intel_cve_record",
+      "title": "Exploit Intel Cve Record",
+      "blurb": "Return the exploit intel cve record. Official CVE record (CVE Program, MITRE) with CISA SSVC; returns e.g. CVE Program (MITRE): CVE-2024-3400 PUBLISHED, SSVC exploitation active; cached 6 h; not advice; no charge if CVE Services fails.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "affected",
+        "as_of",
+        "assigner",
+        "cached",
+        "cna_cvss"
+      ],
+      "outputMore": 20
+    },
+    {
+      "name": "v1_security_exploit_intel_euvd",
+      "description": "EU vulnerability entry (ENISA EUVD) for a CVE; returns e.g. EU ENISA EUVD: CVE-2021-44228 is EUVD-2021-34768, exploited since Dec 10, 2021, 12:00:00 AM; cached 6 h; not advice; no charge if EUVD fails; input: `cve`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "type": "string",
+            "description": "CVE identifier, format CVE-YYYY-NNNN (4 or more digits), e.g. CVE-2021-44228 (Log4Shell). Case-insensitive.",
+            "examples": [
+              "CVE-2021-44228"
+            ]
+          }
+        },
+        "required": [
+          "cve"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/security/exploit-intel/euvd",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "cve"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "exploit_intel_euvd_v1_security_exploit_intel_euvd_get",
+      "remotePath": "/v1/security/exploit-intel/euvd",
+      "alias": "exploit_intel_euvd",
+      "title": "Exploit Intel Euvd",
+      "blurb": "Return the exploit intel euvd. EU vulnerability entry (ENISA EUVD) for a CVE; returns e.g. EU ENISA EUVD: CVE-2021-44228 is EUVD-2021-34768, exploited since Dec 10, 2021, 12:00:00 AM; cached 6 h; not advice; no charge if EUVD fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "aliases",
+        "as_of",
+        "assigner",
+        "cached",
+        "cost"
+      ],
+      "outputMore": 19
+    },
+    {
+      "name": "v1_security_exploit_intel_kev",
+      "description": "Is a CVE on US CISA's Known Exploited Vulnerabilities list; returns e.g. US CISA: CVE-2021-44228 is in KEV, added 2021-12-10, due 2021-12-24, ransomware use Known; cached 60 min; not advice; no charge if CISA's feed fails; input: `cve`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "type": "string",
+            "description": "CVE identifier, format CVE-YYYY-NNNN (4 or more digits), e.g. CVE-2021-44228 (Log4Shell). Case-insensitive.",
+            "examples": [
+              "CVE-2021-44228"
+            ]
+          }
+        },
+        "required": [
+          "cve"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/security/exploit-intel/kev",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "cve"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "exploit_intel_kev_v1_security_exploit_intel_kev_get",
+      "remotePath": "/v1/security/exploit-intel/kev",
+      "alias": "exploit_intel_kev",
+      "title": "Exploit Intel Kev",
+      "blurb": "Return the exploit intel kev. Is a CVE on US CISA's Known Exploited Vulnerabilities list; returns e.g. US CISA: CVE-2021-44228 is in KEV, added 2021-12-10, due 2021-12-24, ransomware use Known; cached 60 min; not advice; no charge if CISA's feed fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "cached",
+        "catalog_version",
+        "cost",
+        "cve_id"
+      ],
+      "outputMore": 20
+    },
+    {
+      "name": "v1_security_exploit_intel_nvd",
+      "description": "CVE severity (CVSS) and CWE from US NIST NVD; returns e.g. US NIST NVD: CVE-2021-44228 Analyzed, CVSS 3.1 10.0 CRITICAL; cached 6 h; not advice; no charge if NVD fails; input: `cve`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "type": "string",
+            "description": "CVE identifier, format CVE-YYYY-NNNN (4 or more digits), e.g. CVE-2021-44228 (Log4Shell). Case-insensitive.",
+            "examples": [
+              "CVE-2021-44228"
+            ]
+          }
+        },
+        "required": [
+          "cve"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/security/exploit-intel/nvd",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "cve"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.003",
+        "currency": "USD",
+        "amountAtomic": "3000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "exploit_intel_nvd_v1_security_exploit_intel_nvd_get",
+      "remotePath": "/v1/security/exploit-intel/nvd",
+      "alias": "exploit_intel_nvd",
+      "title": "Exploit Intel Nvd",
+      "blurb": "Return the exploit intel nvd. CVE severity (CVSS) and CWE from US NIST NVD; returns e.g. US NIST NVD: CVE-2021-44228 Analyzed, CVSS 3.1 10.0 CRITICAL; cached 6 h; not advice; no charge if NVD fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputFields": [
+        "as_of",
+        "cached",
+        "cost",
+        "cve_id",
+        "cvss"
+      ],
+      "outputMore": 16
     },
     {
       "name": "v1_security_mcp_scan",
@@ -20526,6 +22483,166 @@
       "alias": "tariff_import_gb",
       "title": "Tariff Import Gb",
       "blurb": "Return the tariff import gb. Import duty, VAT and import measures for a commodity code entering Great Britain, from HMRC's GOV.UK Trade Tariff; use it before importing; returns e.g. 6109100010 from CN: third country duty \"12.00 %\", VAT 0.00 % / 20.00 %; cached 24 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_trade_tariff_no",
+      "description": "Import duty rates and import restrictions for an 8-digit code entering Norway, from Norwegian Customs open data; use it before importing; returns e.g. 61091000 from CN: third country duty \"10,70 Prosent av verdien\", VAT none; cached 24 h; not charged on failure; input: `commodity_code`, `origin`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "commodity_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Norwegian 8-digit commodity code, e.g. 61091000 (cotton T-shirts). Optional.",
+            "examples": [
+              "61091000"
+            ]
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional ISO 3166-1 alpha-2 country of origin, e.g. CN; omit to get every preference row.",
+            "examples": [
+              "CN"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/trade/tariff/no",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "commodity_code",
+          "origin"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "tariff_import_no_v1_trade_tariff_no_get",
+      "remotePath": "/v1/trade/tariff/no",
+      "alias": "tariff_import_no",
+      "title": "Tariff Import No",
+      "blurb": "Return the tariff import no. Import duty rates and import restrictions for an 8-digit code entering Norway, from Norwegian Customs open data; use it before importing; returns e.g. 61091000 from CN: third country duty \"10,70 Prosent av verdien\", VAT none; cached 24 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_trade_tariff_xi",
+      "description": "Import duty, VAT and import measures for a commodity code entering Northern Ireland, from HMRC's GOV.UK Trade Tariff; use it before importing; returns e.g. 6109100010 from CN: third country duty \"12.00 %\", VAT none; cached 24 h; not charged on failure; input: `commodity_code`, `origin`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "commodity_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Declarable 10-digit commodity code, e.g. 6109100010 (cotton T-shirts). Optional.",
+            "examples": [
+              "6109100010"
+            ]
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional ISO 3166-1 alpha-2 country of origin, e.g. CN; omit to get every preference row.",
+            "examples": [
+              "CN"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/trade/tariff/xi",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "commodity_code",
+          "origin"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "tariff_import_xi_v1_trade_tariff_xi_get",
+      "remotePath": "/v1/trade/tariff/xi",
+      "alias": "tariff_import_xi",
+      "title": "Tariff Import Xi",
+      "blurb": "Return the tariff import xi. Import duty, VAT and import measures for a commodity code entering Northern Ireland, from HMRC's GOV.UK Trade Tariff; use it before importing; returns e.g. 6109100010 from CN: third country duty \"12.00 %\", VAT none; cached 24 h; not charged on failure.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,

@@ -151,6 +151,102 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/climate/weather-alerts/ca": {
+    "name": "weather_alerts_ca",
+    "title": "Weather Alerts Ca",
+    "description": "Active ECCC weather warnings, watches and advisories at one point in Canada; use it before routing freight or field work, not for forecasts; returns e.g. 45.2,-77.63: alert_count=1 highest_severity=statement; cached 5 min; no charge if the publisher fails (ECCC); input: `lat`, `lon`. Returns `alert_count`, `alerts`, `area`, `as_of`, `cached` and 12 more fields. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "The lat this operation operates on. See the schema for its type and whether it is required."
+        },
+        "lon": {
+          "type": "number",
+          "description": "The lon this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/climate/weather-alerts/de": {
+    "name": "weather_alerts_de",
+    "title": "Weather Alerts De",
+    "description": "Active DWD weather warnings at one point in Germany, in German as published; use it before routing freight or field work, not for forecasts; returns e.g. 54.16,9: alert_count=2 highest_severity=Minor; cached 5 min; no charge if the publisher fails (DWD); input: `lat`, `lon`. Returns `alert_count`, `alerts`, `area`, `as_of`, `cached` and 12 more fields. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "The lat this operation operates on. See the schema for its type and whether it is required."
+        },
+        "lon": {
+          "type": "number",
+          "description": "The lon this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/climate/weather-alerts/fi": {
+    "name": "weather_alerts_fi",
+    "title": "Weather Alerts Fi",
+    "description": "Active FMI weather warnings at one point in Finland or its seas; use it before routing freight or field work, not for forecasts; returns e.g. 62.8,29.92: alert_count=3 highest_severity=Moderate; cached 5 min; no charge if the publisher fails (FMI); input: `lat`, `lon`. Returns `alert_count`, `alerts`, `area`, `as_of`, `cached` and 12 more fields. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "The lat this operation operates on. See the schema for its type and whether it is required."
+        },
+        "lon": {
+          "type": "number",
+          "description": "The lon this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/climate/weather-alerts/no": {
+    "name": "weather_alerts_no",
+    "title": "Weather Alerts No",
+    "description": "Active MET Norway weather warnings at one point in Norway or its seas; use it before routing freight or field work, not for forecasts; returns e.g. 61.67,4.74: alert_count=1 highest_severity=Moderate; cached 5 min; no charge if the publisher fails (MET Norway); input: `lat`, `lon`. Returns `alert_count`, `alerts`, `area`, `as_of`, `cached` and 12 more fields. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "The lat this operation operates on. See the schema for its type and whether it is required."
+        },
+        "lon": {
+          "type": "number",
+          "description": "The lon this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/company/check": {
     "name": "company_check",
     "title": "Company Check",
@@ -219,6 +315,46 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/company/register/ca": {
+    "name": "company_register_ca",
+    "title": "Company Register Ca",
+    "description": "Look up a Canadian federal corporation by 7-digit number in the Corporations Canada register to confirm it exists and if it is active or dissolved; returns e.g. DISPLÉTECH CORP., status Active; cached 6 h; no charge if not found or the register fails; input: `corporation_number`. Returns `address`, `as_of`, `cached`, `country`, `legal_form` and 9 more fields. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "corporation_number": {
+          "type": "string",
+          "description": "The corporation number this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  },
+  "GET /v1/company/register/lv": {
+    "name": "company_register_lv",
+    "title": "Company Register Lv",
+    "description": "Look up a Latvian company by 11-digit registration number in the Register of Enterprises open data to confirm it exists and if it is terminated; returns e.g. Akciju sabiedrība \"Latvenergo\", status terminated=null; closed=; cached 6 h; no charge if not found or the register fails; input: `regcode`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "regcode": {
+          "type": "string",
+          "description": "The regcode this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  },
   "GET /v1/company/register/no": {
     "name": "company_register_no",
     "title": "Company Register No",
@@ -243,6 +379,146 @@
     "name": "econ_series_card",
     "title": "Econ Series Card",
     "description": "Latest US macro print (CPI, jobs, GDP, fed funds, Treasury yields) from the agency, with change vs prior and year ago. Use it when an agent needs the newest print; e.g. UNRATE 4.0% for 2026-11 (-0.1 pp on the prior print), next release 2027-01-08. No charge if the agency cannot be read. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "type": "string",
+          "description": "The time series the operation reads."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/econ/series/abs": {
+    "name": "econ_series_abs",
+    "title": "Econ Series Abs",
+    "description": "Latest Australia macro print and the prior value from the Australian Bureau of Statistics; use it for labour force, CPI, GDP or retail trade; returns e.g. LF,1.0.0/M13.3.1599.20.AUS.M 2026-11 4.83083193 PCT (prior 2026-10 4.86222005); cached 1 h; not charged on failure; input: `series`. Returns `area`, `as_of`, `cached`, `derived`, `limitations` and 11 more fields. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "type": "string",
+          "description": "The time series the operation reads."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/econ/series/bundesbank": {
+    "name": "econ_series_bundesbank",
+    "title": "Econ Series Bundesbank",
+    "description": "Latest Germany macro print and the prior value from the Deutsche Bundesbank; use it for Bund yields, bank rates or German prices; returns e.g. BBEX3.D.USD.EUR.BB.AC.000 2026-12-21 1.0707 USD (prior 2026-12-18 1.0704); cached 1 h; not charged on failure; input: `series_key`. Returns `area`, `as_of`, `cached`, `derived`, `limitations` and 11 more fields. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "series_key": {
+          "type": "string",
+          "description": "The series key this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/econ/series/ecb": {
+    "name": "econ_series_ecb",
+    "title": "Econ Series Ecb",
+    "description": "Latest euro area macro print and the prior value from the European Central Bank; use it for ECB policy rates, the euro short-term rate or HICP; returns e.g. FM.B.U2.EUR.4F.KR.MRR_FR.LEV 2026-12-23 2.9 PCPA (prior 2026-09-16 2.65); cached 1 h; not charged on failure; input: `series_key`. Returns `area`, `as_of`, `cached`, `derived`, `limitations` and 11 more fields. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "series_key": {
+          "type": "string",
+          "description": "The series key this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/econ/series/eurostat": {
+    "name": "econ_series_eurostat",
+    "title": "Econ Series Eurostat",
+    "description": "Latest EU state or EU aggregate macro print and the prior value from Eurostat; use it for HICP, unemployment or GDP; returns e.g. prc_hicp_minr?geo=DE&coicop18=TOTAL&unit=RCH_A 2026-11 2.7 Annual rate of change (prior 2026-10 2.9); cached 1 h; not charged on failure; input: `series`. Returns `area`, `as_of`, `cached`, `derived`, `limitations` and 11 more fields. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "type": "string",
+          "description": "The time series the operation reads."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/econ/series/ons": {
+    "name": "econ_series_ons",
+    "title": "Econ Series Ons",
+    "description": "Latest United Kingdom macro print and the prior value from the ONS; use it for CPI, unemployment, GDP or retail sales; returns e.g. d7g7/mm23 2026 NOV 3.6 % (prior 2026 OCT 3.6); cached 1 h; not charged on failure; input: `series`. Returns `area`, `as_of`, `cached`, `derived`, `limitations` and 11 more fields. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "series": {
+          "type": "string",
+          "description": "The time series the operation reads."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/econ/series/statcan": {
+    "name": "econ_series_statcan",
+    "title": "Econ Series Statcan",
+    "description": "Latest Canada macro print and the prior value from Statistics Canada; use it for CPI, labour force, GDP or retail trade; returns e.g. 41690973 2026-11-01 169.3 2002=100 (prior 2026-10-01 170.4); cached 1 h; not charged on failure; input: `vector_id`. Returns `area`, `as_of`, `cached`, `derived`, `limitations` and 11 more fields. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "vector_id": {
+          "type": "string",
+          "description": "The vector id this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/econ/series/worldbank": {
+    "name": "econ_series_worldbank",
+    "title": "Econ Series Worldbank",
+    "description": "Latest annual macro print and the prior value for 217 economies from the World Bank; use it for GDP growth, inflation or debt where no national API exists; returns e.g. BRA/NY.GDP.MKTP.KD.ZG 2025 2.2857464902475 % (prior 2024 3.41931516501906); cached 1 h; not charged on failure; input: `series`. Costs $0.001 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -319,10 +595,90 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/energy/grid-carbon/fr": {
+    "name": "grid_carbon_fr",
+    "title": "Grid Carbon Fr",
+    "description": "France's electricity carbon intensity in gCO2/kWh and generation mix by fuel from RTE eCO2mix via ODRE; use it when scheduling compute or EV charging in France, not for other countries; returns e.g. as_of 2026-12-22T05:30:00Z: nuclear 0.7131, wind 0.1476, hydro 0.0888, intensity_gco2_kwh 23; cached 15 min; no charge if ODRE fails or is stale; input: optional `at`. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string",
+          "description": "The at this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/health/drug-safety": {
     "name": "drug_safety_brief",
     "title": "Drug Safety Brief",
     "description": "FDA safety record for one drug from openFDA: adverse event reports, serious share, top reactions, label warnings and boxed warning; use before a pharmacovigilance review, not for dosing; returns e.g. metformin: adverse_event_reports=360956 serious_share=0.6884 top reaction DIARRHOEA, boxed warning yes; cached 24 h; not medical advice; no charge if openFDA fails. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "drug": {
+          "type": "string",
+          "description": "The drug this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/health/drug-safety/ca": {
+    "name": "drug_safety_ca",
+    "title": "Drug Safety Ca",
+    "description": "Canadian drug product record (Health Canada DPD): DIN, company, marketing status, schedule; returns e.g. 6 of 6 records, as_of 2026-09-22: DIN 02471477 OZEMPIC, Dormant, schedule PRESCRIPTION, SCHEDULE D; cached 24 h; not medical advice; no charge if Health Canada fails or no match; input: `drug`. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "drug": {
+          "type": "string",
+          "description": "The drug this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/health/drug-safety/eu": {
+    "name": "drug_safety_eu",
+    "title": "Drug Safety Eu",
+    "description": "EU central authorisation record (EMA): status, additional-monitoring flag, holder, ATC code; returns e.g. 16 of 16 records, as_of 2026-12-22T18:06:32Z: Absimky EMEA/H/C/006585, Withdrawn, additional monitoring Yes; cached 24 h; not medical advice; no charge if EMA fails or no match; input: `drug`. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "drug": {
+          "type": "string",
+          "description": "The drug this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/health/drug-safety/fr": {
+    "name": "drug_safety_fr",
+    "title": "Drug Safety Fr",
+    "description": "French medicine record + ANSM notices; returns e.g. 20 of 31 records, as_of 2026-11-30: CIS 64793681 DOLIPRANE 100 mg, poudre pour solution buvable en sachet-dose, Non commercialisée, surveillance renforcée Non; cached 24 h; not medical advice; no charge if BDPM fails or no match; input: `drug`. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -587,6 +943,150 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/recalls/food/gb": {
+    "name": "recalls_gb_fsa_food",
+    "title": "Recalls Gb Fsa Food",
+    "description": "UK FSA food recall and allergy alerts by product, with batch details; returns e.g. 20 of 20 notices, as_of 2026-12-22; Facts on record, not advice; no charge if FSA fails; inputs: `product`, `since`. Returns `as_of`, `cached`, `cost`, `count`, `found` and 11 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string",
+          "description": "The product this operation operates on. See the schema for its type and whether it is required."
+        },
+        "since": {
+          "type": "string",
+          "description": "The since this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/recalls/products/ca": {
+    "name": "recalls_ca_health_canada",
+    "title": "Recalls Ca Health Canada",
+    "description": "Canada recall and safety alert notices (Health Canada, CFIA, Transport Canada) by product; returns e.g. 20 of 102 notices, as_of 2026-12-21; Facts on record, not advice; no charge if the Canada file fails; inputs: `product`, `since`. Returns `as_of`, `cached`, `cost`, `count`, `found` and 11 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string",
+          "description": "The product this operation operates on. See the schema for its type and whether it is required."
+        },
+        "since": {
+          "type": "string",
+          "description": "The since this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/recalls/products/fr": {
+    "name": "recalls_fr_rappelconso",
+    "title": "Recalls Fr Rappelconso",
+    "description": "France RappelConso recall notices by product, brand or GTIN; returns e.g. 20 of 34 notices, as_of 2026-12-22; Facts on record, not advice; no charge if RappelConso fails; inputs: `product`, `since`. Returns `as_of`, `cached`, `cost`, `count`, `found` and 11 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string",
+          "description": "The product this operation operates on. See the schema for its type and whether it is required."
+        },
+        "since": {
+          "type": "string",
+          "description": "The since this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/recalls/products/gb": {
+    "name": "recalls_gb_opss",
+    "title": "Recalls Gb Opss",
+    "description": "UK OPSS product safety alerts and recalls by product; returns e.g. 9 of 9 notices, as_of 2026-12-22; Facts on record, not advice; no charge if GOV.UK fails; inputs: `product`, `since`. Returns `as_of`, `cached`, `cost`, `count`, `found` and 11 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string",
+          "description": "The product this operation operates on. See the schema for its type and whether it is required."
+        },
+        "since": {
+          "type": "string",
+          "description": "The since this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/recalls/vehicles/ca": {
+    "name": "recalls_ca_transport_canada",
+    "title": "Recalls Ca Transport Canada",
+    "description": "Canada vehicle safety recalls (Transport Canada) for one make, model and year; returns e.g. 8 of 8 notices, as_of 2026-12-22; Facts on record, not advice; no charge if Transport Canada fails; inputs: `make`, `model`, `year`. Returns `as_of`, `cached`, `cost`, `count`, `found` and 11 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "make": {
+          "type": "string",
+          "description": "The make this operation operates on. See the schema for its type and whether it is required."
+        },
+        "model": {
+          "type": "string",
+          "description": "The model this operation operates on. See the schema for its type and whether it is required."
+        },
+        "year": {
+          "type": "string",
+          "description": "The year this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/recalls/vehicles/nl": {
+    "name": "recalls_nl_rdw",
+    "title": "Recalls Nl Rdw",
+    "description": "Netherlands vehicle recalls and repair status by number plate (RDW); returns e.g. 2 of 2 notices, as_of 2026-12-22; Facts on record, not advice; no charge if RDW fails; input: `plate`. Returns `as_of`, `cached`, `cost`, `count`, `found` and 11 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "plate": {
+          "type": "string",
+          "description": "The plate this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/screen/party": {
     "name": "screen_party",
     "title": "Screen Party",
@@ -685,6 +1185,86 @@
         "days": {
           "type": "integer",
           "description": "The days this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/security/exploit-intel/cve-record": {
+    "name": "exploit_intel_cve_record",
+    "title": "Exploit Intel Cve Record",
+    "description": "Official CVE record (CVE Program, MITRE) with CISA SSVC; returns e.g. CVE Program (MITRE): CVE-2024-3400 PUBLISHED, SSVC exploitation active; cached 6 h; not advice; no charge if CVE Services fails; input: `cve`. Returns `affected`, `as_of`, `assigner`, `cached`, `cna_cvss` and 20 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cve": {
+          "type": "string",
+          "description": "The cve this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  },
+  "GET /v1/security/exploit-intel/euvd": {
+    "name": "exploit_intel_euvd",
+    "title": "Exploit Intel Euvd",
+    "description": "EU vulnerability entry (ENISA EUVD) for a CVE; returns e.g. EU ENISA EUVD: CVE-2021-44228 is EUVD-2021-34768, exploited since Dec 10, 2021, 12:00:00 AM; cached 6 h; not advice; no charge if EUVD fails; input: `cve`. Returns `aliases`, `as_of`, `assigner`, `cached`, `cost` and 19 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cve": {
+          "type": "string",
+          "description": "The cve this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/security/exploit-intel/kev": {
+    "name": "exploit_intel_kev",
+    "title": "Exploit Intel Kev",
+    "description": "Is a CVE on US CISA's Known Exploited Vulnerabilities list; returns e.g. US CISA: CVE-2021-44228 is in KEV, added 2021-12-10, due 2021-12-24, ransomware use Known; cached 60 min; not advice; no charge if CISA's feed fails; input: `cve`. Returns `as_of`, `cached`, `catalog_version`, `cost`, `cve_id` and 20 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cve": {
+          "type": "string",
+          "description": "The cve this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/security/exploit-intel/nvd": {
+    "name": "exploit_intel_nvd",
+    "title": "Exploit Intel Nvd",
+    "description": "CVE severity (CVSS) and CWE from US NIST NVD; returns e.g. US NIST NVD: CVE-2021-44228 Analyzed, CVSS 3.1 10.0 CRITICAL; cached 6 h; not advice; no charge if NVD fails; input: `cve`. Returns `as_of`, `cached`, `cost`, `cve_id`, `cvss` and 16 more fields. Costs $0.003 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cve": {
+          "type": "string",
+          "description": "The cve this operation operates on. See the schema for its type and whether it is required."
         }
       }
     },
@@ -840,6 +1420,54 @@
     "name": "tariff_import_gb",
     "title": "Tariff Import Gb",
     "description": "Import duty, VAT and import measures for a commodity code entering Great Britain, from HMRC's GOV.UK Trade Tariff; use it before importing; returns e.g. 6109100010 from CN: third country duty \"12.00 %\", VAT 0.00 % / 20.00 %; cached 24 h; not charged on failure; input: `commodity_code`, `origin`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "commodity_code": {
+          "type": "string",
+          "description": "The commodity code this operation operates on. See the schema for its type and whether it is required."
+        },
+        "origin": {
+          "type": "string",
+          "description": "The origin this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/trade/tariff/no": {
+    "name": "tariff_import_no",
+    "title": "Tariff Import No",
+    "description": "Import duty rates and import restrictions for an 8-digit code entering Norway, from Norwegian Customs open data; use it before importing; returns e.g. 61091000 from CN: third country duty \"10,70 Prosent av verdien\", VAT none; cached 24 h; not charged on failure; input: `commodity_code`, `origin`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "commodity_code": {
+          "type": "string",
+          "description": "The commodity code this operation operates on. See the schema for its type and whether it is required."
+        },
+        "origin": {
+          "type": "string",
+          "description": "The origin this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/trade/tariff/xi": {
+    "name": "tariff_import_xi",
+    "title": "Tariff Import Xi",
+    "description": "Import duty, VAT and import measures for a commodity code entering Northern Ireland, from HMRC's GOV.UK Trade Tariff; use it before importing; returns e.g. 6109100010 from CN: third country duty \"12.00 %\", VAT none; cached 24 h; not charged on failure; input: `commodity_code`, `origin`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
