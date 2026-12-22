@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-22T13:31:17.198Z",
+  "generatedAt": "2026-12-22T13:34:19.294Z",
   "source": "https://x402.synthexforge.com/openapi.json",
   "sourceVersion": "2.0.0",
-  "paidToolCount": 230,
+  "paidToolCount": 231,
   "freeToolCount": 1,
   "tools": [
     {
@@ -4874,6 +4874,71 @@
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_company_register_no",
+      "description": "Look up a Norwegian company by 9-digit organisation number in the Brønnøysund register to confirm it exists before paying or onboarding it; returns e.g. name \"EQUINOR ASA\", legal form \"Allmennaksjeselskap\", konkurs=false; cached 1 h; no charge if not found or the register fails; input: `org_number`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "org_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Norwegian organisation number, exactly 9 digits, no spaces, e.g. 923609016 Optional.",
+            "examples": [
+              "923609016"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/company/register/no",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "org_number"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "company_register_no_v1_company_register_no_get",
+      "remotePath": "/v1/company/register/no",
+      "alias": "company_register_no",
+      "title": "Company Register No",
+      "blurb": "Return the company register no. Look up a Norwegian company by 9-digit organisation number in the Brønnøysund register to confirm it exists before paying or onboarding it; returns e.g. name \"EQUINOR ASA\", legal form \"Allmennaksjeselskap\", konkurs=false; cached 1 h; no charge if not found or the register fails.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
         "openWorldHint": false
       }
     },

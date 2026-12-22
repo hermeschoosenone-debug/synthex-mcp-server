@@ -219,6 +219,26 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/company/register/no": {
+    "name": "company_register_no",
+    "title": "Company Register No",
+    "description": "Look up a Norwegian company by 9-digit organisation number in the Brønnøysund register to confirm it exists before paying or onboarding it; returns e.g. name \"EQUINOR ASA\", legal form \"Allmennaksjeselskap\", konkurs=false; cached 1 h; no charge if not found or the register fails; input: `org_number`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "org_number": {
+          "type": "string",
+          "description": "The org number this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  },
   "GET /v1/econ/series": {
     "name": "econ_series_card",
     "title": "Econ Series Card",

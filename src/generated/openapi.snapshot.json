@@ -8,7 +8,7 @@
       "email": "enquiries@ziixcapital.com",
       "url": "https://synthexforge.com"
     },
-    "description": "Synthex Forge x402 Receive: 230 paid verification, attestation and governance endpoints (Ed25519 + SHA-256 signed artifacts) plus free verify/public-key/standard sibling routes. Paid routes answer HTTP 402 with an x402 v2 `payment-required` envelope (atomic USDC on Base mainnet, chain ID 8453). Free routes are declared with `security: []` per the x402scan discovery spec.",
+    "description": "Synthex Forge x402 Receive: 231 paid verification, attestation and governance endpoints (Ed25519 + SHA-256 signed artifacts) plus free verify/public-key/standard sibling routes. Paid routes answer HTTP 402 with an x402 v2 `payment-required` envelope (atomic USDC on Base mainnet, chain ID 8453). Free routes are declared with `security: []` per the x402scan discovery spec.",
     "x-guidance": "Payment model: each paid operation declares its own price, asset, network and pay address in the `x-payment-info` block of that operation, and the HTTP 402 response carries the x402 v2 `payment-required` envelope. Settlement is atomic USDC on Base mainnet (chain ID 8453). Every paid artifact is Ed25519-signed over a SHA-256 digest, and each paid route has a free `/verify` or `/public-key` sibling that checks a signed artifact offline without a further payment. The `/v1/governance/*` routes implement a reserved-lease spend gate (reserve, act, settle against one lease_id). The `/v1/bureau/*` routes score other x402 services against a public standard and contribute to a public corpus.",
     "license": {
       "name": "Proprietary",
@@ -75082,6 +75082,644 @@
                                   "type": "string"
                                 },
                                 "managing_lou": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "source": {
+                              "type": "string"
+                            },
+                            "as_of": {
+                              "type": "string"
+                            },
+                            "cached": {
+                              "type": "boolean"
+                            },
+                            "retrieved_at": {
+                              "type": "string"
+                            },
+                            "terms_url": {
+                              "type": "string"
+                            },
+                            "limitations": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "source_references": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "licence": {
+                                "type": "string"
+                              },
+                              "published_at": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "limitations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "x-price": "0.005",
+        "x-price-currency": "USD",
+        "x-price-rail": "x402/base/usdc"
+      }
+    },
+    "/v1/company/register/no": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Look up a Norwegian company by 9-digit organisation number in the Brønnøysund register to confirm it exists before paying or onboarding it; returns e.g. name \"EQUINOR ASA\", legal form \"Allmennaksjeselskap\", konkurs=false; cached 1 h; no charge if not found or the register fails; input: `org_number`.",
+        "description": "Look up a Norwegian legal entity by its 9-digit organisation number in the Brønnøysund Register Centre's Central Coordinating Register for Legal Entities (Enhetsregisteret), the official Norwegian register. Use it when an agent must confirm that a Norwegian company or organisation exists before paying, contracting or onboarding it; for an LEI prefer the sibling tool company_lei_lookup, for a multi-source check company_check. Read-only; cached 1 hour; no charge if the register fails or the number is not found. Facts on record, not advice.\n\nReturns `country` (NO), `registry_id`, `name`, `legal_form`, `status` (the register's konkurs, underAvvikling and underTvangsavviklingEllerTvangsopplosning flags and any slettedato, as published), `registered_on`, `address`, `register_fields` (industry code and text, employees, VAT and business-register flags, founding date), `source`, `as_of`, `cached`, `retrieved_at`, `terms_url` and `limitations`.\n\nFixed rules (method `company-register/1`, see company_register_kb.py): one Enhetsregisteret read; every field as published, null when the register gives none; status passed through, never a verdict. A malformed number answers 400 invalid_input, a number the register does not hold (or has removed from disclosure) 404 not_found, a register failure 502 upstream_unavailable; none is charged. No LLM. Contains data under the Norwegian licence for Open Government data (NLOD) distributed by Brønnøysundregistrene.",
+        "operationId": "company_register_no_v1_company_register_no_get",
+        "parameters": [
+          {
+            "name": "org_number",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Norwegian organisation number, exactly 9 digits, no spaces, e.g. 923609016",
+              "examples": [
+                "923609016"
+              ],
+              "title": "Org Number"
+            },
+            "description": "Norwegian organisation number, exactly 9 digits, no spaces, e.g. 923609016",
+            "example": "923609016"
+          },
+          {
+            "name": "X-Zeux-Pass",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "OPTIONAL prepaid-capacity pass token. When present and valid, the call is authorised against the pass balance instead of being billed per call. The token is self-verifying: Ed25519 over `pass_id|route_scope|calls_total|expires_at`, so it can be checked without a database read. Scope `micro_le_0.25` authorises only routes priced at or below $0.25 — a pass on a more expensive route is refused with 402 `pass_scope`. A pass never bypasses payment: an invalid, expired, exhausted, out-of-scope or tampered pass is refused with a machine-readable 402 reason and the buyer must pay per call. OMITTING this header leaves the request behaviour byte-identical to paying per call."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional idempotency key. When a pass is used, the same key on the same pass NEVER double-decrements the balance — a retried request is replayed, not recharged.",
+            "example": "6b1f0c4e-2d55-4a8e-9a43-1d0d6c3b7f21"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — x402 challenge in the Payment-Required response header and/or JSON body. See x-payment-info on this operation for price/network. When an `X-Zeux-Pass` header is supplied, the 402 body carries a machine-readable `error_reason` instead of the generic `payment_required`: `pass_expired` (the pass has expired), `pass_exhausted` (no calls remaining), `pass_scope` (the pass does not cover a route at this price), `pass_invalid_signature` (the token signature did not verify), `pass_malformed` (the token is not a well-formed token), `pass_unknown` (the pass is not known to this service). A pass is never a free pass-through: every one of these refusals leaves the caller to pay per call. Error codes and their remedies are published at https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "error_reason"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Stable machine-readable error code. See https://x402.synthexforge.com/v1/errors for the full taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_reason": {
+                      "type": "string",
+                      "description": "Specific reason, finer-grained than `error`. One of the values in the /v1/errors taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_message": {
+                      "type": "string",
+                      "description": "Human-readable explanation. Not machine-readable — use `error_reason` for control flow.",
+                      "example": "payment required"
+                    },
+                    "x402Version": {
+                      "type": "integer",
+                      "description": "The x402 protocol version this response follows.",
+                      "example": 2
+                    }
+                  }
+                },
+                "example": {
+                  "error": "payment_required",
+                  "error_reason": "payment_required",
+                  "error_message": "payment required",
+                  "x402Version": 2
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
+          },
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "assetSymbol": "USDC",
+          "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+          "scheme": "exact",
+          "maxAmountRequired": "5000",
+          "discovery": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "method": "GET",
+                  "queryParams": {
+                    "org_number": "923609016"
+                  }
+                },
+                "output": {
+                  "type": "json",
+                  "example": {
+                    "request_id": "478cb157-2fee-d32c-80aa-5df79da3b931",
+                    "service_id": "company_register_no",
+                    "service_version": "1.0.0",
+                    "status": "ok",
+                    "result": {
+                      "country": "NO",
+                      "registry_id": "923609016",
+                      "name": "EQUINOR ASA",
+                      "legal_form": "Allmennaksjeselskap",
+                      "status": "konkurs=false; underAvvikling=false; underTvangsavviklingEllerTvangsopplosning=false",
+                      "registered_on": "2026-01-01",
+                      "address": "Forusbeen 50, 4035 STAVANGER",
+                      "register_fields": {
+                        "industry_code": "06.100",
+                        "industry": "Utvinning av råolje",
+                        "employees": "21160",
+                        "vat_registered": "true",
+                        "in_business_register": "true",
+                        "founded_on": "2026-01-01"
+                      },
+                      "source": "Brønnøysund Register Centre, Central Coordinating Register for Legal Entities (Enhetsregisteret), https://data.brreg.no/enhetsregisteret/api/enheter/923609016",
+                      "as_of": "2026-01-01T00:00:00Z",
+                      "cached": false,
+                      "retrieved_at": "2026-01-01T00:00:00Z",
+                      "terms_url": "https://data.norge.no/nlod/en/2.0",
+                      "limitations": "Only what the Brønnøysund Register Centre publishes in Enhetsregisteret for the 9-digit organisation number; sole proprietorships and units are included but sub-units (underenheter) are not. `status` lists the register's own flags with the…"
+                    },
+                    "source_references": [
+                      {
+                        "publisher": "Brønnøysund Register Centre, Central Coordinating Register for Legal Entities (Enhetsregisteret)",
+                        "title": "Brønnøysund Register Centre, Central Coordinating Register for Legal Entities (Enhetsregisteret): 923609016",
+                        "url": "https://data.brreg.no/enhetsregisteret/api/enheter/923609016",
+                        "licence": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+                        "published_at": "2026-01-01T00:00:00Z",
+                        "retrieved_at": "2026-01-01T00:00:00Z"
+                      }
+                    ],
+                    "created_at": "2026-01-01T00:00:00Z",
+                    "limitations": [
+                      "Only what the Brønnøysund Register Centre publishes in Enhetsregisteret for the 9-digit organisation number; sole proprietorships and units are included but sub-units (underenheter) are not. `status` lists the register's own flags with the…"
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "HEAD",
+                          "DELETE"
+                        ]
+                      },
+                      "queryParams": {
+                        "type": "object",
+                        "properties": {
+                          "org_number": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "method"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "request_id": {
+                            "type": "string"
+                          },
+                          "service_id": {
+                            "type": "string"
+                          },
+                          "service_version": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "type": "object",
+                            "properties": {
+                              "country": {
+                                "type": "string"
+                              },
+                              "registry_id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "legal_form": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string"
+                              },
+                              "registered_on": {
+                                "type": "string"
+                              },
+                              "address": {
+                                "type": "string"
+                              },
+                              "register_fields": {
+                                "type": "object",
+                                "properties": {
+                                  "industry_code": {
+                                    "type": "string"
+                                  },
+                                  "industry": {
+                                    "type": "string"
+                                  },
+                                  "employees": {
+                                    "type": "string"
+                                  },
+                                  "vat_registered": {
+                                    "type": "string"
+                                  },
+                                  "in_business_register": {
+                                    "type": "string"
+                                  },
+                                  "founded_on": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "source": {
+                                "type": "string"
+                              },
+                              "as_of": {
+                                "type": "string"
+                              },
+                              "cached": {
+                                "type": "boolean"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              },
+                              "terms_url": {
+                                "type": "string"
+                              },
+                              "limitations": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "source_references": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "published_at": {
+                                  "type": "string"
+                                },
+                                "retrieved_at": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "limitations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            }
+          }
+        },
+        "x-bazaar": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "org_number": "923609016"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "request_id": "478cb157-2fee-d32c-80aa-5df79da3b931",
+                  "service_id": "company_register_no",
+                  "service_version": "1.0.0",
+                  "status": "ok",
+                  "result": {
+                    "country": "NO",
+                    "registry_id": "923609016",
+                    "name": "EQUINOR ASA",
+                    "legal_form": "Allmennaksjeselskap",
+                    "status": "konkurs=false; underAvvikling=false; underTvangsavviklingEllerTvangsopplosning=false",
+                    "registered_on": "2026-01-01",
+                    "address": "Forusbeen 50, 4035 STAVANGER",
+                    "register_fields": {
+                      "industry_code": "06.100",
+                      "industry": "Utvinning av råolje",
+                      "employees": "21160",
+                      "vat_registered": "true",
+                      "in_business_register": "true",
+                      "founded_on": "2026-01-01"
+                    },
+                    "source": "Brønnøysund Register Centre, Central Coordinating Register for Legal Entities (Enhetsregisteret), https://data.brreg.no/enhetsregisteret/api/enheter/923609016",
+                    "as_of": "2026-01-01T00:00:00Z",
+                    "cached": false,
+                    "retrieved_at": "2026-01-01T00:00:00Z",
+                    "terms_url": "https://data.norge.no/nlod/en/2.0",
+                    "limitations": "Only what the Brønnøysund Register Centre publishes in Enhetsregisteret for the 9-digit organisation number; sole proprietorships and units are included but sub-units (underenheter) are not. `status` lists the register's own flags with the…"
+                  },
+                  "source_references": [
+                    {
+                      "publisher": "Brønnøysund Register Centre, Central Coordinating Register for Legal Entities (Enhetsregisteret)",
+                      "title": "Brønnøysund Register Centre, Central Coordinating Register for Legal Entities (Enhetsregisteret): 923609016",
+                      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/923609016",
+                      "licence": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+                      "published_at": "2026-01-01T00:00:00Z",
+                      "retrieved_at": "2026-01-01T00:00:00Z"
+                    }
+                  ],
+                  "created_at": "2026-01-01T00:00:00Z",
+                  "limitations": [
+                    "Only what the Brønnøysund Register Centre publishes in Enhetsregisteret for the 9-digit organisation number; sole proprietorships and units are included but sub-units (underenheter) are not. `status` lists the register's own flags with the…"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET",
+                        "HEAD",
+                        "DELETE"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "org_number": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "type": "string"
+                        },
+                        "service_id": {
+                          "type": "string"
+                        },
+                        "service_version": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "country": {
+                              "type": "string"
+                            },
+                            "registry_id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "legal_form": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "string"
+                            },
+                            "registered_on": {
+                              "type": "string"
+                            },
+                            "address": {
+                              "type": "string"
+                            },
+                            "register_fields": {
+                              "type": "object",
+                              "properties": {
+                                "industry_code": {
+                                  "type": "string"
+                                },
+                                "industry": {
+                                  "type": "string"
+                                },
+                                "employees": {
+                                  "type": "string"
+                                },
+                                "vat_registered": {
+                                  "type": "string"
+                                },
+                                "in_business_register": {
+                                  "type": "string"
+                                },
+                                "founded_on": {
                                   "type": "string"
                                 }
                               }
@@ -207832,7 +208470,7 @@
       "pass_unknown"
     ],
     "backwardCompatibility": "With no X-Zeux-Pass header the request behaviour is byte-identical to paying per call.",
-    "appliesTo": "230 paid operations"
+    "appliesTo": "231 paid operations"
   },
   "tags": [
     {

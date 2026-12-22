@@ -80,15 +80,15 @@ For the **full catalogue**, use the `/mcp/all` variant:
 https://x402.synthexforge.com/mcp/all
 ```
 
-That served **263 tools** (229 paid, 34 free) when measured on 2026-12-22 (`tools/list` over
-`POST https://x402.synthexforge.com/mcp/all`); every one of the 263 carried
+That served **264 tools** (230 paid, 34 free) when measured on 2026-12-22 (`tools/list` over
+`POST https://x402.synthexforge.com/mcp/all`); every one of the 264 carried
 `x402.price_usd`, `x402.httpRoute` and `x402.payTo`.
 
 > Counts above are live-service measurements, not package constants. The package
-> itself ships **230 paid tools + 1 free tool** (231 total), regenerated from
+> itself ships **231 paid tools + 1 free tool** (232 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. `GET https://x402.synthexforge.com/v1/public/stats`
-> reported **230 paid and 160 free HTTP routes** on 2026-12-22, so the package
+> reported **231 paid and 160 free HTTP routes** on 2026-12-22, so the package
 > snapshot is **0** paid routes behind. Run `npm run generate:check` to see
 > which routes differ.
 >
@@ -145,7 +145,7 @@ yourself (see `GET /docs`).
 (`eip155:8453`) to `0x0c121d7857eaa264A3E7D883D1496658f6E74647`. The
 cheapest paid tool on the hosted `/mcp/all` endpoint costs **$0.001**; the first
 two calls below are `verify_email` at **$0.002** and `web_read` at **$0.002**
-(measured 2026-12-22 across all 263 `/mcp/all` tools). The price you pay is
+(measured 2026-12-22 across all 264 `/mcp/all` tools). The price you pay is
 always the amount in the live `402`, not a number printed here or in the
 package manifest. What costs nothing is the `catalogue` tool, `tools/list`, and the
 unpaid probes below: an unpaid request gets `HTTP 402` with a
@@ -332,7 +332,7 @@ Each gives evidence for a decision, never a safe or unsafe ruling.
 
 **Full list.** Set `SYNTHX_TOOLSET=all` to list:
 
-- **230 paid tools** — one per paid route, named `v1_*` as before (the verb_noun
+- **231 paid tools** — one per paid route, named `v1_*` as before (the verb_noun
   alias, e.g. `verify_email`, is also accepted when calling). Descriptions,
   parameter docs and annotations are generated from the live OpenAPI document
   and hosted surface by `npm run generate`, so they stay in template on every
@@ -432,9 +432,9 @@ Both also work from GitHub with
 Prints the tool counts, one number per line — paid, free, total:
 
 ```
-230
-1
 231
+1
+232
 ```
 
 The first number is the paid-tool count, which must equal the number of paid
@@ -460,11 +460,11 @@ notifications/initialized + tools/list) driven by the official MCP SDK client:
 $ npm run handshake
 HANDSHAKE_OK server=synthex-mcp-server version=1.3.0
 HANDSHAKE_OK capabilities.tools=yes
-HANDSHAKE_OK tool_count=231
+HANDSHAKE_OK tool_count=232
 HANDSHAKE_OK free_tool_present=true
 ```
 
-`tool_count` (231) equals `--count` (230 paid + 1 free) — the server serves
+`tool_count` (232) equals `--count` (231 paid + 1 free) — the server serves
 exactly the manifest it ships.
 
 ## Regenerating the tool list
