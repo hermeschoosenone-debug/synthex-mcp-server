@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-21T22:55:45.957Z",
+  "generatedAt": "2026-12-22T13:34:19.294Z",
   "source": "https://x402.synthexforge.com/openapi.json",
   "sourceVersion": "2.0.0",
-  "paidToolCount": 219,
+  "paidToolCount": 231,
   "freeToolCount": 1,
   "tools": [
     {
       "name": "api_ebook_download",
-      "description": "Download the full ebook 'x402 — The Agent Economy' (Facilitator Press / Synthex Forge): 121 pages, 12 chapters, 19 code blocks on building machine-native services agents pay for over x402.",
+      "description": "Download the full ebook 'x402 — The Agent Economy' (Facilitator Press / Synthex Forge): 124 pages, 12 chapters, 32 code blocks on building machine-native services agents pay for over x402.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -45,7 +45,7 @@
       "operationId": "ebook_download_api_ebook_download_get",
       "remotePath": "/api/ebook/download",
       "title": "api_ebook_download",
-      "blurb": "Download the full ebook 'x402 — The Agent Economy' (Facilitator Press / Synthex Forge): 121 pages, 12 chapters, 19 code blocks on building machine-native services agents pay for over x402.",
+      "blurb": "Download the full ebook 'x402 — The Agent Economy' (Facilitator Press / Synthex Forge): 124 pages, 12 chapters, 32 code blocks on building machine-native services agents pay for over x402.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -4258,6 +4258,80 @@
       "outputMore": 22
     },
     {
+      "name": "v1_climate_weather_alerts",
+      "description": "Active National Weather Service alerts at one US point: event, severity, urgency, area, expiry; use it before routing freight or siting field work, not for forecasts; returns e.g. 29.74,-83.349: alert_count=1 highest_severity=Severe (Flood Warning); cached 5 min; no charge if NWS fails; input: `lat`, `lon`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lat": {
+            "type": "number",
+            "maximum": 90,
+            "minimum": -90,
+            "description": "Latitude in decimal degrees, e.g. 29.76 (Houston).",
+            "examples": [
+              29.74
+            ]
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 180,
+            "minimum": -180,
+            "description": "Longitude in decimal degrees, e.g. -95.37 (Houston); negative is west.",
+            "examples": [
+              -83.349
+            ]
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/climate/weather-alerts",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "lat",
+          "lon"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "weather_alerts_us_v1_climate_weather_alerts_get",
+      "remotePath": "/v1/climate/weather-alerts",
+      "alias": "weather_alerts_us",
+      "title": "Weather Alerts Us",
+      "blurb": "Return the weather alerts us. Active National Weather Service alerts at one US point: event, severity, urgency, area, expiry; use it before routing freight or siting field work, not for forecasts; returns e.g. 29.74,-83.349: alert_count=1 highest_severity=Severe (Flood Warning); cached 5 min; no charge if NWS fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "v1_commerce_deliverable_acceptance",
       "description": "Checks every requirement on four dimensions — presence, integrity (digest), size and format — and returns accept | reject | accept_with_notes with a per-requirement row — use it to answer: is the delivered artifact set the deliverable?",
       "inputSchema": {
@@ -4737,6 +4811,136 @@
         "checked_at"
       ],
       "outputMore": 40
+    },
+    {
+      "name": "v1_company_lei",
+      "description": "Look up a legal entity in any country by its LEI in the GLEIF LEI records; use it when an agent holds an LEI or needs the entity's home register and number; returns e.g. name \"Bloomberg Finance L.P.\", country US-DE, status \"entity ACTIVE; registration ISSUED\"; cached 1 h; no charge if GLEIF fails or the LEI is not found; input: `lei`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lei": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ISO 17442 Legal Entity Identifier, 20 uppercase letters and digits, e.g. 5493001KJTIIGC8Y1R12 Optional.",
+            "examples": [
+              "5493001KJTIIGC8Y1R12"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/company/lei",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "lei"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "company_lei_lookup_v1_company_lei_get",
+      "remotePath": "/v1/company/lei",
+      "alias": "company_lei_lookup",
+      "title": "Company Lei Lookup",
+      "blurb": "Return the company lei lookup. Look up a legal entity in any country by its LEI in the GLEIF LEI records; use it when an agent holds an LEI or needs the entity's home register and number; returns e.g. name \"Bloomberg Finance L.P.\", country US-DE, status \"entity ACTIVE; registration ISSUED\"; cached 1 h; no charge if GLEIF fails or the LEI is not found.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_company_register_no",
+      "description": "Look up a Norwegian company by 9-digit organisation number in the Brønnøysund register to confirm it exists before paying or onboarding it; returns e.g. name \"EQUINOR ASA\", legal form \"Allmennaksjeselskap\", konkurs=false; cached 1 h; no charge if not found or the register fails; input: `org_number`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "org_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Norwegian organisation number, exactly 9 digits, no spaces, e.g. 923609016 Optional.",
+            "examples": [
+              "923609016"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/company/register/no",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "org_number"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "company_register_no_v1_company_register_no_get",
+      "remotePath": "/v1/company/register/no",
+      "alias": "company_register_no",
+      "title": "Company Register No",
+      "blurb": "Return the company register no. Look up a Norwegian company by 9-digit organisation number in the Brønnøysund register to confirm it exists before paying or onboarding it; returns e.g. name \"EQUINOR ASA\", legal form \"Allmennaksjeselskap\", konkurs=false; cached 1 h; no charge if not found or the register fails.",
+      "annotations": {
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
     },
     {
       "name": "v1_compliance_check",
@@ -7405,6 +7609,199 @@
       }
     },
     {
+      "name": "v1_energy_grid_carbon",
+      "description": "GB grid carbon intensity for one postcode region now and every half hour for 48 hours, with the generation mix; use it when scheduling compute or charging for the cleanest GB hours, not for other countries; returns e.g. SW1A London: intensity_gco2_kwh=165 index=moderate, cleanest 118 at 2026-12-18T08:30Z; cached 30 min; no charge if the API fails; input: `postcode`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 10,
+            "description": "GB outward postcode, e.g. SW1A or M1; a full postcode such as SW1A 1AA is cut to its outward part.",
+            "examples": [
+              "SW1A"
+            ]
+          }
+        },
+        "required": [
+          "postcode"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/energy/grid-carbon",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "postcode"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "grid_carbon_intensity_v1_energy_grid_carbon_get",
+      "remotePath": "/v1/energy/grid-carbon",
+      "alias": "grid_carbon_intensity",
+      "title": "Grid Carbon Intensity",
+      "blurb": "Return the grid carbon intensity. GB grid carbon intensity for one postcode region now and every half hour for 48 hours, with the generation mix; use it when scheduling compute or charging for the cleanest GB hours, not for other countries; returns e.g. SW1A London: intensity_gco2_kwh=165 index=moderate, cleanest 118 at 2026-12-18T08:30Z; cached 30 min; no charge if the API fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_energy_grid_carbon_de",
+      "description": "Germany's electricity generation mix by fuel from Bundesnetzagentur SMARD, intensity null as SMARD publishes none; use it when scheduling compute or EV charging in Germany, not for other countries; returns e.g. as_of 2026-12-22T04:30:00Z: gas 0.2551, lignite 0.2123, wind_onshore 0.1694, intensity_gco2_kwh null; cached 15 min; no charge if SMARD fails or is stale; input: optional `at`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional UTC moment in ISO 8601, e.g. 2026-12-21T14:00:00Z; omit for the latest published interval.",
+            "examples": [
+              "2026-12-22T04:40:00Z"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/energy/grid-carbon/de",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "at"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "grid_carbon_de_v1_energy_grid_carbon_de_get",
+      "remotePath": "/v1/energy/grid-carbon/de",
+      "alias": "grid_carbon_de",
+      "title": "Grid Carbon De",
+      "blurb": "Return the grid carbon de. Germany's electricity generation mix by fuel from Bundesnetzagentur SMARD, intensity null as SMARD publishes none; use it when scheduling compute or EV charging in Germany, not for other countries; returns e.g. as_of 2026-12-22T04:30:00Z: gas 0.2551, lignite 0.2123, wind_onshore 0.1694, intensity_gco2_kwh null; cached 15 min; no charge if SMARD fails or is stale.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_energy_grid_carbon_dk",
+      "description": "Denmark's grid carbon intensity in gCO2/kWh (DK1, DK2, national) and generation mix from Energinet; use it when scheduling compute or EV charging in Denmark; returns e.g. intensity_gco2_kwh 127.7, offshore_wind 0.3567; cached 5 min; no charge if the source fails or is stale; input: optional `at`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional UTC moment in ISO 8601, e.g. 2026-12-21T14:00:00Z; omit for the latest published interval.",
+            "examples": [
+              "2026-12-22T07:00:00Z"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/energy/grid-carbon/dk",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "at"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "grid_carbon_dk_v1_energy_grid_carbon_dk_get",
+      "remotePath": "/v1/energy/grid-carbon/dk",
+      "alias": "grid_carbon_dk",
+      "title": "Grid Carbon Dk",
+      "blurb": "Return the grid carbon dk. Denmark's grid carbon intensity in gCO2/kWh (DK1, DK2, national) and generation mix from Energinet; use it when scheduling compute or EV charging in Denmark; returns e.g. intensity_gco2_kwh 127.7, offshore_wind 0.3567; cached 5 min; no charge if the source fails or is stale; input: optional `at`.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "v1_evidence_ingest",
       "description": "Seal one signed-attribution / forensics evidence record ('who did what', actor DID + action hash + timestamps) into a tamper-evident vault entry (Ed25519 + SHA-256); required inputs: `actor_did`, `action`.",
       "inputSchema": {
@@ -8632,6 +9029,69 @@
         "public_key"
       ],
       "outputMore": 5
+    },
+    {
+      "name": "v1_health_drug_safety",
+      "description": "FDA safety record for one drug from openFDA: adverse event reports, serious share, top reactions, label warnings and boxed warning; use before a pharmacovigilance review, not for dosing; returns e.g. metformin: adverse_event_reports=360956 serious_share=0.6884 top reaction DIARRHOEA, boxed warning yes; cached 24 h; not medical advice; no charge if openFDA fails; input: `drug`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "drug": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Generic or brand drug name, e.g. metformin or Lipitor.",
+            "examples": [
+              "metformin"
+            ]
+          }
+        },
+        "required": [
+          "drug"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/health/drug-safety",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "drug"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.01",
+        "currency": "USD",
+        "amountAtomic": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "drug_safety_brief_v1_health_drug_safety_get",
+      "remotePath": "/v1/health/drug-safety",
+      "alias": "drug_safety_brief",
+      "title": "Drug Safety Brief",
+      "blurb": "Return the drug safety brief. FDA safety record for one drug from openFDA: adverse event reports, serious share, top reactions, label warnings and boxed warning; use before a pharmacovigilance review, not for dosing; returns e.g. metformin: adverse_event_reports=360956 serious_share=0.6884 top reaction DIARRHOEA, boxed warning yes; cached 24 h; not medical advice; no charge if openFDA fails.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "v1_identity_agent_attest",
@@ -16462,6 +16922,201 @@
       "outputMore": 30
     },
     {
+      "name": "v1_screen_party_ca",
+      "description": "Screen a name against Canada's autonomous sanctions list (SEMA, JVCFOR) from Global Affairs Canada; use it for a counterparty with a Canadian nexus; returns e.g. 'Tatneft' -> possible_match, PJSC Tatneft (Russia / Russie, listed 2026-02-19); no charge if the list is stale; not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Person, company or vessel name to screen, 2 to 200 characters, Latin script, e.g. Ivan Petrov or Joint Stock Company Rakurs. Optional.",
+            "examples": [
+              "Tatneft"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/screen/party/ca",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "q"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.01",
+        "currency": "USD",
+        "amountAtomic": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "screen_party_ca_v1_screen_party_ca_get",
+      "remotePath": "/v1/screen/party/ca",
+      "alias": "screen_party_canada",
+      "title": "Screen Party Canada",
+      "blurb": "Screen a name against Canada's autonomous sanctions list (SEMA, JVCFOR) from Global Affairs Canada; use it for a counterparty with a Canadian nexus; returns e.g. 'Tatneft' -> possible_match, PJSC Tatneft (Russia / Russie, listed 2026-02-19); no charge if the list is stale; not legal advice.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_screen_party_fr",
+      "description": "Screen a name against France's Registre national des gels, the DG Trésor asset-freeze register; use it for a counterparty with a French nexus; returns e.g. 'Joint Stock Company Rakurs' -> possible_match, Joint Stock Company Rakurs (registry 8870, Personne morale); no charge if the list is stale; not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Person, company or vessel name to screen, 2 to 200 characters, Latin script, e.g. Ivan Petrov or Joint Stock Company Rakurs. Optional.",
+            "examples": [
+              "Joint Stock Company Rakurs"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/screen/party/fr",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "q"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.01",
+        "currency": "USD",
+        "amountAtomic": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "screen_party_fr_v1_screen_party_fr_get",
+      "remotePath": "/v1/screen/party/fr",
+      "alias": "screen_party_france",
+      "title": "Screen Party France",
+      "blurb": "Screen a name against France's Registre national des gels, the DG Trésor asset-freeze register; use it for a counterparty with a French nexus; returns e.g. 'Joint Stock Company Rakurs' -> possible_match, Joint Stock Company Rakurs (registry 8870, Personne morale); no charge if the list is stale; not legal advice.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_screen_party_jp",
+      "description": "Screen a name against Japan's Ministry of Finance asset-freeze list under the Foreign Exchange and Foreign Trade Act; use it for a counterparty with a Japanese nexus; returns e.g. 'JSC Kalashnikov Concern' -> possible_match, JSC Kalashnikov Concern (entry 028-000048, notice 2022.10.7); no charge if the list is stale; not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Person, company or vessel name to screen, 2 to 200 characters, Latin script, e.g. Ivan Petrov or Joint Stock Company Rakurs. Optional.",
+            "examples": [
+              "JSC Kalashnikov Concern"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/screen/party/jp",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "q"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.01",
+        "currency": "USD",
+        "amountAtomic": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "screen_party_jp_v1_screen_party_jp_get",
+      "remotePath": "/v1/screen/party/jp",
+      "alias": "screen_party_japan",
+      "title": "Screen Party Japan",
+      "blurb": "Screen a name against Japan's Ministry of Finance asset-freeze list under the Foreign Exchange and Foreign Trade Act; use it for a counterparty with a Japanese nexus; returns e.g. 'JSC Kalashnikov Concern' -> possible_match, JSC Kalashnikov Concern (entry 028-000048, notice 2022.10.7); no charge if the list is stale; not legal advice.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "v1_sec_extract",
       "description": "Extract structured company and SEC filing data for a stock ticker; required inputs: `ticker`.",
       "inputSchema": {
@@ -19487,9 +20142,9 @@
         ]
       },
       "pricing": {
-        "amountUsd": "0.0075",
+        "amountUsd": "0.005",
         "currency": "USD",
-        "amountAtomic": "7500",
+        "amountAtomic": "5000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "assetSymbol": "USDC",
         "network": "eip155:8453",
@@ -19548,9 +20203,9 @@
         ]
       },
       "pricing": {
-        "amountUsd": "0.0075",
+        "amountUsd": "0.005",
         "currency": "USD",
-        "amountAtomic": "7500",
+        "amountAtomic": "5000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "assetSymbol": "USDC",
         "network": "eip155:8453",
@@ -19563,6 +20218,82 @@
       "alias": "text_outline",
       "title": "Text Outline",
       "blurb": "Return the text outline. Outline a long text or markdown document: nested `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections or chunk it; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.' Same text, same outline: fixed parsing rules, no model reading the document.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_text_sentiment",
+      "description": "Score one English text (review, ticket, headline, message) positive, neutral or negative from a fixed published word list with negation rules; use it to triage text repeatably, not to judge truth or sarcasm; returns e.g. positive, score 0.3038 (friendly +2.493, clean -1.258); read-only; input: `text`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "description": "The text to score, 1 to 5,000 characters: a review, ticket, headline or message. Example: \"The staff were very friendly, but the room was not clean.\".",
+            "examples": [
+              "The staff were very friendly, but the room was not clean."
+            ]
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Language of the text; only `en` (the default) is supported. Example: \"en\".",
+            "default": "en",
+            "examples": [
+              "en"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "POST",
+        "path": "/v1/text/sentiment",
+        "hasBody": true,
+        "multipart": false,
+        "queryParams": [],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "text_sentiment_v1_text_sentiment_post",
+      "remotePath": "/v1/text/sentiment",
+      "alias": "text_sentiment",
+      "title": "Text Sentiment",
+      "blurb": "Score one English text (review, ticket, headline, message) positive, neutral or negative from a fixed published word list with negation rules; use it to triage text repeatably, not to judge truth or sarcasm; returns e.g. positive, score 0.3038 (friendly +2.493, clean -1.258); read-only.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
@@ -19720,6 +20451,86 @@
         "as_of_block"
       ],
       "outputMore": 95
+    },
+    {
+      "name": "v1_trade_tariff_gb",
+      "description": "Import duty, VAT and import measures for a commodity code entering Great Britain, from HMRC's GOV.UK Trade Tariff; use it before importing; returns e.g. 6109100010 from CN: third country duty \"12.00 %\", VAT 0.00 % / 20.00 %; cached 24 h; not charged on failure; input: `commodity_code`, `origin`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "commodity_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Declarable 10-digit commodity code, e.g. 6109100010 (cotton T-shirts). Optional.",
+            "examples": [
+              "6109100010"
+            ]
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional ISO 3166-1 alpha-2 country of origin, e.g. CN; omit to get every preference row.",
+            "examples": [
+              "CN"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/trade/tariff/gb",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "commodity_code",
+          "origin"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.005",
+        "currency": "USD",
+        "amountAtomic": "5000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "tariff_import_gb_v1_trade_tariff_gb_get",
+      "remotePath": "/v1/trade/tariff/gb",
+      "alias": "tariff_import_gb",
+      "title": "Tariff Import Gb",
+      "blurb": "Return the tariff import gb. Import duty, VAT and import measures for a commodity code entering Great Britain, from HMRC's GOV.UK Trade Tariff; use it before importing; returns e.g. 6109100010 from CN: third country duty \"12.00 %\", VAT 0.00 % / 20.00 %; cached 24 h; not charged on failure.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "v1_uptime_attest",
