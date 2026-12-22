@@ -1,8 +1,8 @@
 {
-    "generatedAt": "2026-12-20T20:59:27.873Z",
+    "generatedAt": "2026-12-21T22:10:52.525Z",
     "source": "https://x402.synthexforge.com/openapi.json",
     "sourceVersion": "2.0.0",
-    "paidToolCount": 211,
+    "paidToolCount": 219,
     "freeToolCount": 1,
     "tools": [
         {
@@ -44,19 +44,13 @@
             },
             "operationId": "ebook_download_api_ebook_download_get",
             "remotePath": "/api/ebook/download",
-            "alias": "api_ebook_download",
-            "title": "Api Ebook Download",
-            "blurb": "Stream the full 121-page PDF on settlement. The full 121-page book 'x402 — The Agent Economy' — the definitive account of building machine-native services agents pay for, in one file.",
+            "title": "api_ebook_download",
+            "blurb": "Download the full ebook 'x402 — The Agent Economy' (Facilitator Press / Synthex Forge): 121 pages, 12 chapters, 19 code blocks on building machine-native services agents pay for over x402.",
             "annotations": {
                 "readOnlyHint": true,
                 "idempotentHint": true,
-                "openWorldHint": false
-            },
-            "outputFields": [
-                "content",
-                "content_type",
-                "filename"
-            ]
+                "openWorldHint": true
+            }
         },
         {
             "name": "v1_a2a_escrow",
@@ -5675,7 +5669,7 @@
         },
         {
             "name": "v1_credentials_issue",
-            "description": "Issue a scoped, expiring capability credential for an agent -- the missing half of the permissions idea; required inputs: `subject`.",
+            "description": "Issue a scoped, expiring capability credential for an agent, the missing half of the permissions idea; required inputs: `subject`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -6951,7 +6945,7 @@
         },
         {
             "name": "v1_dispute_ruling",
-            "description": "Advisory adjudication on a claimed failure of delivery -- a signed ruling produced by a deterministic rubric over the evidence the parties supply.",
+            "description": "Advisory adjudication on a claimed failure of delivery, a signed ruling produced by a deterministic rubric over the evidence the parties supply.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7048,8 +7042,70 @@
             "outputMore": 21
         },
         {
+            "name": "v1_econ_series",
+            "description": "Latest US macro print (CPI, jobs, GDP, fed funds, Treasury yields) from the agency, with change vs prior and year ago. Use it when an agent needs the newest print; e.g. UNRATE 4.0% for 2026-11 (-0.1 pp on the prior print), next release 2027-01-08. No charge if the agency cannot be read.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "series": {
+                        "type": "string",
+                        "maxLength": 32,
+                        "description": "Series id, e.g. CPIAUCSL, UNRATE, PAYEMS, GDPC1, FEDFUNDS, DGS2, DGS10. Unknown ids answer 422 listing the supported ones.",
+                        "examples": [
+                            "UNRATE"
+                        ]
+                    }
+                },
+                "required": [
+                    "series"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/econ/series",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "series"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.001",
+                "currency": "USD",
+                "amountAtomic": "1000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "econ_series_card_v1_econ_series_get",
+            "remotePath": "/v1/econ/series",
+            "alias": "econ_series_card",
+            "title": "Econ Series Card",
+            "blurb": "Return the econ series card. Latest US macro print (CPI, jobs, GDP, fed funds, Treasury yields) from the agency, with change vs prior and year ago. Use it when an agent needs the newest print; e.g. UNRATE 4.0% for 2026-11 (-0.1 pp on the prior print), next release 2027-01-08. No charge if the agency cannot be read.",
+            "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
             "name": "v1_edge_prior",
-            "description": "Includes the failures: public quant libraries sell what worked; nobody publishes negative results with sample sizes — use it to answer: the prior-test registry -- has this been tested before, and what was the result?",
+            "description": "Includes the failures: public quant libraries sell what worked; nobody publishes negative results with sample sizes — use it to answer: the prior-test registry, has this been tested before, and what was the result?",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -7161,7 +7217,7 @@
         },
         {
             "name": "v1_edge_replication",
-            "description": "Is that track record real? -- the high-ticket judgement service: request (all three required): {returns: [floats] | returns_csv_b64: string, frequency: 'daily'|'per_trade', trials_attempted: int >= 2}; optional.",
+            "description": "Is that track record real?, the high-ticket judgement service: request (all three required): {returns: [floats] | returns_csv_b64: string, frequency: 'daily'|'per_trade', trials_attempted: int >= 2}; optional.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -9209,6 +9265,68 @@
             "outputMore": 14
         },
         {
+            "name": "v1_link_check",
+            "description": "Before your agent opens a link, signs or pays: is the domain on the phishing and drainer lists we record daily, does it look like a well-known wallet or exchange domain, how old is it and where does it really redirect; e.g. app.uniswap.org (uniswap.org), registered 2018-03-02, live 200 after 0 redirect(s), 0 flag(s); input: `url`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "description": "The link to check, e.g. https://app.uniswap.org/swap. A bare domain is read as https.",
+                        "examples": [
+                            "https://app.uniswap.org/swap"
+                        ]
+                    }
+                },
+                "required": [
+                    "url"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/link/check",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "url"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.005",
+                "currency": "USD",
+                "amountAtomic": "5000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "link_check_v1_link_check_get",
+            "remotePath": "/v1/link/check",
+            "alias": "link_check",
+            "title": "Link Check",
+            "blurb": "Return the link check. Before your agent opens a link, signs or pays: is the domain on the phishing and drainer lists we record daily, does it look like a well-known wallet or exchange domain, how old is it and where does it really redirect; e.g. app.uniswap.org (uniswap.org) -- registered 2018-03-02 -- live 200 after 0 redirect(s) -- 0 flag(s).",
+            "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
             "name": "v1_mandate_compliance",
             "description": "A signed, dated compliance certificate an allocator can file: does this portfolio comply with this mandate.",
             "inputSchema": {
@@ -10140,7 +10258,7 @@
         },
         {
             "name": "v1_mcp_server_check",
-            "description": "Before your agent connects to an MCP server: its official registry record and verified publisher, the tools it serves right now, hidden instructions in those tools, and what changed since we first saw it; e.g. io.github.example-org/weather-mcp -- registry v1.2.0, 3 version(s) since 2026-08-01 -- live 2 tools, 212ms -- 0 flag(s); input: `name` or `url`.",
+            "description": "Before your agent connects to an MCP server: its official registry record and verified publisher, the tools it serves right now, hidden instructions in those tools, and what changed since we first saw it; e.g. io.github.example-org/weather-mcp, registry v1.2.0, 3 version(s) since 2026-08-01, live 2 tools, 212ms, 0 flag(s); input: `name` or `url`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -11509,6 +11627,94 @@
                 "attestation_id"
             ],
             "outputMore": 57
+        },
+        {
+            "name": "v1_package_check",
+            "description": "Before your agent installs an npm or PyPI package: does it exist, known vulnerabilities in that version, install-time code, look-alike names of popular packages, and new publishers since we first saw it; e.g. npm:fixture-http-client@2.3.1, first published 2021-03-01, 2 versions, popular rank 6, 0 known vuln(s), 0 flag(s); input: `ecosystem`, `name`, optional `version`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "ecosystem": {
+                        "type": "string",
+                        "maxLength": 8,
+                        "description": "The package registry: npm or pypi. Example: \"npm\".",
+                        "examples": [
+                            "npm"
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 214,
+                        "description": "The package name exactly as you would install it, e.g. lodash, @types/node or requests.",
+                        "examples": [
+                            "fixture-http-client"
+                        ]
+                    },
+                    "version": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 64
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "An exact version such as 4.17.21. Omit for the latest version. Example: \"2.3.1\".",
+                        "examples": [
+                            "2.3.1"
+                        ]
+                    }
+                },
+                "required": [
+                    "ecosystem",
+                    "name"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/package/check",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "ecosystem",
+                    "name",
+                    "version"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.005",
+                "currency": "USD",
+                "amountAtomic": "5000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "package_check_v1_package_check_get",
+            "remotePath": "/v1/package/check",
+            "alias": "package_check",
+            "title": "Package Check",
+            "blurb": "Package the check. Before your agent installs an npm or PyPI package: does it exist, known vulnerabilities in that version, install-time code, look-alike names of popular packages, and new publishers since we first saw it; e.g. npm:fixture-http-client@2.3.1 -- first published 2021-03-01, 2 versions, popular rank 6 -- 0 known vuln(s) -- 0 flag(s)optional.",
+            "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            }
         },
         {
             "name": "v1_pass_purchase",
@@ -17197,7 +17403,7 @@
         },
         {
             "name": "v1_service_contract_verify",
-            "description": "The caller supplies the declared contract and the observations it made; the answer compares them over three named checks -- price (the 402 accepts[0].amount vs the declared price) — use it to answer: does a service behave as it advertises?",
+            "description": "The caller supplies the declared contract and the observations it made; the answer compares them over three named checks, price (the 402 accepts[0].amount vs the declared price) — use it to answer: does a service behave as it advertises?",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -18002,7 +18208,7 @@
         },
         {
             "name": "v1_sme_screen",
-            "description": "Company intelligence with our own lbo engine -- screen a Portuguese SME sale against the house capital structure and get a signed, reproducible underwriting verdict.",
+            "description": "Company intelligence with our own lbo engine, screen a Portuguese SME sale against the house capital structure and get a signed, reproducible underwriting verdict.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -18493,6 +18699,130 @@
                 "attested_at"
             ],
             "outputMore": 32
+        },
+        {
+            "name": "v1_stablecoin_depeg_check",
+            "description": "Is a US-dollar stablecoin holding its $1 peg: DeFiLlama price vs $1 with a stable/watch/depegged label and thresholds, supply by chain and the issuer's latest reserve report date; use before you accept or pay in a stablecoin; returns e.g. label=stable price=0.9998 deviation_pct=-0.0231 attestation=2026-10-31; no charge if DeFiLlama cannot be read; input: `symbol`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "symbol": {
+                        "type": "string",
+                        "maxLength": 20,
+                        "description": "Stablecoin ticker as DeFiLlama lists it, e.g. USDC, USDT, DAI, USDe.",
+                        "examples": [
+                            "USDC"
+                        ]
+                    }
+                },
+                "required": [
+                    "symbol"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/stablecoin/depeg-check",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "symbol"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.005",
+                "currency": "USD",
+                "amountAtomic": "5000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "stablecoin_depeg_check_v1_stablecoin_depeg_check_get",
+            "remotePath": "/v1/stablecoin/depeg-check",
+            "alias": "stablecoin_depeg_check",
+            "title": "Stablecoin Depeg Check",
+            "blurb": "Return the stablecoin depeg check. Is a US-dollar stablecoin holding its $1 peg: DeFiLlama price vs $1 with a stable/watch/depegged label and thresholds, supply by chain and the issuer's latest reserve report date; use before you accept or pay in a stablecoin; returns e.g. label=stable price=0.9998 deviation_pct=-0.0231 attestation=2026-10-31; no charge if DeFiLlama cannot be read.",
+            "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
+            "name": "v1_stablecoin_freeze_check",
+            "description": "Check whether an EVM address is frozen by Circle USDC (Base, Ethereum) or Tether USDT (Ethereum), or on OFAC; use before you send or take stablecoins; returns e.g. frozen_usdc_base=true frozen_usdc_ethereum=true frozen_usdt_ethereum=true ofac_match=true; no charge if a read fails; input: `address`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "maxLength": 42,
+                        "description": "EVM address, 0x followed by 40 hex characters. Example: \"0x252a8bd2319d8a555b872990601221b3a2053bce\".",
+                        "examples": [
+                            "0x252a8bd2319d8a555b872990601221b3a2053bce"
+                        ]
+                    }
+                },
+                "required": [
+                    "address"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/stablecoin/freeze-check",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "address"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.002",
+                "currency": "USD",
+                "amountAtomic": "2000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "stablecoin_freeze_check_v1_stablecoin_freeze_check_get",
+            "remotePath": "/v1/stablecoin/freeze-check",
+            "alias": "stablecoin_freeze_check",
+            "title": "Stablecoin Freeze Check",
+            "blurb": "Check whether an EVM address is frozen by Circle USDC (Base, Ethereum) or Tether USDT (Ethereum), or on OFAC; use before you send or take stablecoins; returns e.g. frozen_usdc_base=true frozen_usdc_ethereum=true frozen_usdt_ethereum=true ofac_match=true; no charge if a read fails.",
+            "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            }
         },
         {
             "name": "v1_strategy_capacity",
@@ -19241,7 +19571,7 @@
         },
         {
             "name": "v1_token_pretrade",
-            "description": "Before you buy a token on Base: contract powers, liquidity, holder concentration, and its owner, deployer and top holders screened against OFAC, in one call; e.g. FIX (0x1111111111111111111111111111111111111111) -- 4210 holders, 97d old, $0.0412 -- pool found -- 0 flag(s); input: `address`.",
+            "description": "Before you buy a token on Base: contract powers, liquidity, holder concentration, and its owner, deployer and top holders screened against OFAC, in one call; e.g. FIX (0x1111111111111111111111111111111111111111), 4210 holders, 97d old, $0.0412, pool found, 0 flag(s); input: `address`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -19308,6 +19638,88 @@
                 "detail"
             ],
             "outputMore": 16
+        },
+        {
+            "name": "v1_token_verdict",
+            "description": "Should I buy this token now? A go | caution | avoid verdict on Base, Ethereum or Solana. Returns e.g. verdict go, price $0.002577, 24h +2.72%, liquidity $227,120.78, top-10 holders 29.91%, mint power none. You are only charged when the call succeeds. Required input: `address`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$",
+                        "description": "The token's contract address (EVM, 0x followed by 40 hex characters) or mint address (Solana, base58). Example: \"0x532f27101965dd16442E59d40670FaF5eBB142E4\".",
+                        "examples": [
+                            "0x532f27101965dd16442E59d40670FaF5eBB142E4"
+                        ]
+                    },
+                    "chain": {
+                        "type": "string",
+                        "pattern": "(?i)^(base|solana|ethereum)$",
+                        "description": "The chain the token lives on: base, solana or ethereum. Defaults to base. Example: \"base\".",
+                        "examples": [
+                            "base"
+                        ],
+                        "default": "base"
+                    }
+                },
+                "required": [
+                    "address"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/token/verdict",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "address",
+                    "chain"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.01",
+                "currency": "USD",
+                "amountAtomic": "10000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "token_pretrade_verdict_v1_token_verdict_get",
+            "remotePath": "/v1/token/verdict",
+            "alias": "token_pretrade_verdict",
+            "title": "Token Pretrade Verdict",
+            "blurb": "Return the token pretrade verdict. Answers: Should I buy this token now? A go | caution | avoid verdict on Base, Ethereum or Solana. Returns e.g. verdict go, price $0.002577, 24h +2.72%, liquidity $227,120.78, top-10 holders 29.91%, mint power none. You are only charged when the call succeeds.",
+            "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "outputFields": [
+                "abi",
+                "active",
+                "address",
+                "admin",
+                "as_of_block"
+            ],
+            "outputMore": 95
         },
         {
             "name": "v1_uptime_attest",
@@ -20597,8 +21009,71 @@
             "outputMore": 33
         },
         {
+            "name": "v1_wallet_approvals",
+            "description": "Which contracts and addresses can still move a Base wallet's tokens: every open allowance, NFT operator and Permit2 approval at its current on-chain value, spenders on drainer or sanctions lists, what each could move now, and the revoke transaction; e.g. 0x0c121d7857eaa264a3e7d883d1496658f6e74647, 2 open approval(s), $12.50 movable, 2 flag(s): 1 unlimited approval(s) open; about $12.50 of tokens the wallet holds now could be moved by approved spenders; input: `address`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "minLength": 42,
+                        "maxLength": 42,
+                        "description": "The Base wallet address whose approvals to check (0x + 40 hex). Example: \"0x0c121d7857eaa264a3e7d883d1496658f6e74647\".",
+                        "examples": [
+                            "0x0c121d7857eaa264a3e7d883d1496658f6e74647"
+                        ]
+                    }
+                },
+                "required": [
+                    "address"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "GET",
+                "path": "/v1/wallet/approvals",
+                "hasBody": false,
+                "multipart": false,
+                "queryParams": [
+                    "address"
+                ],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.02",
+                "currency": "USD",
+                "amountAtomic": "20000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "wallet_approvals_v1_wallet_approvals_get",
+            "remotePath": "/v1/wallet/approvals",
+            "alias": "wallet_approvals_check",
+            "title": "Wallet Approvals Check",
+            "blurb": "Return the wallet approvals check. Which contracts and addresses can still move a Base wallet's tokens: every open allowance, NFT operator and Permit2 approval at its current on-chain value, spenders on drainer or sanctions lists, what each could move now, and the revoke transaction; e.g. 0x0c12…4647 -- 2 open approval(s) -- $12.50 movable -- 2 flag(s): 1 unlimited.",
+            "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
             "name": "v1_wallet_risk",
-            "description": "Before you pay or accept money from a Base wallet, check it and everyone it dealt with directly against the OFAC addresses we record daily; e.g. 0x0c121d7857eaa264a3e7d883d1496658f6e74647 -- 2 counterparties screened in its last 3 transfers since 2026-12-06 -- 0 flag(s); input: `address`.",
+            "description": "Before you pay or accept money from a Base wallet, check it and everyone it dealt with directly against the OFAC addresses we record daily; e.g. 0x0c121d7857eaa264a3e7d883d1496658f6e74647, 2 counterparties screened in its last 3 transfers since 2026-12-06, 0 flag(s); input: `address`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -21275,7 +21750,7 @@
         },
         {
             "name": "v1_x402_seller_check",
-            "description": "Before you pay an x402 seller, check it: our own 6-hourly history of the endpoint, its listing, a live unpaid probe and a payTo sanctions screen, with plain flags; e.g. x402.synthexforge.com/v1/x402/index -- observed 8x over 26d, 100.0% payable -- asks $0.02 on eip155:8453 now (212 ms) -- 0 flag(s); input: `url`.",
+            "description": "Before you pay an x402 seller, check it: our own 6-hourly history of the endpoint, its listing, a live unpaid probe and a payTo sanctions screen, with plain flags; e.g. x402.synthexforge.com/v1/x402/index, observed 8x over 26d, 100.0% payable, asks $0.02 on eip155:8453 now (212 ms), 0 flag(s); input: `url`.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -21334,6 +21809,88 @@
                 "idempotentHint": true,
                 "openWorldHint": false
             }
+        },
+        {
+            "name": "v1_x402_tool_finder",
+            "description": "Which x402 endpoint to pay for a job: up to 5 Bazaar listings ranked by repeat buyers over 30 days, with price, networks, uptime and our probe verdict; e.g. #1 https://strawberryking.synology.me/v1/funding $0.005, 5 payers / 6 calls in 30d, verdict unknown. Input: `task`, optional `max_price_usd`. No charge if the Bazaar cannot be read or nothing matches.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "task": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 3,
+                        "description": "What the agent needs done, in plain words, 3 to 300 characters. Example: \"current funding rate for ETH perps\".",
+                        "examples": [
+                            "current funding rate for ETH perps"
+                        ]
+                    },
+                    "max_price_usd": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 16
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Optional price ceiling per call as a decimal string, e.g. \"0.01\".",
+                        "examples": [
+                            "0.01"
+                        ]
+                    }
+                },
+                "required": [
+                    "task"
+                ]
+            },
+            "outputSchema": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "endpoint": {
+                "method": "POST",
+                "path": "/v1/x402/tool-finder",
+                "hasBody": true,
+                "multipart": false,
+                "queryParams": [],
+                "headerParams": [
+                    "X-Zeux-Pass",
+                    "Idempotency-Key"
+                ]
+            },
+            "pricing": {
+                "amountUsd": "0.005",
+                "currency": "USD",
+                "amountAtomic": "5000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "assetSymbol": "USDC",
+                "network": "eip155:8453",
+                "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+                "scheme": "exact",
+                "rail": "x402/base/usdc"
+            },
+            "operationId": "x402_tool_finder_v1_x402_tool_finder_post",
+            "remotePath": "/v1/x402/tool-finder",
+            "alias": "x402_tool_finder",
+            "title": "X402 Tool Finder",
+            "blurb": "Return the x402 tool finder. Given a job in plain words (e.g. 'current funding rate for ETH perps'), return up to 5 paid x402 endpoints that do it, ranked by repeat buyers over 30 days, with price, networks, uptime and our probe verdict on whether each delivers after payment. Use it before paying an x402 endpoint you have not used.",
+            "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false
+            },
+            "outputFields": [
+                "results",
+                "catalogue_as_of",
+                "method",
+                "limitations"
+            ]
         }
     ]
 }

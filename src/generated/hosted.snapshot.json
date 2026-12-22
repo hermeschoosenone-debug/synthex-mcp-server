@@ -127,6 +127,30 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/climate/weather-alerts": {
+    "name": "weather_alerts_us",
+    "title": "Weather Alerts Us",
+    "description": "Active National Weather Service alerts at one US point: event, severity, urgency, area, expiry; use it before routing freight or siting field work, not for forecasts; returns e.g. 29.74,-83.349: alert_count=1 highest_severity=Severe (Flood Warning); cached 5 min; no charge if NWS fails; input: `lat`, `lon`. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "description": "The lat this operation operates on. See the schema for its type and whether it is required."
+        },
+        "lon": {
+          "type": "number",
+          "description": "The lon this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/company/check": {
     "name": "company_check",
     "title": "Company Check",
@@ -175,6 +199,46 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/company/lei": {
+    "name": "company_lei_lookup",
+    "title": "Company Lei Lookup",
+    "description": "Look up a legal entity in any country by its LEI in the GLEIF LEI records; use it when an agent holds an LEI or needs the entity's home register and number; returns e.g. name \"Bloomberg Finance L.P.\", country US-DE, status \"entity ACTIVE; registration ISSUED\"; cached 1 h; no charge if GLEIF fails or the LEI is not found; input: `lei`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lei": {
+          "type": "string",
+          "description": "The lei this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/company/register/no": {
+    "name": "company_register_no",
+    "title": "Company Register No",
+    "description": "Look up a Norwegian company by 9-digit organisation number in the Brønnøysund register to confirm it exists before paying or onboarding it; returns e.g. name \"EQUINOR ASA\", legal form \"Allmennaksjeselskap\", konkurs=false; cached 1 h; no charge if not found or the register fails; input: `org_number`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "org_number": {
+          "type": "string",
+          "description": "The org number this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  },
   "GET /v1/econ/series": {
     "name": "econ_series_card",
     "title": "Econ Series Card",
@@ -185,6 +249,86 @@
         "series": {
           "type": "string",
           "description": "The time series the operation reads."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/energy/grid-carbon": {
+    "name": "grid_carbon_intensity",
+    "title": "Grid Carbon Intensity",
+    "description": "GB grid carbon intensity for one postcode region now and every half hour for 48 hours, with the generation mix; use it when scheduling compute or charging for the cleanest GB hours, not for other countries; returns e.g. SW1A London: intensity_gco2_kwh=165 index=moderate, cleanest 118 at 2026-12-18T08:30Z; cached 30 min; no charge if the API fails; input: `postcode`. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "postcode": {
+          "type": "string",
+          "description": "The postcode this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/energy/grid-carbon/de": {
+    "name": "grid_carbon_de",
+    "title": "Grid Carbon De",
+    "description": "Germany's electricity generation mix by fuel from Bundesnetzagentur SMARD, intensity null as SMARD publishes none; use it when scheduling compute or EV charging in Germany, not for other countries; returns e.g. as_of 2026-12-22T04:30:00Z: gas 0.2551, lignite 0.2123, wind_onshore 0.1694, intensity_gco2_kwh null; cached 15 min; no charge if SMARD fails or is stale. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string",
+          "description": "The at this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/energy/grid-carbon/dk": {
+    "name": "grid_carbon_dk",
+    "title": "Grid Carbon Dk",
+    "description": "Denmark's grid carbon intensity in gCO2/kWh (DK1, DK2, national) and generation mix from Energinet; use it when scheduling compute or EV charging in Denmark; returns e.g. intensity_gco2_kwh 127.7, offshore_wind 0.3567; cached 5 min; no charge if the source fails or is stale; input: optional `at`. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string",
+          "description": "The at this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/health/drug-safety": {
+    "name": "drug_safety_brief",
+    "title": "Drug Safety Brief",
+    "description": "FDA safety record for one drug from openFDA: adverse event reports, serious share, top reactions, label warnings and boxed warning; use before a pharmacovigilance review, not for dosing; returns e.g. metformin: adverse_event_reports=360956 serious_share=0.6884 top reaction DIARRHOEA, boxed warning yes; cached 24 h; not medical advice; no charge if openFDA fails. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "drug": {
+          "type": "string",
+          "description": "The drug this operation operates on. See the schema for its type and whether it is required."
         }
       }
     },
@@ -467,6 +611,66 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/screen/party/ca": {
+    "name": "screen_party_canada",
+    "title": "Screen Party Canada",
+    "description": "Screen a name against Canada's autonomous sanctions list (SEMA, JVCFOR) from Global Affairs Canada; use it for a counterparty with a Canadian nexus; returns e.g. 'Tatneft' -> possible_match, PJSC Tatneft (Russia / Russie, listed 2026-02-19); no charge if the list is stale; not legal advice. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "The q this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/screen/party/fr": {
+    "name": "screen_party_france",
+    "title": "Screen Party France",
+    "description": "Screen a name against France's Registre national des gels, the DG Trésor asset-freeze register; use it for a counterparty with a French nexus; returns e.g. 'Joint Stock Company Rakurs' -> possible_match, Joint Stock Company Rakurs (registry 8870, Personne morale); no charge if the list is stale; not legal advice. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "The q this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/screen/party/jp": {
+    "name": "screen_party_japan",
+    "title": "Screen Party Japan",
+    "description": "Screen a name against Japan's Ministry of Finance asset-freeze list under the Foreign Exchange and Foreign Trade Act; use it for a counterparty with a Japanese nexus; returns e.g. 'JSC Kalashnikov Concern' -> possible_match, JSC Kalashnikov Concern (entry 028-000048, notice 2022.10.7); no charge if the list is stale; not legal advice. Costs $0.01 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "The q this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
   "GET /v1/sec/insider-trades": {
     "name": "sec_insider_trades",
     "title": "Sec Insider Trades",
@@ -622,6 +826,30 @@
         "chain": {
           "type": "string",
           "description": "The chain this operation operates on. See the schema for its type and whether it is required."
+        }
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "GET /v1/trade/tariff/gb": {
+    "name": "tariff_import_gb",
+    "title": "Tariff Import Gb",
+    "description": "Import duty, VAT and import measures for a commodity code entering Great Britain, from HMRC's GOV.UK Trade Tariff; use it before importing; returns e.g. 6109100010 from CN: third country duty \"12.00 %\", VAT 0.00 % / 20.00 %; cached 24 h; not charged on failure; input: `commodity_code`, `origin`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "commodity_code": {
+          "type": "string",
+          "description": "The commodity code this operation operates on. See the schema for its type and whether it is required."
+        },
+        "origin": {
+          "type": "string",
+          "description": "The origin this operation operates on. See the schema for its type and whether it is required."
         }
       }
     },
@@ -9097,7 +9325,7 @@
   "POST /v1/text/keywords": {
     "name": "text_keywords",
     "title": "Text Keywords",
-    "description": "Ranked keywords and key phrases of your text with score and count, plus key sentences as an extractive summary on request — use it for tags, search terms or a summary that must repeat. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3); required input: `text`. Costs $0.0075 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "description": "Ranked keywords and key phrases of your text with score and count, plus key sentences as an extractive summary on request — use it for tags, search terms or a summary that must repeat. E.g. a solar note -> 'solar panels' (score 10, count 2), 'solar' (score 9, count 3); required input: `text`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -9148,7 +9376,7 @@
   "POST /v1/text/outline": {
     "name": "text_outline",
     "title": "Text Outline",
-    "description": "Outline a long text or markdown document: nested `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections or chunk it; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.'; required inputs: `text`. Same text, same outline: fixed parsing rules, no model reading the document. Costs $0.0075 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "description": "Outline a long text or markdown document: nested `sections` (heading, first sentence, character offsets), `depth`, `offsets` — use it before reading a long document to pick sections or chunk it; e.g. an install guide -> 1 'Install' @0-104 'Run pip install acme.'; required inputs: `text`. Same text, same outline: fixed parsing rules, no model reading the document. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -9160,6 +9388,51 @@
           "description": "Markdown or plain text, up to 50,000 characters.",
           "examples": [
             "# Install\nRun pip install acme. It needs Python 3.10.\n\n## Configure\nSet ACME_KEY before the first run.\n\n# Usage\nCall acme.run() with a file path.\n"
+          ]
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "POST /v1/text/sentiment": {
+    "name": "text_sentiment",
+    "title": "Text Sentiment",
+    "description": "Score one English text (review, ticket, headline, message) positive, neutral or negative from a fixed published word list with negation rules; use it to triage text repeatably, not to judge truth or sarcasm; returns e.g. positive, score 0.3038 (friendly +2.493, clean -1.258); read-only; input: `text`. Costs $0.005 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 5000,
+          "minLength": 1,
+          "title": "Text",
+          "description": "The text to score, 1 to 5,000 characters: a review, ticket, headline or message.",
+          "examples": [
+            "The staff were very friendly, but the room was not clean."
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Language",
+          "description": "Language of the text; only `en` (the default) is supported.",
+          "default": "en",
+          "examples": [
+            "en"
           ]
         }
       },
