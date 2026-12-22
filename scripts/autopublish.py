@@ -118,6 +118,21 @@ def published_manifest(workdir: Path) -> tuple[str, dict]:
         return latest, json.loads(m.read())  # type: ignore[union-attr]
 
 
+GATE = Path(os.environ.get("AUTOPUBLISH_PAY_GATE", "/root/.hermes/scripts/bazaar_pay_gate.py"))
+
+
+def gate_allows(route: str, amount_atomic: int) -> tuple[bool, str]:
+    """Read-only payer-gate check (never pays). pay_one's dry run does not see the one-payment-per-route
+    ledger rule or the CDP pilot set, so the pick walk asks the gate directly."""
+    try:
+        r = subprocess.run([sys.executable, str(GATE), "--check", "--route", route, "--amount", str(amount_atomic)],
+                           capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return False, f"gate check failed to run: {e}"
+    out = (r.stdout + r.stderr).strip()
+    return (r.returncode == 0 and "ALLOWED" in out), (out.splitlines()[-1][:160] if out else "no output")
+
+
 def semver(v: str) -> tuple[int, ...]:
     return tuple(int(x) for x in v.split(".")[:3])
 
@@ -297,6 +312,14 @@ def main() -> int:
                 if (m_, r_) in seen:
                     continue
                 seen.add((m_, r_))
+                tool_ = new_by.get(f"{m_} {r_}")
+                if tool_ is None:
+                    refused.append(f"{m_} {r_}: not in the live manifest")
+                    continue
+                ok_, why_ = gate_allows(r_, int(tool_["pricing"]["amountAtomic"]))
+                if not ok_:
+                    refused.append(f"{m_} {r_}: gate: {why_}")
+                    continue
                 rc, dry = run(pay_args(m_, r_, b_), stage=stage, timeout=180, check=False)
                 if rc == 0 and "DRY RUN OK" in dry:
                     method, route, body = m_, r_, b_
