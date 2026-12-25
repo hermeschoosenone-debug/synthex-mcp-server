@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-25T19:26:24.399Z",
+  "generatedAt": "2026-12-25T22:17:15.401Z",
   "source": "https://x402.synthexforge.com/openapi.json",
   "sourceVersion": "2.0.0",
-  "paidToolCount": 444,
+  "paidToolCount": 447,
   "freeToolCount": 1,
   "tools": [
     {
@@ -10670,6 +10670,101 @@
       "outputMore": 21
     },
     {
+      "name": "v1_econ_business_credit_ca",
+      "description": "Half-yearly credit Canadian businesses have from lenders, by supplier type and industry (Statistics Canada); use to size a business lending market; returns e.g. 2026-01 All suppliers / Construction [23]: 144820 (Dollars, millions); cached 24 h; none is charged on a failure or no match.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "industry": {
+            "type": "string",
+            "description": "Required industry (NAICS) as published, e.g. Construction [23], with or without its bracketed code. Default: \"\".",
+            "examples": [
+              "Construction [23]"
+            ],
+            "default": ""
+          },
+          "supplier": {
+            "type": "string",
+            "description": "Optional supplier type as published, e.g. Credit unions and caisses populaires (default All suppliers).",
+            "default": "",
+            "examples": [
+              ""
+            ]
+          },
+          "measure": {
+            "type": "string",
+            "description": "Optional financing characteristic as published, e.g. Number of accounts (default Value of credit outstanding).",
+            "default": "",
+            "examples": [
+              ""
+            ]
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional first period to include, e.g. 2025-01 (a year alone means its January). Default: \"\".",
+            "default": "",
+            "examples": [
+              ""
+            ]
+          },
+          "limit": {
+            "type": "string",
+            "description": "How many periods to return, newest first, 1 to 200 (default 24). Example: \"\".",
+            "default": "",
+            "examples": [
+              ""
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/business-credit/ca",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "industry",
+          "supplier",
+          "measure",
+          "from",
+          "limit"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_business_credit_ca_v1_econ_business_credit_ca_get",
+      "remotePath": "/v1/econ/business-credit/ca",
+      "alias": "econ_business_credit_ca",
+      "title": "Econ Business Credit Ca",
+      "blurb": "Return the econ business credit ca. Half-yearly credit Canadian businesses have from lenders, by supplier type and industry (Statistics Canada); use to size a business lending market; returns e.g. 2026-01 All suppliers / Construction [23]: 144820 (Dollars, millions); cached 24 h; none is charged on a failure or no match.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
       "name": "v1_econ_businesses_cz",
       "description": "Registered businesses in each Czech region by quarter with the yearly change, from the Czech Statistical Office; use when sizing a sales territory; returns e.g. Central Bohemian Region 2026-Q3: 362,571 registered businesses, 2.9% on a year earlier; cached 24 h; no charge if the publisher fails or nothing matches; input: `region`, `from`, `limit`.",
       "inputSchema": {
@@ -12195,6 +12290,110 @@
         "readOnlyHint": true,
         "idempotentHint": true,
         "openWorldHint": false
+      }
+    },
+    {
+      "name": "v1_econ_non_bank_mortgages_ca",
+      "description": "Quarterly home mortgages held by Canadian credit unions and other non-banks, by province (Statistics Canada); use to size the alternative mortgage market; returns e.g. 2026-04 Ontario / All non-bank lenders: 115495428 (Dollars, thousands); cached 24 h; none is charged on a failure or no match.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "measure": {
+            "type": "string",
+            "description": "Required measure as published: Value of mortgages outstanding or Number of mortgages outstanding. Example: \"Value of mortgages outstanding\". Default: \"\".",
+            "examples": [
+              "Value of mortgages outstanding"
+            ],
+            "default": ""
+          },
+          "place": {
+            "type": "string",
+            "description": "Optional place as published: Canada (default) or a province, e.g. Ontario or British Columbia and Territories.",
+            "default": "",
+            "examples": [
+              "Ontario"
+            ]
+          },
+          "lender": {
+            "type": "string",
+            "description": "Optional lender type as published, e.g. Credit Unions or Mortgage Investment Entities (default All non-bank lenders).",
+            "default": "",
+            "examples": [
+              ""
+            ]
+          },
+          "loan_group": {
+            "type": "string",
+            "description": "Optional mortgage characteristic as published, e.g. Total insured outstanding residential mortgages (default Total outstanding residential mortgages).",
+            "default": "",
+            "examples": [
+              ""
+            ]
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional first period to include, e.g. 2025-01 (a year alone means its January). Default: \"\".",
+            "default": "",
+            "examples": [
+              ""
+            ]
+          },
+          "limit": {
+            "type": "string",
+            "description": "How many periods to return, newest first, 1 to 200 (default 24). Example: \"\".",
+            "default": "",
+            "examples": [
+              ""
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "GET",
+        "path": "/v1/econ/non-bank-mortgages/ca",
+        "hasBody": false,
+        "multipart": false,
+        "queryParams": [
+          "measure",
+          "place",
+          "lender",
+          "loan_group",
+          "from",
+          "limit"
+        ],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "econ_non_bank_mortgages_ca_v1_econ_non_bank_mortgages_ca_get",
+      "remotePath": "/v1/econ/non-bank-mortgages/ca",
+      "alias": "econ_non_bank_mortgages_ca",
+      "title": "Econ Non Bank Mortgages Ca",
+      "blurb": "Return the econ non bank mortgages ca. Quarterly home mortgages held by Canadian credit unions and other non-banks, by province (Statistics Canada); use to size the alternative mortgage market; returns e.g. 2026-04 Ontario / All non-bank lenders: 115495428 (Dollars, thousands); cached 24 h; none is charged on a failure or no match.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
       }
     },
     {
@@ -22339,6 +22538,82 @@
         "canonicalSha256"
       ],
       "outputMore": 39
+    },
+    {
+      "name": "v1_phone_check",
+      "description": "Phone number validation and lookup: is this number valid, mobile or landline, which country, first carrier, area and time zone, with E.164 and local forms. For cleaning contact lists and sign-up forms; never calls the number; returns e.g. Kenya, mobile, +254 712 345678; no charge on bad input; required inputs: `number`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 3,
+            "description": "Phone number, best with + and the country code, for example +254712345678. One per call.",
+            "examples": [
+              "+254712345678"
+            ]
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Two-letter country code, needed only when the number has no +, for example KE. Optional.",
+            "examples": [
+              "KE"
+            ]
+          }
+        },
+        "required": [
+          "number"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "endpoint": {
+        "method": "POST",
+        "path": "/v1/phone/check",
+        "hasBody": true,
+        "multipart": false,
+        "queryParams": [],
+        "headerParams": [
+          "X-Zeux-Pass",
+          "Idempotency-Key"
+        ]
+      },
+      "pricing": {
+        "amountUsd": "0.002",
+        "currency": "USD",
+        "amountAtomic": "2000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "assetSymbol": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+        "scheme": "exact",
+        "rail": "x402/base/usdc"
+      },
+      "operationId": "phone_check_v1_phone_check_post",
+      "remotePath": "/v1/phone/check",
+      "alias": "phone_check",
+      "title": "Phone Check",
+      "blurb": "Return the phone check. Phone number validation and lookup: is this number valid, mobile or landline, which country, first carrier, area and time zone, with E.164 and local forms. For cleaning contact lists and sign-up forms; never calls the number; returns e.g. Kenya, mobile, +254 712 345678; no charge on bad input.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "v1_places_arrivals_abroad_es",

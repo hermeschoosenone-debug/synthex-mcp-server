@@ -1447,6 +1447,42 @@
       "readOnlyHint": true
     }
   },
+  "GET /v1/econ/business-credit/ca": {
+    "name": "econ_business_credit_ca",
+    "title": "Econ Business Credit Ca",
+    "description": "Half-yearly credit Canadian businesses have from lenders, by supplier type and industry (Statistics Canada); use to size a business lending market; returns e.g. 2026-01 All suppliers / Construction [23]: 144820 (Dollars, millions); cached 24 h; none is charged on a failure or no match. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "industry": {
+          "type": "string",
+          "description": "Industry (NAICS) as published, e.g. Construction [23] (required)."
+        },
+        "supplier": {
+          "type": "string",
+          "description": "Supplier type, e.g. All suppliers."
+        },
+        "measure": {
+          "type": "string",
+          "description": "Financing characteristic, e.g. Value of credit outstanding."
+        },
+        "from_": {
+          "type": "string",
+          "description": "First period to include, e.g. 2025-01."
+        },
+        "limit": {
+          "type": "string",
+          "description": "How many periods to return, newest first, 1 to 200 (default 24)."
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
   "GET /v1/econ/businesses/cz": {
     "name": "econ_businesses_cz",
     "title": "Econ Businesses Cz",
@@ -2013,6 +2049,46 @@
       "idempotentHint": true,
       "openWorldHint": false,
       "readOnlyHint": true
+    }
+  },
+  "GET /v1/econ/non-bank-mortgages/ca": {
+    "name": "econ_non_bank_mortgages_ca",
+    "title": "Econ Non Bank Mortgages Ca",
+    "description": "Quarterly home mortgages held by Canadian credit unions and other non-banks, by province (Statistics Canada); use to size the alternative mortgage market; returns e.g. 2026-04 Ontario / All non-bank lenders: 115495428 (Dollars, thousands); cached 24 h; none is charged on a failure or no match. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "measure": {
+          "type": "string",
+          "description": "Residential mortgage loans outstanding, e.g. Value of mortgages outstanding (required)."
+        },
+        "place": {
+          "type": "string",
+          "description": "Canada or a province, territory, city or area as published, e.g. Ontario."
+        },
+        "lender": {
+          "type": "string",
+          "description": "Lender type, e.g. All non-bank lenders."
+        },
+        "loan_group": {
+          "type": "string",
+          "description": "Characteristics of outstanding residential mortgage loans, e.g. Total outstanding residential mortgages."
+        },
+        "from_": {
+          "type": "string",
+          "description": "First period to include, e.g. 2025-01."
+        },
+        "limit": {
+          "type": "string",
+          "description": "How many periods to return, newest first, 1 to 200 (default 24)."
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   },
   "GET /v1/econ/public-spending/eu": {
@@ -12979,6 +13055,51 @@
           "description": "The resource url this operation operates on. See the schema for its type and whether it is required."
         }
       }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    }
+  },
+  "POST /v1/phone/check": {
+    "name": "phone_check",
+    "title": "Phone Check",
+    "description": "Phone number validation and lookup: is this number valid, mobile or landline, which country, first carrier, area and time zone, with E.164 and local forms. For cleaning contact lists and sign-up forms; never calls the number; returns e.g. Kenya, mobile, +254 712 345678; no charge on bad input; required inputs: `number`. Costs $0.002 USDC per call, paid with x402 on eip155:8453 (payTo 0x0c121d7857eaa264A3E7D883D1496658f6E74647).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string",
+          "maxLength": 40,
+          "minLength": 3,
+          "title": "Number",
+          "description": "Phone number, best with + and the country code, for example +254712345678. One per call.",
+          "examples": [
+            "+254712345678"
+          ]
+        },
+        "country": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Country",
+          "description": "Two-letter country code, needed only when the number has no +, for example KE.",
+          "examples": [
+            "KE"
+          ]
+        }
+      },
+      "required": [
+        "number"
+      ]
     },
     "annotations": {
       "destructiveHint": false,
