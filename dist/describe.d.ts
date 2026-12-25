@@ -51,6 +51,8 @@ export declare function priceLabel(amountUsd: string): string;
 export declare function useWhen(tool: ToolDefinition): string;
 /** The "Paid: ..." behaviour sentence. */
 export declare function behaviour(tool: ToolDefinition): string;
+/** Trim `text` to at most `max` words, preferring the last clause boundary, ending with a full stop. */
+export declare function fitWords(text: string, max: number): string;
 /** Compose the full A-template description for a catalogue tool. */
 export declare function composeDescription(tool: ToolDefinition): string;
 //# sourceMappingURL=describe.d.ts.map

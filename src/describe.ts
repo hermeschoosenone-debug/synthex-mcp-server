@@ -409,6 +409,17 @@ export function behaviour(tool: ToolDefinition): string {
   );
 }
 
+/** Trim `text` to at most `max` words, preferring the last clause boundary, ending with a full stop. */
+export function fitWords(text: string, max: number): string {
+  const w = text.trim().split(/\s+/);
+  if (w.length <= max || max < 8) return text;
+  let cut = w.slice(0, max).join(' ');
+  const i = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf('; '), cut.lastIndexOf(' — '));
+  if (i > cut.length * 0.6) cut = cut.slice(0, i);
+  cut = cut.replace(/[\s,;:—-]+$/, '').replace(/\b(and|or|with|of|the|a|an|to|for|in|on|by)$/i, '').replace(/[\s,;:—-]+$/, '');
+  return /[.?!]$/.test(cut) ? cut : `${cut}.`;
+}
+
 /** Compose the full A-template description for a catalogue tool. */
 export function composeDescription(tool: ToolDefinition): string {
   // Keep the lead to ~65 words: whole sentences, never cut mid-sentence.
@@ -418,13 +429,18 @@ export function composeDescription(tool: ToolDefinition): string {
     if ((blurb + ' ' + next).split(/\s+/).length > 65) break;
     blurb += ` ${next}`;
   }
-  const parts = [blurb, useWhen(tool), behaviour(tool)];
+  const tail: string[] = [];
   const fields = tool.outputFields ?? [];
   if (fields.length > 0) {
     const more = tool.outputMore ? ` and ${tool.outputMore} more` : '';
-    parts.push(`Returns ${fields.slice(0, 5).map((f) => `\`${f}\``).join(', ')}${more}.`);
+    tail.push(`Returns ${fields.slice(0, 5).map((f) => `\`${f}\``).join(', ')}${more}.`);
   } else {
-    parts.push('Returns a JSON object with the result and, for signed routes, a signature.');
+    tail.push('Returns a JSON object with the result and, for signed routes, a signature.');
   }
-  return parts.join(' ');
+  const rest = [useWhen(tool), behaviour(tool), ...tail];
+  // The whole description must stay inside the 40-130 word lint (scripts/tdqs-lint.ts): a long
+  // single-sentence lead is trimmed at a clause boundary so the fixed tail is never cut.
+  const budget = 125 - rest.join(' ').split(/\s+/).length;
+  blurb = fitWords(blurb, budget);
+  return [blurb, ...rest].join(' ');
 }
