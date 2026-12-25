@@ -8,7 +8,7 @@
       "email": "enquiries@ziixcapital.com",
       "url": "https://synthexforge.com"
     },
-    "description": "Synthex Forge x402 Receive: 444 paid verification, attestation and governance endpoints (Ed25519 + SHA-256 signed artifacts) plus free verify/public-key/standard sibling routes. Paid routes answer HTTP 402 with an x402 v2 `payment-required` envelope (atomic USDC on Base mainnet, chain ID 8453). Free routes are declared with `security: []` per the x402scan discovery spec.",
+    "description": "Synthex Forge x402 Receive: 447 paid verification, attestation and governance endpoints (Ed25519 + SHA-256 signed artifacts) plus free verify/public-key/standard sibling routes. Paid routes answer HTTP 402 with an x402 v2 `payment-required` envelope (atomic USDC on Base mainnet, chain ID 8453). Free routes are declared with `security: []` per the x402scan discovery spec.",
     "x-guidance": "Payment model: each paid operation declares its own price, asset, network and pay address in the `x-payment-info` block of that operation, and the HTTP 402 response carries the x402 v2 `payment-required` envelope. Settlement is atomic USDC on Base mainnet (chain ID 8453). Every paid artifact is Ed25519-signed over a SHA-256 digest, and each paid route has a free `/verify` or `/public-key` sibling that checks a signed artifact offline without a further payment. The `/v1/governance/*` routes implement a reserved-lease spend gate (reserve, act, settle against one lease_id). The `/v1/bureau/*` routes score other x402 services against a public standard and contribute to a public corpus.",
     "license": {
       "name": "Proprietary",
@@ -558,6 +558,208 @@
                 },
                 "example": {
                   "detail": "Method Not Allowed"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/samples": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "FREE: a saved past answer from any paid service",
+        "description": "See what a paid service returns before you pay. Give its path in `service` to get one saved past answer, marked as a sample with the day it was saved, plus the price and address of the live call. Leave `service` out to list every sample.\n\nFREE. No service is called and no live data is returned.",
+        "operationId": "free_sample_v1_samples_get",
+        "parameters": [
+          {
+            "name": "service",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Service"
+            },
+            "description": "The `service` query. See the operation description for its meaning.",
+            "example": ""
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Method"
+            },
+            "description": "The `method` query. See the operation description for its meaning.",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok",
+                  "detail": "see the operation schema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/service-status": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "FREE: is a paid service working right now",
+        "description": "Give a paid service's path in `service` to see whether it is available, when it was last tested and how fast it answered. A service whose source is down says `temporarily_unavailable` and is not sold until it answers again.\n\nFREE. No service is called.",
+        "operationId": "service_status_v1_service_status_get",
+        "parameters": [
+          {
+            "name": "service",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Service"
+            },
+            "description": "The `service` query. See the operation description for its meaning.",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok",
+                  "detail": "see the operation schema"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -206599,6 +206801,1835 @@
         "x-price-rail": "x402/base/usdc"
       }
     },
+    "/v1/econ/business-credit/ca": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Half-yearly credit Canadian businesses have from lenders, by supplier type and industry (Statistics Canada); use to size a business lending market; returns e.g. 2026-01 All suppliers / Construction [23]: 144820 (Dollars, millions); cached 24 h; none is charged on a failure or no match.",
+        "description": "Get half-yearly credit outstanding and disbursed to businesses by supplier type and industry, from Statistics Canada. Use it when an agent sizes a business lending market; for non-bank mortgages outstanding prefer econ_non_bank_mortgages_ca. Read-only; cached 24 hours. Informational data only, not financial advice.\n\nReturns `rows` (each `period`, `supplier`, `measure`, `industry`, `place`, `value`, `unit`, `symbol`, `preliminary`, `revised` and `discontinued` as published; `value` is null with the publisher's symbol when a figure is missing or suppressed), plus `publisher`, `query`, `total_found`, `latest_period`, `period_ended`, `fresh_until`, `source`, `as_of`, `as_of_basis`, `limitations`, `retrieved_at`, `table_loaded_at`, `method`, `disclaimer` and `summary`. Inputs: `supplier`, `measure`, `industry`, `from`, `limit`.\n\nFixed rules (method `statcan-credit/1`, see statcan_credit_kb.py, issue #5769): the full table is read ahead of time and kept, a paid call never downloads; the header must hold every named column; labels match after trimming leading, trailing, doubled and non-breaking spaces, with or without their bracketed code; SCALAR_FACTOR is written into `unit` (units or millions) and any other word stops the answer; an answer whose newest half-year ended more than 14 months ago is refused. Bad input answers 400 invalid_input, no match 404 not_found, a publisher failure or an out-of-date table 502 upstream_unavailable; none is charged. No LLM.",
+        "operationId": "econ_business_credit_ca_v1_econ_business_credit_ca_get",
+        "parameters": [
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required industry (NAICS) as published, e.g. Construction [23], with or without its bracketed code.",
+              "examples": [
+                "Construction [23]"
+              ],
+              "default": "",
+              "title": "Industry"
+            },
+            "description": "Required industry (NAICS) as published, e.g. Construction [23], with or without its bracketed code.",
+            "example": "Construction [23]"
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional supplier type as published, e.g. Credit unions and caisses populaires (default All suppliers).",
+              "default": "",
+              "title": "Supplier"
+            },
+            "description": "Optional supplier type as published, e.g. Credit unions and caisses populaires (default All suppliers).",
+            "example": ""
+          },
+          {
+            "name": "measure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional financing characteristic as published, e.g. Number of accounts (default Value of credit outstanding).",
+              "default": "",
+              "title": "Measure"
+            },
+            "description": "Optional financing characteristic as published, e.g. Number of accounts (default Value of credit outstanding).",
+            "example": ""
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional first period to include, e.g. 2025-01 (a year alone means its January).",
+              "default": "",
+              "title": "From"
+            },
+            "description": "Optional first period to include, e.g. 2025-01 (a year alone means its January).",
+            "example": ""
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "How many periods to return, newest first, 1 to 200 (default 24).",
+              "default": "",
+              "title": "Limit"
+            },
+            "description": "How many periods to return, newest first, 1 to 200 (default 24).",
+            "example": ""
+          },
+          {
+            "name": "X-Zeux-Pass",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "OPTIONAL prepaid-capacity pass token. When present and valid, the call is authorised against the pass balance instead of being billed per call. The token is self-verifying: Ed25519 over `pass_id|route_scope|calls_total|expires_at`, so it can be checked without a database read. Scope `micro_le_0.25` authorises only routes priced at or below $0.25 — a pass on a more expensive route is refused with 402 `pass_scope`. A pass never bypasses payment: an invalid, expired, exhausted, out-of-scope or tampered pass is refused with a machine-readable 402 reason and the buyer must pay per call. OMITTING this header leaves the request behaviour byte-identical to paying per call."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional idempotency key. When a pass is used, the same key on the same pass NEVER double-decrements the balance — a retried request is replayed, not recharged.",
+            "example": "6b1f0c4e-2d55-4a8e-9a43-1d0d6c3b7f21"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — x402 challenge in the Payment-Required response header and/or JSON body. See x-payment-info on this operation for price/network. When an `X-Zeux-Pass` header is supplied, the 402 body carries a machine-readable `error_reason` instead of the generic `payment_required`: `pass_expired` (the pass has expired), `pass_exhausted` (no calls remaining), `pass_scope` (the pass does not cover a route at this price), `pass_invalid_signature` (the token signature did not verify), `pass_malformed` (the token is not a well-formed token), `pass_unknown` (the pass is not known to this service). A pass is never a free pass-through: every one of these refusals leaves the caller to pay per call. Error codes and their remedies are published at https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "error_reason"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Stable machine-readable error code. See https://x402.synthexforge.com/v1/errors for the full taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_reason": {
+                      "type": "string",
+                      "description": "Specific reason, finer-grained than `error`. One of the values in the /v1/errors taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_message": {
+                      "type": "string",
+                      "description": "Human-readable explanation. Not machine-readable — use `error_reason` for control flow.",
+                      "example": "payment required"
+                    },
+                    "x402Version": {
+                      "type": "integer",
+                      "description": "The x402 protocol version this response follows.",
+                      "example": 2
+                    }
+                  }
+                },
+                "example": {
+                  "error": "payment_required",
+                  "error_reason": "payment_required",
+                  "error_message": "payment required",
+                  "x402Version": 2
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "assetSymbol": "USDC",
+          "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+          "scheme": "exact",
+          "maxAmountRequired": "2000",
+          "discovery": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "method": "GET",
+                  "queryParams": {
+                    "industry": "Construction [23]"
+                  }
+                },
+                "output": {
+                  "type": "json",
+                  "example": {
+                    "request_id": "d9abd430-b737-523e-a06b-db898ac686a7",
+                    "service_id": "econ-business-credit-ca",
+                    "service_version": "1.0.0",
+                    "status": "ok",
+                    "result": {
+                      "publisher": "Statistics Canada",
+                      "query": {
+                        "supplier": "All suppliers",
+                        "measure": "Value of credit outstanding",
+                        "industry": "Construction [23]",
+                        "limit": 2
+                      },
+                      "rows": [
+                        {
+                          "period": "2026-01",
+                          "supplier": "All suppliers",
+                          "measure": "Value of credit outstanding",
+                          "industry": "Construction [23]",
+                          "place": "Canada",
+                          "value": 144820,
+                          "unit": "Dollars, millions",
+                          "symbol": null,
+                          "preliminary": false,
+                          "revised": false,
+                          "discontinued": false
+                        },
+                        {
+                          "period": "2025-07",
+                          "supplier": "All suppliers",
+                          "measure": "Value of credit outstanding",
+                          "industry": "Construction [23]",
+                          "place": "Canada",
+                          "value": 142587,
+                          "unit": "Dollars, millions",
+                          "symbol": null,
+                          "preliminary": false,
+                          "revised": false,
+                          "discontinued": false
+                        }
+                      ],
+                      "total_found": 31,
+                      "latest_period": "2026-01",
+                      "period_ended": "2026-06-30",
+                      "fresh_until": "2027-08-31",
+                      "source": {
+                        "publisher": "Statistics Canada",
+                        "title": "Business credit outstanding, by supplier type and industry (table 33-10-0014-01)",
+                        "url": "https://www150.statcan.gc.ca/n1/tbl/csv/33100014-eng.zip",
+                        "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310001401",
+                        "licence": "Statistics Canada Open Licence",
+                        "terms_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+                        "attribution": "Source: Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Adapted from Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product."
+                      },
+                      "as_of": "2026-01 (table released 2026-11-04)",
+                      "as_of_basis": "newest reference period in the rows returned, and the table's release date (Last-Modified)",
+                      "limitations": "Source: Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Units and multipliers are the publisher's; no currency is added to a unit that says Dollars. Adapted from Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product.",
+                      "retrieved_at": "2026-12-25T18:30:00Z",
+                      "table_loaded_at": "2026-12-25T18:30:00Z",
+                      "method": "statcan-credit/1",
+                      "disclaimer": "Informational data only, not financial advice; the caller makes and owns any decision.",
+                      "summary": "2026-01 All suppliers, Value of credit outstanding, Construction [23], Canada: 144820 (Dollars, millions)"
+                    },
+                    "source_references": [
+                      {
+                        "publisher": "Statistics Canada",
+                        "title": "Business credit outstanding, by supplier type and industry (table 33-10-0014-01)",
+                        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310001401",
+                        "licence": "Statistics Canada Open Licence",
+                        "published_at": "2026-01 (table released 2026-11-04)",
+                        "retrieved_at": "2026-12-25T18:30:00Z"
+                      }
+                    ],
+                    "created_at": "2026-12-25T18:30:00Z",
+                    "limitations": [
+                      "Source: Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Units and multipliers are the publisher's; no currency is added to a unit that says Dollars. Adapted from Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product. Informational data only, not financial advice; the caller makes and owns any decision."
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "HEAD",
+                          "DELETE"
+                        ]
+                      },
+                      "queryParams": {
+                        "type": "object",
+                        "properties": {
+                          "industry": {
+                            "type": "string"
+                          },
+                          "supplier": {
+                            "type": "string"
+                          },
+                          "measure": {
+                            "type": "string"
+                          },
+                          "from_": {
+                            "type": "string"
+                          },
+                          "limit": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "method"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "request_id": {
+                            "type": "string"
+                          },
+                          "service_id": {
+                            "type": "string"
+                          },
+                          "service_version": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "type": "object",
+                            "properties": {
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "query": {
+                                "type": "object",
+                                "properties": {
+                                  "supplier": {
+                                    "type": "string"
+                                  },
+                                  "measure": {
+                                    "type": "string"
+                                  },
+                                  "industry": {
+                                    "type": "string"
+                                  },
+                                  "limit": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "rows": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "period": {
+                                      "type": "string"
+                                    },
+                                    "supplier": {
+                                      "type": "string"
+                                    },
+                                    "measure": {
+                                      "type": "string"
+                                    },
+                                    "industry": {
+                                      "type": "string"
+                                    },
+                                    "place": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "integer"
+                                    },
+                                    "unit": {
+                                      "type": "string"
+                                    },
+                                    "symbol": {
+                                      "type": "null"
+                                    },
+                                    "preliminary": {
+                                      "type": "boolean"
+                                    },
+                                    "revised": {
+                                      "type": "boolean"
+                                    },
+                                    "discontinued": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                }
+                              },
+                              "total_found": {
+                                "type": "integer"
+                              },
+                              "latest_period": {
+                                "type": "string"
+                              },
+                              "period_ended": {
+                                "type": "string"
+                              },
+                              "fresh_until": {
+                                "type": "string"
+                              },
+                              "source": {
+                                "type": "object",
+                                "properties": {
+                                  "publisher": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "page": {
+                                    "type": "string"
+                                  },
+                                  "licence": {
+                                    "type": "string"
+                                  },
+                                  "terms_url": {
+                                    "type": "string"
+                                  },
+                                  "attribution": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "as_of": {
+                                "type": "string"
+                              },
+                              "as_of_basis": {
+                                "type": "string"
+                              },
+                              "limitations": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              },
+                              "table_loaded_at": {
+                                "type": "string"
+                              },
+                              "method": {
+                                "type": "string"
+                              },
+                              "disclaimer": {
+                                "type": "string"
+                              },
+                              "summary": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "source_references": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "published_at": {
+                                  "type": "string"
+                                },
+                                "retrieved_at": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "limitations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            }
+          }
+        },
+        "x-bazaar": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "industry": "Construction [23]"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "request_id": "d9abd430-b737-523e-a06b-db898ac686a7",
+                  "service_id": "econ-business-credit-ca",
+                  "service_version": "1.0.0",
+                  "status": "ok",
+                  "result": {
+                    "publisher": "Statistics Canada",
+                    "query": {
+                      "supplier": "All suppliers",
+                      "measure": "Value of credit outstanding",
+                      "industry": "Construction [23]",
+                      "limit": 2
+                    },
+                    "rows": [
+                      {
+                        "period": "2026-01",
+                        "supplier": "All suppliers",
+                        "measure": "Value of credit outstanding",
+                        "industry": "Construction [23]",
+                        "place": "Canada",
+                        "value": 144820,
+                        "unit": "Dollars, millions",
+                        "symbol": null,
+                        "preliminary": false,
+                        "revised": false,
+                        "discontinued": false
+                      },
+                      {
+                        "period": "2025-07",
+                        "supplier": "All suppliers",
+                        "measure": "Value of credit outstanding",
+                        "industry": "Construction [23]",
+                        "place": "Canada",
+                        "value": 142587,
+                        "unit": "Dollars, millions",
+                        "symbol": null,
+                        "preliminary": false,
+                        "revised": false,
+                        "discontinued": false
+                      }
+                    ],
+                    "total_found": 31,
+                    "latest_period": "2026-01",
+                    "period_ended": "2026-06-30",
+                    "fresh_until": "2027-08-31",
+                    "source": {
+                      "publisher": "Statistics Canada",
+                      "title": "Business credit outstanding, by supplier type and industry (table 33-10-0014-01)",
+                      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/33100014-eng.zip",
+                      "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310001401",
+                      "licence": "Statistics Canada Open Licence",
+                      "terms_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+                      "attribution": "Source: Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Adapted from Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product."
+                    },
+                    "as_of": "2026-01 (table released 2026-11-04)",
+                    "as_of_basis": "newest reference period in the rows returned, and the table's release date (Last-Modified)",
+                    "limitations": "Source: Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Units and multipliers are the publisher's; no currency is added to a unit that says Dollars. Adapted from Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product.",
+                    "retrieved_at": "2026-12-25T18:30:00Z",
+                    "table_loaded_at": "2026-12-25T18:30:00Z",
+                    "method": "statcan-credit/1",
+                    "disclaimer": "Informational data only, not financial advice; the caller makes and owns any decision.",
+                    "summary": "2026-01 All suppliers, Value of credit outstanding, Construction [23], Canada: 144820 (Dollars, millions)"
+                  },
+                  "source_references": [
+                    {
+                      "publisher": "Statistics Canada",
+                      "title": "Business credit outstanding, by supplier type and industry (table 33-10-0014-01)",
+                      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310001401",
+                      "licence": "Statistics Canada Open Licence",
+                      "published_at": "2026-01 (table released 2026-11-04)",
+                      "retrieved_at": "2026-12-25T18:30:00Z"
+                    }
+                  ],
+                  "created_at": "2026-12-25T18:30:00Z",
+                  "limitations": [
+                    "Source: Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Units and multipliers are the publisher's; no currency is added to a unit that says Dollars. Adapted from Statistics Canada, Business credit outstanding, by supplier type and industry (table 33-10-0014-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product. Informational data only, not financial advice; the caller makes and owns any decision."
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET",
+                        "HEAD",
+                        "DELETE"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "industry": {
+                          "type": "string"
+                        },
+                        "supplier": {
+                          "type": "string"
+                        },
+                        "measure": {
+                          "type": "string"
+                        },
+                        "from_": {
+                          "type": "string"
+                        },
+                        "limit": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "type": "string"
+                        },
+                        "service_id": {
+                          "type": "string"
+                        },
+                        "service_version": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "publisher": {
+                              "type": "string"
+                            },
+                            "query": {
+                              "type": "object",
+                              "properties": {
+                                "supplier": {
+                                  "type": "string"
+                                },
+                                "measure": {
+                                  "type": "string"
+                                },
+                                "industry": {
+                                  "type": "string"
+                                },
+                                "limit": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "rows": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "period": {
+                                    "type": "string"
+                                  },
+                                  "supplier": {
+                                    "type": "string"
+                                  },
+                                  "measure": {
+                                    "type": "string"
+                                  },
+                                  "industry": {
+                                    "type": "string"
+                                  },
+                                  "place": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "integer"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  },
+                                  "symbol": {
+                                    "type": "null"
+                                  },
+                                  "preliminary": {
+                                    "type": "boolean"
+                                  },
+                                  "revised": {
+                                    "type": "boolean"
+                                  },
+                                  "discontinued": {
+                                    "type": "boolean"
+                                  }
+                                }
+                              }
+                            },
+                            "total_found": {
+                              "type": "integer"
+                            },
+                            "latest_period": {
+                              "type": "string"
+                            },
+                            "period_ended": {
+                              "type": "string"
+                            },
+                            "fresh_until": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "page": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "terms_url": {
+                                  "type": "string"
+                                },
+                                "attribution": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "as_of": {
+                              "type": "string"
+                            },
+                            "as_of_basis": {
+                              "type": "string"
+                            },
+                            "limitations": {
+                              "type": "string"
+                            },
+                            "retrieved_at": {
+                              "type": "string"
+                            },
+                            "table_loaded_at": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string"
+                            },
+                            "disclaimer": {
+                              "type": "string"
+                            },
+                            "summary": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "source_references": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "licence": {
+                                "type": "string"
+                              },
+                              "published_at": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "limitations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "x-price": "0.002",
+        "x-price-currency": "USD",
+        "x-price-rail": "x402/base/usdc"
+      }
+    },
+    "/v1/econ/non-bank-mortgages/ca": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Quarterly home mortgages held by Canadian credit unions and other non-banks, by province (Statistics Canada); use to size the alternative mortgage market; returns e.g. 2026-04 Ontario / All non-bank lenders: 115495428 (Dollars, thousands); cached 24 h; none is charged on a failure or no match.",
+        "description": "Get quarterly outstanding residential mortgages of credit unions, mortgage investment entities and other non-banks by province, from Statistics Canada. Use it when an agent sizes the alternative mortgage market; for business credit by industry prefer econ_business_credit_ca. Read-only; cached 24 hours. Informational data only, not financial advice.\n\nReturns `rows` (each `period`, `place`, `lender`, `loan_group`, `measure`, `value`, `unit`, `symbol`, `preliminary`, `revised` and `discontinued` as published; `value` is null with the publisher's symbol when a figure is missing or suppressed), plus `publisher`, `query`, `total_found`, `latest_period`, `period_ended`, `fresh_until`, `source`, `as_of`, `as_of_basis`, `limitations`, `retrieved_at`, `table_loaded_at`, `method`, `disclaimer` and `summary`. Inputs: `place`, `lender`, `loan_group`, `measure`, `from`, `limit`.\n\nFixed rules (method `statcan-credit/1`, see statcan_credit_kb.py, issue #5770): the full table is read ahead of time and kept, a paid call never downloads; the header must hold every named column; labels match after trimming leading, trailing, doubled and non-breaking spaces; SCALAR_FACTOR is written into `unit` (units or thousands) and any other word stops the answer; an answer whose newest quarter ended more than 10 months ago is refused. Bad input answers 400 invalid_input, no match 404 not_found, a publisher failure or an out-of-date table 502 upstream_unavailable; none is charged. No LLM.",
+        "operationId": "econ_non_bank_mortgages_ca_v1_econ_non_bank_mortgages_ca_get",
+        "parameters": [
+          {
+            "name": "measure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Required measure as published: Value of mortgages outstanding or Number of mortgages outstanding.",
+              "examples": [
+                "Value of mortgages outstanding"
+              ],
+              "default": "",
+              "title": "Measure"
+            },
+            "description": "Required measure as published: Value of mortgages outstanding or Number of mortgages outstanding.",
+            "example": "Value of mortgages outstanding"
+          },
+          {
+            "name": "place",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional place as published: Canada (default) or a province, e.g. Ontario or British Columbia and Territories.",
+              "default": "",
+              "title": "Place"
+            },
+            "description": "Optional place as published: Canada (default) or a province, e.g. Ontario or British Columbia and Territories.",
+            "example": "Ontario"
+          },
+          {
+            "name": "lender",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional lender type as published, e.g. Credit Unions or Mortgage Investment Entities (default All non-bank lenders).",
+              "default": "",
+              "title": "Lender"
+            },
+            "description": "Optional lender type as published, e.g. Credit Unions or Mortgage Investment Entities (default All non-bank lenders).",
+            "example": ""
+          },
+          {
+            "name": "loan_group",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional mortgage characteristic as published, e.g. Total insured outstanding residential mortgages (default Total outstanding residential mortgages).",
+              "default": "",
+              "title": "Loan Group"
+            },
+            "description": "Optional mortgage characteristic as published, e.g. Total insured outstanding residential mortgages (default Total outstanding residential mortgages).",
+            "example": ""
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional first period to include, e.g. 2025-01 (a year alone means its January).",
+              "default": "",
+              "title": "From"
+            },
+            "description": "Optional first period to include, e.g. 2025-01 (a year alone means its January).",
+            "example": ""
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "How many periods to return, newest first, 1 to 200 (default 24).",
+              "default": "",
+              "title": "Limit"
+            },
+            "description": "How many periods to return, newest first, 1 to 200 (default 24).",
+            "example": ""
+          },
+          {
+            "name": "X-Zeux-Pass",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "OPTIONAL prepaid-capacity pass token. When present and valid, the call is authorised against the pass balance instead of being billed per call. The token is self-verifying: Ed25519 over `pass_id|route_scope|calls_total|expires_at`, so it can be checked without a database read. Scope `micro_le_0.25` authorises only routes priced at or below $0.25 — a pass on a more expensive route is refused with 402 `pass_scope`. A pass never bypasses payment: an invalid, expired, exhausted, out-of-scope or tampered pass is refused with a machine-readable 402 reason and the buyer must pay per call. OMITTING this header leaves the request behaviour byte-identical to paying per call."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional idempotency key. When a pass is used, the same key on the same pass NEVER double-decrements the balance — a retried request is replayed, not recharged.",
+            "example": "6b1f0c4e-2d55-4a8e-9a43-1d0d6c3b7f21"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — x402 challenge in the Payment-Required response header and/or JSON body. See x-payment-info on this operation for price/network. When an `X-Zeux-Pass` header is supplied, the 402 body carries a machine-readable `error_reason` instead of the generic `payment_required`: `pass_expired` (the pass has expired), `pass_exhausted` (no calls remaining), `pass_scope` (the pass does not cover a route at this price), `pass_invalid_signature` (the token signature did not verify), `pass_malformed` (the token is not a well-formed token), `pass_unknown` (the pass is not known to this service). A pass is never a free pass-through: every one of these refusals leaves the caller to pay per call. Error codes and their remedies are published at https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "error_reason"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Stable machine-readable error code. See https://x402.synthexforge.com/v1/errors for the full taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_reason": {
+                      "type": "string",
+                      "description": "Specific reason, finer-grained than `error`. One of the values in the /v1/errors taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_message": {
+                      "type": "string",
+                      "description": "Human-readable explanation. Not machine-readable — use `error_reason` for control flow.",
+                      "example": "payment required"
+                    },
+                    "x402Version": {
+                      "type": "integer",
+                      "description": "The x402 protocol version this response follows.",
+                      "example": 2
+                    }
+                  }
+                },
+                "example": {
+                  "error": "payment_required",
+                  "error_reason": "payment_required",
+                  "error_message": "payment required",
+                  "x402Version": 2
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "assetSymbol": "USDC",
+          "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+          "scheme": "exact",
+          "maxAmountRequired": "2000",
+          "discovery": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "method": "GET",
+                  "queryParams": {
+                    "place": "Ontario",
+                    "measure": "Value of mortgages outstanding"
+                  }
+                },
+                "output": {
+                  "type": "json",
+                  "example": {
+                    "request_id": "b88e8987-8262-525f-945e-720df90c2398",
+                    "service_id": "econ-non-bank-mortgages-ca",
+                    "service_version": "1.0.0",
+                    "status": "ok",
+                    "result": {
+                      "publisher": "Statistics Canada",
+                      "query": {
+                        "place": "Ontario",
+                        "lender": "All non-bank lenders",
+                        "loan_group": "Total outstanding residential mortgages",
+                        "measure": "Value of mortgages outstanding",
+                        "limit": 2
+                      },
+                      "rows": [
+                        {
+                          "period": "2026-04",
+                          "place": "Ontario",
+                          "lender": "All non-bank lenders",
+                          "loan_group": "Total outstanding residential mortgages",
+                          "measure": "Value of mortgages outstanding",
+                          "value": 115495428,
+                          "unit": "Dollars, thousands",
+                          "symbol": null,
+                          "preliminary": false,
+                          "revised": false,
+                          "discontinued": false
+                        },
+                        {
+                          "period": "2026-01",
+                          "place": "Ontario",
+                          "lender": "All non-bank lenders",
+                          "loan_group": "Total outstanding residential mortgages",
+                          "measure": "Value of mortgages outstanding",
+                          "value": 115692897,
+                          "unit": "Dollars, thousands",
+                          "symbol": null,
+                          "preliminary": false,
+                          "revised": false,
+                          "discontinued": false
+                        }
+                      ],
+                      "total_found": 6,
+                      "latest_period": "2026-04",
+                      "period_ended": "2026-06-30",
+                      "fresh_until": "2027-04-30",
+                      "source": {
+                        "publisher": "Statistics Canada",
+                        "title": "Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01)",
+                        "url": "https://www150.statcan.gc.ca/n1/tbl/csv/33100530-eng.zip",
+                        "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310053001",
+                        "licence": "Statistics Canada Open Licence",
+                        "terms_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+                        "attribution": "Source: Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Adapted from Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product."
+                      },
+                      "as_of": "2026-04 (table released 2026-09-28)",
+                      "as_of_basis": "newest reference period in the rows returned, and the table's release date (Last-Modified)",
+                      "limitations": "Source: Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Units and multipliers are the publisher's; no currency is added to a unit that says Dollars. Adapted from Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product.",
+                      "retrieved_at": "2026-12-25T18:30:00Z",
+                      "table_loaded_at": "2026-12-25T18:30:00Z",
+                      "method": "statcan-credit/1",
+                      "disclaimer": "Informational data only, not financial advice; the caller makes and owns any decision.",
+                      "summary": "2026-04 Ontario, All non-bank lenders, Total outstanding residential mortgages, Value of mortgages outstanding: 115495428 (Dollars, thousands)"
+                    },
+                    "source_references": [
+                      {
+                        "publisher": "Statistics Canada",
+                        "title": "Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01)",
+                        "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310053001",
+                        "licence": "Statistics Canada Open Licence",
+                        "published_at": "2026-04 (table released 2026-09-28)",
+                        "retrieved_at": "2026-12-25T18:30:00Z"
+                      }
+                    ],
+                    "created_at": "2026-12-25T18:30:00Z",
+                    "limitations": [
+                      "Source: Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Units and multipliers are the publisher's; no currency is added to a unit that says Dollars. Adapted from Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product. Informational data only, not financial advice; the caller makes and owns any decision."
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "HEAD",
+                          "DELETE"
+                        ]
+                      },
+                      "queryParams": {
+                        "type": "object",
+                        "properties": {
+                          "measure": {
+                            "type": "string"
+                          },
+                          "place": {
+                            "type": "string"
+                          },
+                          "lender": {
+                            "type": "string"
+                          },
+                          "loan_group": {
+                            "type": "string"
+                          },
+                          "from_": {
+                            "type": "string"
+                          },
+                          "limit": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "method"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "request_id": {
+                            "type": "string"
+                          },
+                          "service_id": {
+                            "type": "string"
+                          },
+                          "service_version": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "type": "object",
+                            "properties": {
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "query": {
+                                "type": "object",
+                                "properties": {
+                                  "place": {
+                                    "type": "string"
+                                  },
+                                  "lender": {
+                                    "type": "string"
+                                  },
+                                  "loan_group": {
+                                    "type": "string"
+                                  },
+                                  "measure": {
+                                    "type": "string"
+                                  },
+                                  "limit": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "rows": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "period": {
+                                      "type": "string"
+                                    },
+                                    "place": {
+                                      "type": "string"
+                                    },
+                                    "lender": {
+                                      "type": "string"
+                                    },
+                                    "loan_group": {
+                                      "type": "string"
+                                    },
+                                    "measure": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "integer"
+                                    },
+                                    "unit": {
+                                      "type": "string"
+                                    },
+                                    "symbol": {
+                                      "type": "null"
+                                    },
+                                    "preliminary": {
+                                      "type": "boolean"
+                                    },
+                                    "revised": {
+                                      "type": "boolean"
+                                    },
+                                    "discontinued": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                }
+                              },
+                              "total_found": {
+                                "type": "integer"
+                              },
+                              "latest_period": {
+                                "type": "string"
+                              },
+                              "period_ended": {
+                                "type": "string"
+                              },
+                              "fresh_until": {
+                                "type": "string"
+                              },
+                              "source": {
+                                "type": "object",
+                                "properties": {
+                                  "publisher": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "page": {
+                                    "type": "string"
+                                  },
+                                  "licence": {
+                                    "type": "string"
+                                  },
+                                  "terms_url": {
+                                    "type": "string"
+                                  },
+                                  "attribution": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "as_of": {
+                                "type": "string"
+                              },
+                              "as_of_basis": {
+                                "type": "string"
+                              },
+                              "limitations": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              },
+                              "table_loaded_at": {
+                                "type": "string"
+                              },
+                              "method": {
+                                "type": "string"
+                              },
+                              "disclaimer": {
+                                "type": "string"
+                              },
+                              "summary": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "source_references": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "published_at": {
+                                  "type": "string"
+                                },
+                                "retrieved_at": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "limitations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            }
+          }
+        },
+        "x-bazaar": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "GET",
+                "queryParams": {
+                  "place": "Ontario",
+                  "measure": "Value of mortgages outstanding"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "request_id": "b88e8987-8262-525f-945e-720df90c2398",
+                  "service_id": "econ-non-bank-mortgages-ca",
+                  "service_version": "1.0.0",
+                  "status": "ok",
+                  "result": {
+                    "publisher": "Statistics Canada",
+                    "query": {
+                      "place": "Ontario",
+                      "lender": "All non-bank lenders",
+                      "loan_group": "Total outstanding residential mortgages",
+                      "measure": "Value of mortgages outstanding",
+                      "limit": 2
+                    },
+                    "rows": [
+                      {
+                        "period": "2026-04",
+                        "place": "Ontario",
+                        "lender": "All non-bank lenders",
+                        "loan_group": "Total outstanding residential mortgages",
+                        "measure": "Value of mortgages outstanding",
+                        "value": 115495428,
+                        "unit": "Dollars, thousands",
+                        "symbol": null,
+                        "preliminary": false,
+                        "revised": false,
+                        "discontinued": false
+                      },
+                      {
+                        "period": "2026-01",
+                        "place": "Ontario",
+                        "lender": "All non-bank lenders",
+                        "loan_group": "Total outstanding residential mortgages",
+                        "measure": "Value of mortgages outstanding",
+                        "value": 115692897,
+                        "unit": "Dollars, thousands",
+                        "symbol": null,
+                        "preliminary": false,
+                        "revised": false,
+                        "discontinued": false
+                      }
+                    ],
+                    "total_found": 6,
+                    "latest_period": "2026-04",
+                    "period_ended": "2026-06-30",
+                    "fresh_until": "2027-04-30",
+                    "source": {
+                      "publisher": "Statistics Canada",
+                      "title": "Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01)",
+                      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/33100530-eng.zip",
+                      "page": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310053001",
+                      "licence": "Statistics Canada Open Licence",
+                      "terms_url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+                      "attribution": "Source: Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Adapted from Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product."
+                    },
+                    "as_of": "2026-04 (table released 2026-09-28)",
+                    "as_of_basis": "newest reference period in the rows returned, and the table's release date (Last-Modified)",
+                    "limitations": "Source: Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Units and multipliers are the publisher's; no currency is added to a unit that says Dollars. Adapted from Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product.",
+                    "retrieved_at": "2026-12-25T18:30:00Z",
+                    "table_loaded_at": "2026-12-25T18:30:00Z",
+                    "method": "statcan-credit/1",
+                    "disclaimer": "Informational data only, not financial advice; the caller makes and owns any decision.",
+                    "summary": "2026-04 Ontario, All non-bank lenders, Total outstanding residential mortgages, Value of mortgages outstanding: 115495428 (Dollars, thousands)"
+                  },
+                  "source_references": [
+                    {
+                      "publisher": "Statistics Canada",
+                      "title": "Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01)",
+                      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310053001",
+                      "licence": "Statistics Canada Open Licence",
+                      "published_at": "2026-04 (table released 2026-09-28)",
+                      "retrieved_at": "2026-12-25T18:30:00Z"
+                    }
+                  ],
+                  "created_at": "2026-12-25T18:30:00Z",
+                  "limitations": [
+                    "Source: Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Units and multipliers are the publisher's; no currency is added to a unit that says Dollars. Adapted from Statistics Canada, Non-bank mortgages outstanding, by lender type, insurance status and mortgage characteristics (table 33-10-0530-01), reference date as returned. This does not constitute an endorsement by Statistics Canada of this product. Informational data only, not financial advice; the caller makes and owns any decision."
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET",
+                        "HEAD",
+                        "DELETE"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "measure": {
+                          "type": "string"
+                        },
+                        "place": {
+                          "type": "string"
+                        },
+                        "lender": {
+                          "type": "string"
+                        },
+                        "loan_group": {
+                          "type": "string"
+                        },
+                        "from_": {
+                          "type": "string"
+                        },
+                        "limit": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "type": "string"
+                        },
+                        "service_id": {
+                          "type": "string"
+                        },
+                        "service_version": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "publisher": {
+                              "type": "string"
+                            },
+                            "query": {
+                              "type": "object",
+                              "properties": {
+                                "place": {
+                                  "type": "string"
+                                },
+                                "lender": {
+                                  "type": "string"
+                                },
+                                "loan_group": {
+                                  "type": "string"
+                                },
+                                "measure": {
+                                  "type": "string"
+                                },
+                                "limit": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "rows": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "period": {
+                                    "type": "string"
+                                  },
+                                  "place": {
+                                    "type": "string"
+                                  },
+                                  "lender": {
+                                    "type": "string"
+                                  },
+                                  "loan_group": {
+                                    "type": "string"
+                                  },
+                                  "measure": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "integer"
+                                  },
+                                  "unit": {
+                                    "type": "string"
+                                  },
+                                  "symbol": {
+                                    "type": "null"
+                                  },
+                                  "preliminary": {
+                                    "type": "boolean"
+                                  },
+                                  "revised": {
+                                    "type": "boolean"
+                                  },
+                                  "discontinued": {
+                                    "type": "boolean"
+                                  }
+                                }
+                              }
+                            },
+                            "total_found": {
+                              "type": "integer"
+                            },
+                            "latest_period": {
+                              "type": "string"
+                            },
+                            "period_ended": {
+                              "type": "string"
+                            },
+                            "fresh_until": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "page": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "terms_url": {
+                                  "type": "string"
+                                },
+                                "attribution": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "as_of": {
+                              "type": "string"
+                            },
+                            "as_of_basis": {
+                              "type": "string"
+                            },
+                            "limitations": {
+                              "type": "string"
+                            },
+                            "retrieved_at": {
+                              "type": "string"
+                            },
+                            "table_loaded_at": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string"
+                            },
+                            "disclaimer": {
+                              "type": "string"
+                            },
+                            "summary": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "source_references": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "licence": {
+                                "type": "string"
+                              },
+                              "published_at": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "limitations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "x-price": "0.002",
+        "x-price-currency": "USD",
+        "x-price-rail": "x402/base/usdc"
+      }
+    },
     "/v1/agri/fruit-veg-prices/gb": {
       "get": {
         "tags": [
@@ -372676,6 +374707,769 @@
         "x-price-rail": "x402/base/usdc"
       }
     },
+    "/v1/phone/check": {
+      "post": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Phone number validation and lookup: is this number valid, mobile or landline, which country, first carrier, area and time zone, with E.164 and local forms. For cleaning contact lists and sign-up forms; never calls the number; returns e.g. Kenya, mobile, +254 712 345678; no charge on bad input; required inputs: `number`.",
+        "description": "Check whether a phone number from any covered country is valid and get its type (mobile, landline, toll-free, VoIP), country, first operator, area, time zones and standard written forms. Use it when an agent cleans a contact list or a sign-up form; for an email address prefer verify_email. It never calls the number and cannot tell whether it is in use or whose it is. Read-only.\n\nReturns `is_valid` (matches the numbering plan), `is_possible` (the length fits), `number_type`, `country`, `country_name`, `country_code`, `possible_countries` (when several share the number), `e164`, `international` and `national` (null when not valid), `extension`, `original_operator` (first holder of the range), `area`, `time_zones`, `summary`, `source`, `as_of` (date of the numbering plans), `method` and `limitations`. Inputs: `number`, `country`.\n\nFixed rules (method `phone-check/1`, see phone_check_kb.py, issue #951): a wrong number is a normal answer with `is_valid` false; text that is not a phone number, or one without + and without `country`, is a 400 invalid_input and is not charged. The number is not stored or logged. No LLM.",
+        "operationId": "phone_check_v1_phone_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              },
+              "example": {
+                "number": "+254712345678"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — the request was well-formed but its content failed validation (a required value was empty, or a body could not be parsed). Error code: `bad_request`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "target is required"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — x402 challenge in the Payment-Required response header and/or JSON body. See x-payment-info on this operation for price/network. When an `X-Zeux-Pass` header is supplied, the 402 body carries a machine-readable `error_reason` instead of the generic `payment_required`: `pass_expired` (the pass has expired), `pass_exhausted` (no calls remaining), `pass_scope` (the pass does not cover a route at this price), `pass_invalid_signature` (the token signature did not verify), `pass_malformed` (the token is not a well-formed token), `pass_unknown` (the pass is not known to this service). A pass is never a free pass-through: every one of these refusals leaves the caller to pay per call. Error codes and their remedies are published at https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "error_reason"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "Stable machine-readable error code. See https://x402.synthexforge.com/v1/errors for the full taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_reason": {
+                      "type": "string",
+                      "description": "Specific reason, finer-grained than `error`. One of the values in the /v1/errors taxonomy.",
+                      "example": "payment_required"
+                    },
+                    "error_message": {
+                      "type": "string",
+                      "description": "Human-readable explanation. Not machine-readable — use `error_reason` for control flow.",
+                      "example": "payment required"
+                    },
+                    "x402Version": {
+                      "type": "integer",
+                      "description": "The x402 protocol version this response follows.",
+                      "example": 2
+                    }
+                  }
+                },
+                "example": {
+                  "error": "payment_required",
+                  "error_reason": "payment_required",
+                  "error_message": "payment required",
+                  "x402Version": 2
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method Not Allowed — the HTTP method is not supported on this path. Error code: `method_not_allowed`. See https://x402.synthexforge.com/v1/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "Method Not Allowed"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error See https://x402.synthexforge.com/v1/errors for the machine-readable error taxonomy and the fix for each code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "assetSymbol": "USDC",
+          "payTo": "0x0c121d7857eaa264A3E7D883D1496658f6E74647",
+          "scheme": "exact",
+          "maxAmountRequired": "2000",
+          "discovery": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "method": "POST",
+                  "bodyType": "json",
+                  "body": {
+                    "number": "+254712345678"
+                  }
+                },
+                "output": {
+                  "type": "json",
+                  "example": {
+                    "request_id": "b8998b51-c43d-67d6-c5be-13c3e8edd194",
+                    "service_id": "phone-number-check",
+                    "service_version": "1.0.0",
+                    "status": "ok",
+                    "result": {
+                      "is_valid": true,
+                      "is_possible": true,
+                      "number_type": "mobile",
+                      "country": "KE",
+                      "country_name": "Kenya",
+                      "country_code": "+254",
+                      "possible_countries": [],
+                      "e164": "+254712345678",
+                      "international": "+254 712 345678",
+                      "national": "0712 345678",
+                      "extension": null,
+                      "original_operator": "Safaricom",
+                      "area": null,
+                      "time_zones": [
+                        "Africa/Nairobi"
+                      ],
+                      "summary": "Valid number: Kenya, mobile",
+                      "source": {
+                        "publisher": "libphonenumber (Google and contributors), Python release",
+                        "url": "https://github.com/google/libphonenumber",
+                        "licence": "Apache License 2.0",
+                        "terms_url": "https://github.com/google/libphonenumber/blob/master/LICENSE",
+                        "attribution": "Numbering plans from libphonenumber 9.0.46"
+                      },
+                      "as_of": "2026-01-01",
+                      "method": "phone-check/1",
+                      "limitations": "Checks the numbering plan only: a valid number may be unused, and this never calls it or says whose it is. The operator is the one the range was first given to; the number may have moved since. In North America mobile and landline numbers …"
+                    },
+                    "source_references": [
+                      {
+                        "title": "libphonenumber numbering plans 9.0.46",
+                        "url": "https://github.com/google/libphonenumber",
+                        "publisher": "libphonenumber (Google and contributors), Python release",
+                        "licence": "Apache License 2.0",
+                        "published_at": "2026-01-01",
+                        "retrieved_at": "2026-01-01T00:00:00Z"
+                      }
+                    ],
+                    "created_at": "2026-01-01T00:00:00Z",
+                    "limitations": [
+                      "Checks the numbering plan only: a valid number may be unused, and this never calls it or says whose it is. The operator is the one the range was first given to; the number may have moved since. In North America mobile and landline numbers …"
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "http"
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "POST",
+                          "PUT",
+                          "PATCH"
+                        ]
+                      },
+                      "bodyType": {
+                        "type": "string",
+                        "enum": [
+                          "json",
+                          "form-data",
+                          "text"
+                        ]
+                      },
+                      "body": {
+                        "additionalProperties": false,
+                        "examples": [
+                          {
+                            "number": "+254712345678"
+                          }
+                        ],
+                        "properties": {
+                          "number": {
+                            "description": "Phone number, best with + and the country code, for example +254712345678. One per call.",
+                            "examples": [
+                              "+254712345678"
+                            ],
+                            "maxLength": 40,
+                            "minLength": 3,
+                            "title": "Number",
+                            "type": "string"
+                          },
+                          "country": {
+                            "anyOf": [
+                              {
+                                "pattern": "^[A-Za-z]{2}$",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null,
+                            "description": "Two-letter country code, needed only when the number has no +, for example KE.",
+                            "examples": [
+                              "KE"
+                            ],
+                            "title": "Country"
+                          }
+                        },
+                        "required": [
+                          "number"
+                        ],
+                        "title": "Request",
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "method",
+                      "bodyType",
+                      "body"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "request_id": {
+                            "type": "string"
+                          },
+                          "service_id": {
+                            "type": "string"
+                          },
+                          "service_version": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "result": {
+                            "type": "object",
+                            "properties": {
+                              "is_valid": {
+                                "type": "boolean"
+                              },
+                              "is_possible": {
+                                "type": "boolean"
+                              },
+                              "number_type": {
+                                "type": "string"
+                              },
+                              "country": {
+                                "type": "string"
+                              },
+                              "country_name": {
+                                "type": "string"
+                              },
+                              "country_code": {
+                                "type": "string"
+                              },
+                              "possible_countries": {
+                                "type": "array",
+                                "items": {}
+                              },
+                              "e164": {
+                                "type": "string"
+                              },
+                              "international": {
+                                "type": "string"
+                              },
+                              "national": {
+                                "type": "string"
+                              },
+                              "extension": {
+                                "type": "null"
+                              },
+                              "original_operator": {
+                                "type": "string"
+                              },
+                              "area": {
+                                "type": "null"
+                              },
+                              "time_zones": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "summary": {
+                                "type": "string"
+                              },
+                              "source": {
+                                "type": "object",
+                                "properties": {
+                                  "publisher": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "licence": {
+                                    "type": "string"
+                                  },
+                                  "terms_url": {
+                                    "type": "string"
+                                  },
+                                  "attribution": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "as_of": {
+                                "type": "string"
+                              },
+                              "method": {
+                                "type": "string"
+                              },
+                              "limitations": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "source_references": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "published_at": {
+                                  "type": "string"
+                                },
+                                "retrieved_at": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "limitations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Zeux-Pass",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "OPTIONAL prepaid-capacity pass token. When present and valid, the call is authorised against the pass balance instead of being billed per call. The token is self-verifying: Ed25519 over `pass_id|route_scope|calls_total|expires_at`, so it can be checked without a database read. Scope `micro_le_0.25` authorises only routes priced at or below $0.25 — a pass on a more expensive route is refused with 402 `pass_scope`. A pass never bypasses payment: an invalid, expired, exhausted, out-of-scope or tampered pass is refused with a machine-readable 402 reason and the buyer must pay per call. OMITTING this header leaves the request behaviour byte-identical to paying per call."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional idempotency key. When a pass is used, the same key on the same pass NEVER double-decrements the balance — a retried request is replayed, not recharged.",
+            "example": "6b1f0c4e-2d55-4a8e-9a43-1d0d6c3b7f21"
+          }
+        ],
+        "x-bazaar": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "method": "POST",
+                "bodyType": "json",
+                "body": {
+                  "number": "+254712345678"
+                }
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "request_id": "b8998b51-c43d-67d6-c5be-13c3e8edd194",
+                  "service_id": "phone-number-check",
+                  "service_version": "1.0.0",
+                  "status": "ok",
+                  "result": {
+                    "is_valid": true,
+                    "is_possible": true,
+                    "number_type": "mobile",
+                    "country": "KE",
+                    "country_name": "Kenya",
+                    "country_code": "+254",
+                    "possible_countries": [],
+                    "e164": "+254712345678",
+                    "international": "+254 712 345678",
+                    "national": "0712 345678",
+                    "extension": null,
+                    "original_operator": "Safaricom",
+                    "area": null,
+                    "time_zones": [
+                      "Africa/Nairobi"
+                    ],
+                    "summary": "Valid number: Kenya, mobile",
+                    "source": {
+                      "publisher": "libphonenumber (Google and contributors), Python release",
+                      "url": "https://github.com/google/libphonenumber",
+                      "licence": "Apache License 2.0",
+                      "terms_url": "https://github.com/google/libphonenumber/blob/master/LICENSE",
+                      "attribution": "Numbering plans from libphonenumber 9.0.46"
+                    },
+                    "as_of": "2026-01-01",
+                    "method": "phone-check/1",
+                    "limitations": "Checks the numbering plan only: a valid number may be unused, and this never calls it or says whose it is. The operator is the one the range was first given to; the number may have moved since. In North America mobile and landline numbers …"
+                  },
+                  "source_references": [
+                    {
+                      "title": "libphonenumber numbering plans 9.0.46",
+                      "url": "https://github.com/google/libphonenumber",
+                      "publisher": "libphonenumber (Google and contributors), Python release",
+                      "licence": "Apache License 2.0",
+                      "published_at": "2026-01-01",
+                      "retrieved_at": "2026-01-01T00:00:00Z"
+                    }
+                  ],
+                  "created_at": "2026-01-01T00:00:00Z",
+                  "limitations": [
+                    "Checks the numbering plan only: a valid number may be unused, and this never calls it or says whose it is. The operator is the one the range was first given to; the number may have moved since. In North America mobile and landline numbers …"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "POST",
+                        "PUT",
+                        "PATCH"
+                      ]
+                    },
+                    "bodyType": {
+                      "type": "string",
+                      "enum": [
+                        "json",
+                        "form-data",
+                        "text"
+                      ]
+                    },
+                    "body": {
+                      "additionalProperties": false,
+                      "examples": [
+                        {
+                          "number": "+254712345678"
+                        }
+                      ],
+                      "properties": {
+                        "number": {
+                          "description": "Phone number, best with + and the country code, for example +254712345678. One per call.",
+                          "examples": [
+                            "+254712345678"
+                          ],
+                          "maxLength": 40,
+                          "minLength": 3,
+                          "title": "Number",
+                          "type": "string"
+                        },
+                        "country": {
+                          "anyOf": [
+                            {
+                              "pattern": "^[A-Za-z]{2}$",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null,
+                          "description": "Two-letter country code, needed only when the number has no +, for example KE.",
+                          "examples": [
+                            "KE"
+                          ],
+                          "title": "Country"
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ],
+                      "title": "Request",
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method",
+                    "bodyType",
+                    "body"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object",
+                      "properties": {
+                        "request_id": {
+                          "type": "string"
+                        },
+                        "service_id": {
+                          "type": "string"
+                        },
+                        "service_version": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "is_valid": {
+                              "type": "boolean"
+                            },
+                            "is_possible": {
+                              "type": "boolean"
+                            },
+                            "number_type": {
+                              "type": "string"
+                            },
+                            "country": {
+                              "type": "string"
+                            },
+                            "country_name": {
+                              "type": "string"
+                            },
+                            "country_code": {
+                              "type": "string"
+                            },
+                            "possible_countries": {
+                              "type": "array",
+                              "items": {}
+                            },
+                            "e164": {
+                              "type": "string"
+                            },
+                            "international": {
+                              "type": "string"
+                            },
+                            "national": {
+                              "type": "string"
+                            },
+                            "extension": {
+                              "type": "null"
+                            },
+                            "original_operator": {
+                              "type": "string"
+                            },
+                            "area": {
+                              "type": "null"
+                            },
+                            "time_zones": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "summary": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "type": "object",
+                              "properties": {
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "terms_url": {
+                                  "type": "string"
+                                },
+                                "attribution": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "as_of": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string"
+                            },
+                            "limitations": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "source_references": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "licence": {
+                                "type": "string"
+                              },
+                              "published_at": {
+                                "type": "string"
+                              },
+                              "retrieved_at": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "limitations": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        },
+        "x-price": "0.002",
+        "x-price-currency": "USD",
+        "x-price-rail": "x402/base/usdc"
+      }
+    },
     "/v1/transport/rail-accidents/es": {
       "get": {
         "tags": [
@@ -388778,6 +391572,17 @@
             "type": "string",
             "title": "Catalogue Text",
             "default": ""
+          },
+          "free_sample": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free Sample"
           }
         },
         "type": "object",
@@ -392134,6 +394939,47 @@
         "type": "object",
         "title": "ReproducibilityRequest",
         "description": "Batch 1 — POST /v1/operations/reproducibility (PAID $0.25, CERT).\n\nCan this artifact be recreated from its inputs? The caller supplies\nthe recorded production context and the reproduction context — each\ncarrying inputs, versions and environment — and the engine reports\nwhere the two diverge.\n\nThe honesty rule that matters: a PARTIAL comparison is\n`insufficient_information`, never `reproducible`. The engine\ncompares two contexts the caller supplied; it did not re-execute\nanything and did not confirm either context produced the artifact."
+      },
+      "Request": {
+        "properties": {
+          "number": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 3,
+            "title": "Number",
+            "description": "Phone number, best with + and the country code, for example +254712345678. One per call.",
+            "examples": [
+              "+254712345678"
+            ]
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country",
+            "description": "Two-letter country code, needed only when the number has no +, for example KE.",
+            "examples": [
+              "KE"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "number"
+        ],
+        "title": "Request",
+        "examples": [
+          {
+            "number": "+254712345678"
+          }
+        ]
       },
       "RiskFigureRecomputeRequest": {
         "properties": {
@@ -396277,7 +399123,7 @@
       "pass_unknown"
     ],
     "backwardCompatibility": "With no X-Zeux-Pass header the request behaviour is byte-identical to paying per call.",
-    "appliesTo": "444 paid operations"
+    "appliesTo": "447 paid operations"
   },
   "tags": [
     {
