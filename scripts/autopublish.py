@@ -372,6 +372,16 @@ def main() -> int:
             picks.append((CANARY["method"], CANARY["route"], CANARY["body"]))
             refused, seen = [], set()
             proof_used = False
+            # Prefer a recent verified payment over spending a new one (owner decision 2026-12-27 23:47Z).
+            proof = recent_paid_proof(new_by, payto)
+            if proof is not None:
+                proof_used = True
+                proof_route, proof_tx = proof
+                log(f"payment test (b) satisfied by a gate-recorded payment from the last 2h, verified on Base "
+                    f"(status 1, one USDC Transfer of the exact amount, demo1 -> payTo): {proof_route} tx={proof_tx}")
+                state.update(paid_ok=paid_key, paid_at=time.time())
+                state_f.write_text(json.dumps(state))
+                picks = []
             for m_, r_, b_ in picks:
                 if (m_, r_) in seen:
                     continue
@@ -390,20 +400,14 @@ def main() -> int:
                     break
                 refused.append(f"{m_} {r_}: {dry.strip().splitlines()[-1][:160] if dry.strip() else 'no output'}")
             else:
-                proof = recent_paid_proof(new_by, payto)
-                if proof is None:
+                if not proof_used:
                     raise Fail(stage, "pay_one dry run refused every affordable route (the gate allows one paid call "
                                       "per route; an owner exception is needed), and no gate-recorded payment from the "
                                       "last 2h verifies on Base:\n" + "\n".join(refused[:8]))
-                proof_route, proof_tx = proof
-                log(f"payer gate refused every unpaid route; payment test (b) satisfied by a gate-recorded payment "
-                    f"from the last 2h, verified on Base (status 1, one USDC Transfer of the exact amount, demo1 -> "
-                    f"payTo): {proof_route} tx={proof_tx}")
-                state.update(paid_ok=paid_key, paid_at=time.time())
-                state_f.write_text(json.dumps(state))
-                proof_used = True
             if proof_used:
-                pass
+                if args.dry_run:
+                    log("DRY RUN: payment test (b) satisfied by a verified recent payment; stopping before publish")
+                    return 0
             elif args.dry_run:
                 log(f"DRY RUN: would pay {method} {route} (pay_one dry run ok); stopping before payment")
                 return 0
