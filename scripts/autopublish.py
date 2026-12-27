@@ -121,6 +121,69 @@ def published_manifest(workdir: Path) -> tuple[str, dict]:
 GATE = Path(os.environ.get("AUTOPUBLISH_PAY_GATE", "/root/.hermes/scripts/bazaar_pay_gate.py"))
 
 
+LEDGER = Path("/root/.hermes/status/bazaar_pay_ledger.jsonl")
+PAYER = "0xadB8F20C00E42509589526865223BA372802a6f7".lower()   # demo wallet 1, the only gate signer
+TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+PROOF_MAX_AGE_S = 2 * 3600
+
+
+def _topic_addr(a: str) -> str:
+    return "0x" + a[2:].lower().rjust(64, "0")
+
+
+def _receipt(tx: str) -> dict:
+    import urllib.request
+    req = urllib.request.Request("https://mainnet.base.org", method="POST",
+        data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_getTransactionReceipt", "params": [tx]}).encode(),
+        headers={"content-type": "application/json", "User-Agent": "curl/8"})
+    return json.load(urllib.request.urlopen(req, timeout=20)).get("result") or {}
+
+
+def recent_paid_proof(new_by: dict, payto: str, now: float | None = None, receipt=_receipt,
+                      ledger: Path | None = None):
+    """Payment test (b) fallback (owner decision, rizz 2026-12-27 23:47Z): when the payer gate refuses every
+    route because each has had its one payment, accept a payment the gate already recorded as settled in the
+    last 2 h, through the real paid route, as the paid test. It must be a route in this manifest, for exactly
+    its manifest price, and confirmed on Base: receipt status 1 and exactly one USDC Transfer of that amount
+    from the demo-1 payer to payTo. Never pays, never edits the gate. Returns (route, tx) or None."""
+    now = time.time() if now is None else now
+    by_route = {t["remotePath"]: int(t["pricing"]["amountAtomic"]) for t in new_by.values()}
+    rows = []
+    try:
+        lines = (ledger or LEDGER).read_text().splitlines()
+    except OSError:
+        return None
+    for ln in lines:
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if r.get("state") != "settled" or not r.get("tx") or r.get("route") not in by_route:
+            continue
+        if int(r.get("amount", -1)) != by_route[r["route"]]:
+            continue
+        try:
+            ts = datetime.strptime(r["at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+        except (KeyError, ValueError):
+            continue
+        if 0 <= now - ts <= PROOF_MAX_AGE_S:
+            rows.append((ts, r["route"], r["tx"], int(r["amount"])))
+    for _, route, tx, amount in sorted(rows, reverse=True)[:10]:
+        try:
+            rec = receipt(tx)
+        except Exception:
+            continue
+        hits = [l for l in rec.get("logs", [])
+                if l.get("address", "").lower() == USDC_BASE and len(l.get("topics", [])) == 3
+                and l["topics"][0].lower() == TRANSFER_TOPIC
+                and l["topics"][1].lower() == _topic_addr(PAYER)
+                and l["topics"][2].lower() == _topic_addr(payto)
+                and int(l.get("data", "0x0"), 16) == amount]
+        if rec.get("status") == "0x1" and len(hits) == 1:
+            return route, tx
+    return None
+
+
 def gate_allows(route: str, amount_atomic: int) -> tuple[bool, str]:
     """Read-only payer-gate check (never pays). pay_one's dry run does not see the one-payment-per-route
     ledger rule or the CDP pilot set, so the pick walk asks the gate directly."""
@@ -308,6 +371,7 @@ def main() -> int:
                 picks.append((tk["endpoint"]["method"], tk["remotePath"], synth_body(tk)))
             picks.append((CANARY["method"], CANARY["route"], CANARY["body"]))
             refused, seen = [], set()
+            proof_used = False
             for m_, r_, b_ in picks:
                 if (m_, r_) in seen:
                     continue
@@ -326,17 +390,30 @@ def main() -> int:
                     break
                 refused.append(f"{m_} {r_}: {dry.strip().splitlines()[-1][:160] if dry.strip() else 'no output'}")
             else:
-                raise Fail(stage, "pay_one dry run refused every affordable route (the gate allows one paid call "
-                                  "per route; an owner exception is needed):\n" + "\n".join(refused[:8]))
-            if args.dry_run:
+                proof = recent_paid_proof(new_by, payto)
+                if proof is None:
+                    raise Fail(stage, "pay_one dry run refused every affordable route (the gate allows one paid call "
+                                      "per route; an owner exception is needed), and no gate-recorded payment from the "
+                                      "last 2h verifies on Base:\n" + "\n".join(refused[:8]))
+                proof_route, proof_tx = proof
+                log(f"payer gate refused every unpaid route; payment test (b) satisfied by a gate-recorded payment "
+                    f"from the last 2h, verified on Base (status 1, one USDC Transfer of the exact amount, demo1 -> "
+                    f"payTo): {proof_route} tx={proof_tx}")
+                state.update(paid_ok=paid_key, paid_at=time.time())
+                state_f.write_text(json.dumps(state))
+                proof_used = True
+            if proof_used:
+                pass
+            elif args.dry_run:
                 log(f"DRY RUN: would pay {method} {route} (pay_one dry run ok); stopping before payment")
                 return 0
-            rc, paid = run(pay_args(method, route, body) + ["--execute"], stage=stage, timeout=420, check=False)
-            if rc != 0 or "NOT VERIFIED" in paid or "VERIFIED" not in paid:
-                raise Fail(stage, f"paid call on {method} {route} did not verify (exit {rc})\n{paid[-1500:]}")
-            state.update(paid_ok=paid_key, paid_at=time.time())
-            state_f.write_text(json.dumps(state))
-            log(f"payment test (b) paid + verified on-chain: {method} {route}")
+            else:
+                rc, paid = run(pay_args(method, route, body) + ["--execute"], stage=stage, timeout=420, check=False)
+                if rc != 0 or "NOT VERIFIED" in paid or "VERIFIED" not in paid:
+                    raise Fail(stage, f"paid call on {method} {route} did not verify (exit {rc})\n{paid[-1500:]}")
+                state.update(paid_ok=paid_key, paid_at=time.time())
+                state_f.write_text(json.dumps(state))
+                log(f"payment test (b) paid + verified on-chain: {method} {route}")
         if args.dry_run:
             log("DRY RUN complete; no publish")
             return 0
