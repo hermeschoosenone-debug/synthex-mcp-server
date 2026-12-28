@@ -69,7 +69,7 @@ service and run nothing locally:
 https://x402.synthexforge.com/mcp
 ```
 
-That endpoint serves the **gateway tools** (15 in total: 6 paid, 9 free; measured 2026-12-25) —
+That endpoint serves the **gateway tools** (15 in total: 6 paid, 9 free; measured 2026-12-28) —
 the short list: free health, discovery and preflight helpers such as
 `get_service_health` and `search_capabilities`, plus a few paid tools such as
 `web_read`, `verify_email` and `verify_mcp_uptime`.
@@ -80,16 +80,16 @@ For the **full catalogue**, use the `/mcp/all` variant:
 https://x402.synthexforge.com/mcp/all
 ```
 
-That served **477 tools** (443 paid, 34 free) when measured on 2026-12-25 (`tools/list` over
-`POST https://x402.synthexforge.com/mcp/all`); every one of the 477 carried
+That served **852 tools** (817 paid, 35 free) when measured on 2026-12-28 (`tools/list` over
+`POST https://x402.synthexforge.com/mcp/all`); every one of the 852 carried
 `x402.price_usd`, `x402.httpRoute` and `x402.payTo`.
 
 > Counts above are live-service measurements, not package constants. The package
 > itself ships **444 paid tools + 1 free tool** (445 total), regenerated from
 > the live OpenAPI document; the remote service may carry more tools than the
 > package snapshot. `GET https://x402.synthexforge.com/v1/public/stats`
-> reported **444 paid and 160 free HTTP routes** on 2026-12-25, so the package
-> snapshot is **0** paid routes behind. Run `npm run generate:check` to see
+> reported **818 paid and 163 free HTTP routes** on 2026-12-28, so the package
+> snapshot is **374** paid routes behind. Run `npm run generate:check` to see
 > which routes differ.
 >
 > The live numbers in this README (flagship prices, tool counts, route counts)
@@ -145,7 +145,7 @@ yourself (see `GET /docs`).
 (`eip155:8453`) to `0x0c121d7857eaa264A3E7D883D1496658f6E74647`. The
 cheapest paid tool on the hosted `/mcp/all` endpoint costs **$0.001**; the first
 two calls below are `verify_email` at **$0.002** and `web_read` at **$0.002**
-(measured 2026-12-25 across all 477 `/mcp/all` tools). The price you pay is
+(measured 2026-12-28 across all 852 `/mcp/all` tools). The price you pay is
 always the amount in the live `402`, not a number printed here or in the
 package manifest. What costs nothing is the `catalogue` tool, `tools/list`, and the
 unpaid probes below: an unpaid request gets `HTTP 402` with a
