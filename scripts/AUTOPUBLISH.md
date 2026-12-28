@@ -21,3 +21,12 @@ Failure: nothing is published; one GitHub issue per stage and manifest hash. Suc
 Flags: `--dry-run` (all gates plus the unpaid checks and the pay_one dry run; no payment, no publish), `--force`, `--no-issue`, `--keep`.
 Token: the existing file `/root/.hermes/npm_*.json`, written to a 0600 temp npmrc and deleted; output is scrubbed.
 A change of `payTo` blocks the release (human decision).
+
+## Payment test (b) fallback (2026-12-27)
+
+The payer gate allows one paid call per route, so the paid test can find every route already spent. Owner
+decision (rizz, 2026-12-27 23:47Z): in that case the release accepts a payment the gate recorded as settled in
+the last 2 hours, through a route in the manifest, for exactly its manifest price, if Base confirms it (receipt
+status 1, exactly one USDC Transfer of that amount from the demo-1 payer to payTo). `recent_paid_proof` in
+`autopublish.py`; tests in `scripts/test_autopublish_proof.py`. It never pays and never edits the gate. Lint,
+typecheck, tests, build and the MCP handshake are unchanged.
