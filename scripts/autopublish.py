@@ -184,6 +184,16 @@ def recent_paid_proof(new_by: dict, payto: str, now: float | None = None, receip
     return None
 
 
+def probe_source_down(r: dict) -> bool:
+    """True when an MCP probe failed only because the route's data source is down: the service answers
+    503 `temporarily_unavailable` (not sold, nothing charged) and recovers by itself. That says nothing
+    about the advertised payment terms, so it is skipped, not treated as a release failure."""
+    if r.get("ok"):
+        return False
+    ex = str(r.get("excerpt", ""))
+    return ('"status": 503' in ex or '"status":503' in ex or "temporarily_unavailable" in ex)
+
+
 def gate_allows(route: str, amount_atomic: int) -> tuple[bool, str]:
     """Read-only payer-gate check (never pays). pay_one's dry run does not see the one-payment-per-route
     ledger rule or the CDP pilot set, so the pick walk asks the gate directly."""
@@ -343,11 +353,15 @@ def main() -> int:
         probe_tools = sorted(set(probe_tools + [new_by[k]["name"] for k in added[:25]]))
         _, pout = run(["node", "scripts/mcp-probe.mjs", *probe_tools], cwd=repo,
                       env={f"PROBE_ARGS_{t['name']}": json.dumps(body)}, stage=stage, timeout=240, check=False)
+        probed_ok = 0
         for line in pout.splitlines():
             if not line.startswith("{"):
                 continue
             r = json.loads(line)
             tool = next((x for x in new["tools"] if x["name"] == r.get("tool")), None)
+            if tool is not None and probe_source_down(r):
+                log(f"MCP probe skipped {r.get('tool')}: source is down (503, not charged); payTo not checked for it")
+                continue
             if not r.get("ok") or tool is None:
                 raise Fail(stage, f"MCP probe failed: {line[:400]}")
             pr = r["payment_required"]
@@ -355,7 +369,10 @@ def main() -> int:
             if str(pr.get("pay_to", "")).lower() != payto or str(pr.get("asset", "")).lower() != USDC_BASE \
                     or int(pr.get("amount_atomic", -1)) != want:
                 raise Fail(stage, f"{r['tool']}: advertised {pr} != manifest payTo={payto} amount={want}")
-        log(f"payment test (a) through MCP ok: {len(probe_tools)} tool(s) advertise payTo={payto}")
+            probed_ok += 1
+        if probed_ok == 0:
+            raise Fail(stage, "no tool could be probed through the MCP (all skipped or none ran)")
+        log(f"payment test (a) through MCP ok: {probed_ok} of {len(probe_tools)} tool(s) advertise payTo={payto}")
 
         stage = "payment-test-paid"
         paid_key = f"{mhash}:{method} {route}"

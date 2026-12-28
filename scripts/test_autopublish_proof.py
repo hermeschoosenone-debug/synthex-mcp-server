@@ -75,5 +75,22 @@ class Proof(unittest.TestCase):
             self.assertIsNone(ap.recent_paid_proof(NEW_BY, PAYTO, now=NOW, receipt=boom, ledger=f))
 
 
+class ProbeSourceDown(unittest.TestCase):
+    def test_503_unavailable_is_skipped(self):
+        r = {"tool": "t", "ok": False, "reason": "no payment_required in result", "isError": True,
+             "excerpt": '{\n  "status": 503,\n  "tool": "t"'}
+        self.assertTrue(ap.probe_source_down(r))
+
+    def test_temporarily_unavailable_text_is_skipped(self):
+        self.assertTrue(ap.probe_source_down({"ok": False, "excerpt": "error: temporarily_unavailable"}))
+
+    def test_other_failures_still_fail(self):
+        self.assertFalse(ap.probe_source_down({"ok": False, "excerpt": '{"status": 500}'}))
+        self.assertFalse(ap.probe_source_down({"ok": False, "excerpt": '{"status": 200, "stubbed": true}'}))
+
+    def test_ok_probe_is_not_skipped(self):
+        self.assertFalse(ap.probe_source_down({"ok": True, "excerpt": '"status": 503'}))
+
+
 if __name__ == "__main__":
     unittest.main()
